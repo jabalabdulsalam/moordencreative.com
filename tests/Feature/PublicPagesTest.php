@@ -1,0 +1,99 @@
+<?php
+
+use App\Models\Category;
+use App\Models\Faq;
+use App\Models\Package;
+use App\Models\Template;
+use Inertia\Testing\AssertableInertia as Assert;
+
+test('pages expose title and description in the html source', function (string $url, string $title) {
+    $html = $this->get($url)->assertOk()->getContent();
+
+    expect($html)->toMatch("/<title[^>]*>{$title} - Moorden Creative<\\/title>/")
+        ->and($html)->toMatch('/<meta name="description"[^>]*content="[^"]{30,}"/');
+})->with([
+    ['/', 'Jasa Pembuatan Website UMKM dan Lembaga'],
+    ['/template', 'Katalog Template'],
+    ['/paket', 'Paket Harga'],
+    ['/faq', 'Pertanyaan yang Sering Ditanyakan'],
+]);
+
+test('home shows featured visible templates and visible packages', function () {
+    Template::factory()->create(['name' => 'Unggul', 'is_featured' => true]);
+    Template::factory()->hidden()->create(['name' => 'Tersembunyi', 'is_featured' => true]);
+    Package::factory()->create(['name' => 'Dasar']);
+    Package::factory()->create(['name' => 'Diam', 'is_visible' => false]);
+
+    $this->get('/')->assertInertia(fn (Assert $page) => $page
+        ->component('public/home')
+        ->where('templates', fn ($t) => collect($t)->pluck('name')->all() === ['Unggul'])
+        ->where('packages', fn ($p) => collect($p)->pluck('name')->all() === ['Dasar'])
+    );
+});
+
+test('catalog category filter only shows templates of that category', function () {
+    $lawFirm = Category::factory()->create(['slug' => 'law-firm']);
+    Template::factory()->for($lawFirm)->create(['name' => 'Hukum A']);
+    Template::factory()->hidden()->for($lawFirm)->create(['name' => 'Hukum Tersembunyi']);
+    Template::factory()->create(['name' => 'Sekolah A']);
+
+    $this->get('/template?kategori=law-firm')->assertInertia(fn (Assert $page) => $page
+        ->component('public/catalog')
+        ->where('activeCategory', 'law-firm')
+        ->where('templates', fn ($t) => collect($t)->pluck('name')->all() === ['Hukum A'])
+    );
+
+    $this->get('/template')->assertInertia(fn (Assert $page) => $page->has('templates', 2));
+});
+
+test('demo page shows visible templates only', function () {
+    $template = Template::factory()->create(['slug' => 'lawfirm-01', 'demo_path' => 'demos/x']);
+    Template::factory()->hidden()->create(['slug' => 'rahasia']);
+
+    $this->get('/template/lawfirm-01')->assertInertia(fn (Assert $page) => $page
+        ->component('public/demo')
+        ->where('template.slug', 'lawfirm-01')
+        ->where('template.demo_url', route('demo.show', ['lawfirm-01', 'index.html']))
+        ->where('meta.title', "Demo {$template->name}")
+    );
+    $this->get('/template/rahasia')->assertNotFound();
+});
+
+test('order buttons open the order form with the choice prefilled', function () {
+    Template::factory()->create(['slug' => 'lawfirm-01']);
+    Package::factory()->create(['slug' => 'dasar']);
+
+    $this->get('/pesan?template=lawfirm-01&paket=dasar')->assertOk()->assertInertia(fn (Assert $page) => $page
+        ->component('public/order')
+        ->where('defaults.template_id', Template::where('slug', 'lawfirm-01')->value('id'))
+        ->where('defaults.package_id', Package::where('slug', 'dasar')->value('id'))
+    );
+});
+
+test('faq page lists questions in order', function () {
+    Faq::create(['question' => 'Kedua?', 'answer' => 'B', 'sort_order' => 2]);
+    Faq::create(['question' => 'Pertama?', 'answer' => 'A', 'sort_order' => 1]);
+
+    $this->get('/faq')->assertInertia(fn (Assert $page) => $page
+        ->where('faqs', fn ($f) => collect($f)->pluck('question')->all() === ['Pertama?', 'Kedua?'])
+    );
+});
+
+test('sitemap lists public pages and visible demos only', function () {
+    Template::factory()->create(['slug' => 'tampil-01']);
+    Template::factory()->hidden()->create(['slug' => 'sembunyi-01']);
+
+    $this->get('/sitemap.xml')
+        ->assertOk()
+        ->assertHeader('Content-Type', 'application/xml')
+        ->assertSee(route('catalog.show', 'tampil-01'), false)
+        ->assertSee(route('packages'), false)
+        ->assertDontSee('sembunyi-01');
+});
+
+test('pages always render in light mode, even with an old dark preference cookie', function () {
+    $html = $this->withUnencryptedCookie('appearance', 'dark')->get('/')->getContent();
+
+    expect($html)->toContain('<html lang="id" style="color-scheme: light">')
+        ->not->toContain('classList.add(\'dark\')');
+});
