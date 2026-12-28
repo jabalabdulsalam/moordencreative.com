@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\FaqController;
 use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\Admin\PackageController;
+use App\Http\Controllers\Admin\PortfolioController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\TemplateController;
 use App\Http\Controllers\Admin\TestimonialController;
@@ -55,6 +56,7 @@ Route::middleware(['auth', 'verified', '2fa'])->group(function () {
         Route::post('clients/import', [ClientController::class, 'import'])->name('clients.import');
         Route::resource('clients', ClientController::class)->except('show');
         Route::resource('clients.websites', WebsiteController::class)->shallow()->only(['store', 'update', 'destroy']);
+        Route::resource('portfolios', PortfolioController::class)->except('show');
         Route::resource('testimonials', TestimonialController::class)->except('show');
         Route::resource('articles', ArticleController::class)->except('show');
         Route::resource('faqs', FaqController::class)->only(['store', 'update', 'destroy']);

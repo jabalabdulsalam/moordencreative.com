@@ -1,12 +1,12 @@
-import { Head, Link } from "@inertiajs/react";
-import { ExternalLink, Pencil, Plus } from "lucide-react";
-import TestimonialController from "@/actions/App/Http/Controllers/Admin/TestimonialController";
-import ConfirmDelete from "@/components/confirm-delete";
-import Heading from "@/components/heading";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import admin from "@/routes/admin";
-import type { TestimonialData } from "@/types/public";
+import { Head, Link } from '@inertiajs/react';
+import { ExternalLink, Pencil, Plus } from 'lucide-react';
+import TestimonialController from '@/actions/App/Http/Controllers/Admin/TestimonialController';
+import ConfirmDelete from '@/components/confirm-delete';
+import Heading from '@/components/heading';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import admin from '@/routes/admin';
+import type { TestimonialData } from '@/types/public';
 
 type Row = TestimonialData & { has_consent: boolean; is_visible: boolean };
 
@@ -56,7 +56,7 @@ export default function TestimonialsIndex({
                                         {t.client_name}
                                         {t.business_name && (
                                             <span className="font-normal text-muted-foreground">
-                                                {" "}
+                                                {' '}
                                                 · {t.business_name}
                                             </span>
                                         )}
@@ -67,26 +67,24 @@ export default function TestimonialsIndex({
                                         rel="noopener noreferrer"
                                         className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:underline"
                                     >
-                                        {t.website_label}{" "}
+                                        {t.website_label}{' '}
                                         <ExternalLink className="size-3" />
                                     </a>
-                                    {t.quote && (
-                                        <p className="mt-1 line-clamp-1 text-sm text-muted-foreground italic">
-                                            “{t.quote}”
-                                        </p>
-                                    )}
+                                    <p className="mt-1 line-clamp-1 text-sm text-muted-foreground italic">
+                                        “{t.quote}”
+                                    </p>
                                 </div>
                                 <div className="flex gap-2">
                                     <Badge
                                         variant={
                                             t.is_visible && t.has_consent
-                                                ? "outline"
-                                                : "secondary"
+                                                ? 'outline'
+                                                : 'secondary'
                                         }
                                     >
                                         {t.is_visible && t.has_consent
-                                            ? "Tampil"
-                                            : "Disembunyikan"}
+                                            ? 'Tampil'
+                                            : 'Disembunyikan'}
                                     </Badge>
                                     {!t.has_consent && (
                                         <Badge variant="outline">
@@ -122,6 +120,6 @@ export default function TestimonialsIndex({
 
 TestimonialsIndex.layout = {
     breadcrumbs: [
-        { title: "Suara Pengguna", href: admin.testimonials.index() },
+        { title: 'Suara Pengguna', href: admin.testimonials.index() },
     ],
 };

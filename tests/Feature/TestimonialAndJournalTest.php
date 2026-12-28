@@ -57,16 +57,6 @@ test('home shows only visible consented testimonials and the latest published ar
     );
 });
 
-test('portfolio entries without a quote stay off the home testimonials', function () {
-    Testimonial::factory()->create(['client_name' => 'Tanpa Kutipan', 'quote' => null]);
-    Testimonial::factory()->create(['client_name' => 'Dengan Kutipan']);
-
-    $this->get('/')->assertInertia(fn (Assert $page) => $page
-        ->where('testimonials', fn ($t) => collect($t)->pluck('client_name')->all() === ['Dengan Kutipan'])
-    );
-    $this->get(route('portfolio'))->assertInertia(fn (Assert $page) => $page->has('items', 2));
-});
-
 test('journal lists published articles and hides drafts', function () {
     $published = Article::factory()->create(['slug' => 'cara-memilih-domain']);
     Article::factory()->create(['slug' => 'draf', 'published_at' => null]);
@@ -103,52 +93,6 @@ test('sitemap includes published articles only', function () {
     $this->get('/sitemap.xml')->assertSee('/jurnal/terbit', false)->assertDontSee('/jurnal/belum', false);
 });
 
-test('portfolio shows websites of consenting clients only', function () {
-    Testimonial::factory()->create(['client_name' => 'Klien Izin']);
-    Testimonial::factory()->create(['client_name' => 'Tanpa Izin', 'has_consent' => false]);
-
-    $this->get('/portofolio')->assertOk()->assertInertia(fn (Assert $page) => $page
-        ->component('public/portfolio')
-        ->where('items', fn ($items) => collect($items)->pluck('client_name')->all() === ['Klien Izin'])
-    );
-});
-
-test('admin can tag a portfolio website with an industry and description', function () {
-    admin();
-
-    $this->post(route('admin.testimonials.store'), [
-        'client_name' => 'Budi Santoso',
-        'website_url' => 'https://pipajaya.com',
-        'quote' => 'Websitenya rapi.',
-        'industry' => 'pipa-hdpe',
-        'description' => 'Katalog pipa impor dengan halaman legalitas.',
-    ])->assertSessionHasNoErrors();
-
-    expect(Testimonial::sole())
-        ->industry->toBe('pipa-hdpe')
-        ->description->toBe('Katalog pipa impor dengan halaman legalitas.');
-});
-
-test('portfolio industry must be a known industry', function () {
-    admin();
-
-    $this->post(route('admin.testimonials.store'), [
-        'client_name' => 'Budi',
-        'website_url' => 'https://pipajaya.com',
-        'quote' => 'Rapi.',
-        'industry' => 'bidang-palsu',
-    ])->assertSessionHasErrors('industry');
-});
-
-test('portfolio items carry their industry and description', function () {
-    Testimonial::factory()->create(['industry' => 'lsm', 'description' => 'Profil yayasan.']);
-
-    $this->get('/portofolio')->assertInertia(fn (Assert $page) => $page
-        ->where('industries.lsm.name', 'LSM')
-        ->where('items.0.industry', 'lsm')
-        ->where('items.0.description', 'Profil yayasan.'));
-});
-
 test('journal can be filtered by category', function () {
     Article::factory()->create(['category' => 'Tutorial', 'title' => 'Cara Kirim Materi']);
     Article::factory()->create(['category' => 'Panduan', 'title' => 'Bahan Website']);
@@ -158,4 +102,10 @@ test('journal can be filtered by category', function () {
         ->where('articles.data', fn ($a) => collect($a)->pluck('title')->all() === ['Cara Kirim Materi'])
         ->where('categories', ['Panduan', 'Tutorial'])
     );
+});
+
+test('home shows at most five testimonials', function () {
+    Testimonial::factory()->count(7)->create();
+
+    $this->get('/')->assertInertia(fn (Assert $page) => $page->has('testimonials', 5));
 });

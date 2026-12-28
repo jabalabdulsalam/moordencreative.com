@@ -24,6 +24,6 @@ class DatabaseSeeder extends Seeder
             'email_verified_at' => $admin->email_verified_at ?? now(),
         ])->save();
 
-        $this->call(CategorySeeder::class);
+        $this->call([CategorySeeder::class, PortfolioSeeder::class]);
     }
 }

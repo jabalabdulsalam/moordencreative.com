@@ -8,6 +8,7 @@ use App\Models\Client;
 use App\Models\Faq;
 use App\Models\Order;
 use App\Models\Package;
+use App\Models\Portfolio;
 use App\Models\Setting;
 use App\Models\Template;
 use App\Models\Testimonial;
@@ -266,10 +267,17 @@ class DemoSeeder extends Seeder
         foreach ($rows as $i => [$name, $business, $url, $industry, $description, $quote, $template]) {
             Testimonial::updateOrCreate(['client_name' => $name, 'business_name' => $business], [
                 'website_url' => $url,
-                'industry' => $industry,
-                'description' => $description,
                 'quote' => $quote,
                 'rating' => 5,
+                'screenshot_path' => "templates/{$template}.jpg",
+                'has_consent' => true,
+                'is_visible' => true,
+                'sort_order' => $i,
+            ]);
+            Portfolio::updateOrCreate(['website_url' => $url], [
+                'name' => $business,
+                'industry' => $industry,
+                'description' => $description,
                 'screenshot_path' => "templates/{$template}.jpg",
                 'has_consent' => true,
                 'is_visible' => true,

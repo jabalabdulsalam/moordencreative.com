@@ -1,13 +1,13 @@
-import { Form, Head } from "@inertiajs/react";
-import TestimonialController from "@/actions/App/Http/Controllers/Admin/TestimonialController";
-import Heading from "@/components/heading";
-import InputError from "@/components/input-error";
-import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import admin from "@/routes/admin";
-import type { IndustryData, TestimonialData } from "@/types/public";
+import { Form, Head, Link, setLayoutProps } from '@inertiajs/react';
+import TestimonialController from '@/actions/App/Http/Controllers/Admin/TestimonialController';
+import Heading from '@/components/heading';
+import InputError from '@/components/input-error';
+import { Button } from '@/components/ui/button';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import admin from '@/routes/admin';
+import type { TestimonialData } from '@/types/public';
 
 type FormData = TestimonialData & {
     has_consent: boolean;
@@ -16,28 +16,35 @@ type FormData = TestimonialData & {
 };
 
 const fieldClass =
-    "rounded-xl border border-input bg-transparent px-3 py-2 text-sm shadow-xs focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none";
+    'rounded-xl border border-input bg-transparent px-3 py-2 text-sm shadow-xs focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none';
 
 export default function TestimonialForm({
     testimonial,
-    industries,
 }: {
     testimonial: FormData | null;
-    industries: Record<string, IndustryData>;
 }) {
     const action = testimonial
         ? TestimonialController.update.form(testimonial.id)
         : TestimonialController.store.form();
 
+    const title = testimonial ? 'Ubah testimoni' : 'Tambah testimoni';
+
+    setLayoutProps({
+        breadcrumbs: [
+            { title: 'Suara Pengguna', href: admin.testimonials.index() },
+            { title, href: admin.testimonials.index() },
+        ],
+    });
+
     return (
         <>
-            <Head title={testimonial ? "Ubah testimoni" : "Tambah testimoni"} />
+            <Head title={title} />
             <div className="flex max-w-2xl flex-col gap-6 p-6 lg:p-8">
                 <Heading
                     title={
                         testimonial
                             ? `Ubah testimoni ${testimonial.client_name}`
-                            : "Tambah testimoni"
+                            : 'Tambah testimoni'
                     }
                     description="Pastikan klien sudah mengizinkan nama, kutipan, dan websitenya ditampilkan."
                 />
@@ -65,7 +72,7 @@ export default function TestimonialForm({
                                         id="business_name"
                                         name="business_name"
                                         defaultValue={
-                                            testimonial?.business_name ?? ""
+                                            testimonial?.business_name ?? ''
                                         }
                                     />
                                 </div>
@@ -85,52 +92,13 @@ export default function TestimonialForm({
                                 <InputError message={errors.website_url} />
                             </div>
                             <div className="grid gap-1.5">
-                                <Label htmlFor="industry">
-                                    Bidang usaha (untuk pengelompokan di
-                                    Portofolio)
-                                </Label>
-                                <select
-                                    id="industry"
-                                    name="industry"
-                                    defaultValue={testimonial?.industry ?? ""}
-                                    className={`${fieldClass} h-9`}
-                                >
-                                    <option value="">Lainnya</option>
-                                    {Object.entries(industries).map(
-                                        ([slug, industry]) => (
-                                            <option key={slug} value={slug}>
-                                                {industry.name}
-                                            </option>
-                                        ),
-                                    )}
-                                </select>
-                                <InputError message={errors.industry} />
-                            </div>
-                            <div className="grid gap-1.5">
-                                <Label htmlFor="description">
-                                    Deskripsi website (opsional, tampil di
-                                    Portofolio)
-                                </Label>
-                                <textarea
-                                    id="description"
-                                    name="description"
-                                    rows={2}
-                                    maxLength={300}
-                                    placeholder="Profil toko kue dengan katalog produk dan peta lokasi."
-                                    defaultValue={
-                                        testimonial?.description ?? ""
-                                    }
-                                    className={fieldClass}
-                                />
-                                <InputError message={errors.description} />
-                            </div>
-                            <div className="grid gap-1.5">
                                 <Label htmlFor="quote">Kutipan testimoni</Label>
                                 <textarea
                                     id="quote"
                                     name="quote"
                                     rows={4}
-                                    defaultValue={testimonial?.quote ?? ""}
+                                    required
+                                    defaultValue={testimonial?.quote ?? ''}
                                     className={fieldClass}
                                 />
                                 <InputError message={errors.quote} />
@@ -143,7 +111,7 @@ export default function TestimonialForm({
                                     <select
                                         id="rating"
                                         name="rating"
-                                        defaultValue={testimonial?.rating ?? ""}
+                                        defaultValue={testimonial?.rating ?? ''}
                                         className={`${fieldClass} h-9`}
                                     >
                                         <option value="">Tanpa rating</option>
@@ -224,8 +192,13 @@ export default function TestimonialForm({
                                     Tampilkan di beranda
                                 </Label>
                             </div>
-                            <div>
+                            <div className="flex flex-wrap gap-2">
                                 <Button disabled={processing}>Simpan</Button>
+                                <Button asChild variant="ghost">
+                                    <Link href={admin.testimonials.index()}>
+                                        Batal
+                                    </Link>
+                                </Button>
                             </div>
                         </>
                     )}
@@ -234,9 +207,3 @@ export default function TestimonialForm({
         </>
     );
 }
-
-TestimonialForm.layout = {
-    breadcrumbs: [
-        { title: "Suara Pengguna", href: admin.testimonials.index() },
-    ],
-};

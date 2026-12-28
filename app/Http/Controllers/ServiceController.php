@@ -32,7 +32,7 @@ class ServiceController extends Controller
             'templates' => $templates,
             'categorySlug' => is_string($service['category']) ? $service['category'] : null,
             'categories' => $templates === null ? [] : $catalog->categories()->where('templates_count', '>', 0)->values(),
-            'testimonials' => $testimonials->published()->whereNotNull('quote')->take(3)->values()->map(fn (Testimonial $t) => $t->card()),
+            'testimonials' => $testimonials->published()->shuffle()->take(3)->values()->map(fn (Testimonial $t) => $t->card()),
         ]);
     }
 }

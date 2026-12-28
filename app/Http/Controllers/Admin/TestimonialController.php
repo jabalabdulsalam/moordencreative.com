@@ -25,7 +25,7 @@ class TestimonialController extends Controller
 
     public function create(): Response
     {
-        return Inertia::render('admin/testimonials/form', ['testimonial' => null, 'industries' => config('portofolio.industries')]);
+        return Inertia::render('admin/testimonials/form', ['testimonial' => null]);
     }
 
     public function store(TestimonialRequest $request): RedirectResponse
@@ -40,7 +40,6 @@ class TestimonialController extends Controller
     {
         return Inertia::render('admin/testimonials/form', [
             'testimonial' => [...$testimonial->card(), 'has_consent' => $testimonial->has_consent, 'is_visible' => $testimonial->is_visible, 'sort_order' => $testimonial->sort_order],
-            'industries' => config('portofolio.industries'),
         ]);
     }
 

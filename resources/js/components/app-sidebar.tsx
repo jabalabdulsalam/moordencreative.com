@@ -1,5 +1,6 @@
-import { Link } from "@inertiajs/react";
+import { Link } from '@inertiajs/react';
 import {
+    BriefcaseBusiness,
     Inbox,
     Users,
     LayoutGrid,
@@ -9,10 +10,10 @@ import {
     Package,
     Settings,
     Tags,
-} from "lucide-react";
-import AppLogo from "@/components/app-logo";
-import { NavMain } from "@/components/nav-main";
-import { NavUser } from "@/components/nav-user";
+} from 'lucide-react';
+import AppLogo from '@/components/app-logo';
+import { NavMain } from '@/components/nav-main';
+import { NavUser } from '@/components/nav-user';
 import {
     Sidebar,
     SidebarContent,
@@ -21,43 +22,48 @@ import {
     SidebarMenu,
     SidebarMenuButton,
     SidebarMenuItem,
-} from "@/components/ui/sidebar";
-import { dashboard } from "@/routes";
-import admin from "@/routes/admin";
-import type { NavItem } from "@/types";
+} from '@/components/ui/sidebar';
+import { dashboard } from '@/routes';
+import admin from '@/routes/admin';
+import type { NavItem } from '@/types';
 
 const navGroups: { label: string; items: NavItem[] }[] = [
     {
-        label: "Operasional",
+        label: 'Operasional',
         items: [
-            { title: "Ringkasan", href: dashboard(), icon: LayoutGrid },
-            { title: "Pesanan", href: admin.orders.index(), icon: Inbox },
-            { title: "Klien", href: admin.clients.index(), icon: Users },
+            { title: 'Ringkasan', href: dashboard(), icon: LayoutGrid },
+            { title: 'Pesanan', href: admin.orders.index(), icon: Inbox },
+            { title: 'Klien', href: admin.clients.index(), icon: Users },
         ],
     },
     {
-        label: "Katalog",
+        label: 'Katalog',
         items: [
             {
-                title: "Template",
+                title: 'Template',
                 href: admin.templates.index(),
                 icon: LayoutTemplate,
             },
-            { title: "Kategori", href: admin.categories.index(), icon: Tags },
-            { title: "Paket", href: admin.packages.index(), icon: Package },
+            { title: 'Kategori', href: admin.categories.index(), icon: Tags },
+            { title: 'Paket', href: admin.packages.index(), icon: Package },
         ],
     },
     {
-        label: "Konten situs",
+        label: 'Konten situs',
         items: [
             {
-                title: "Suara Pengguna",
+                title: 'Portofolio',
+                href: admin.portfolios.index(),
+                icon: BriefcaseBusiness,
+            },
+            {
+                title: 'Suara Pengguna',
                 href: admin.testimonials.index(),
                 icon: MessageSquareQuote,
             },
-            { title: "Jurnal", href: admin.articles.index(), icon: Newspaper },
+            { title: 'Jurnal', href: admin.articles.index(), icon: Newspaper },
             {
-                title: "Pengaturan",
+                title: 'Pengaturan',
                 href: admin.settings.edit(),
                 icon: Settings,
             },

@@ -34,11 +34,19 @@ export type TestimonialData = {
     business_name: string | null;
     website_url: string;
     website_label: string;
-    industry: string | null;
-    description: string | null;
-    quote: string | null;
+    quote: string;
     rating: number | null;
     photo_url: string | null;
+    screenshot_url: string | null;
+};
+
+export type PortfolioData = {
+    id: number;
+    name: string;
+    website_url: string;
+    website_label: string;
+    industry: string | null;
+    description: string | null;
     screenshot_url: string | null;
 };
 

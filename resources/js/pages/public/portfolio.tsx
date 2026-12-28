@@ -10,10 +10,10 @@ import { useServices } from "@/lib/services";
 import type {
     IndustryData,
     PageMetaData,
-    TestimonialData,
+    PortfolioData,
 } from "@/types/public";
 
-function PortfolioCard({ item, tag }: { item: TestimonialData; tag: string }) {
+function PortfolioCard({ item, tag }: { item: PortfolioData; tag: string }) {
     return (
         <a
             href={item.website_url}
@@ -37,12 +37,12 @@ function PortfolioCard({ item, tag }: { item: TestimonialData; tag: string }) {
                 <span className="w-fit rounded-full bg-primary-soft px-3 py-1 text-xs font-semibold text-primary">
                     {tag}
                 </span>
-                <h3 className="text-lead">
-                    {item.business_name ?? item.client_name}
-                </h3>
-                <p className="line-clamp-3 text-sm leading-relaxed">
-                    {item.description ?? (item.quote && `“${item.quote}”`)}
-                </p>
+                <h3 className="text-lead">{item.name}</h3>
+                {item.description && (
+                    <p className="line-clamp-3 text-sm leading-relaxed">
+                        {item.description}
+                    </p>
+                )}
                 <span className="mt-auto flex items-center justify-between border-t pt-4 text-sm font-semibold text-foreground">
                     {item.website_label}
                     <span className="flex size-8 items-center justify-center rounded-full border">
@@ -61,7 +61,7 @@ export default function Portfolio({
 }: {
     meta: PageMetaData;
     industries: Record<string, IndustryData>;
-    items: TestimonialData[];
+    items: PortfolioData[];
 }) {
     const services = useServices();
     const groups = [

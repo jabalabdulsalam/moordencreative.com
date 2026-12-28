@@ -3,7 +3,6 @@
 use App\Models\Category;
 use App\Models\Package;
 use App\Models\Template;
-use App\Models\Testimonial;
 use Inertia\Testing\AssertableInertia as Assert;
 
 test('service page shows its package and templates from its category', function () {
@@ -63,12 +62,4 @@ test('service list is shared for the navigation menu', function () {
             ->where('services.0.slug', 'company-profile')
             ->where('services.0.title', 'Company Profile')
             ->missing('services.0.faqs'));
-});
-
-test('service page only shows testimonials that have a quote', function () {
-    Testimonial::factory()->create(['business_name' => 'Ada Kutipan', 'quote' => 'Websitenya rapi.', 'has_consent' => true]);
-    Testimonial::factory()->create(['business_name' => 'Tanpa Kutipan', 'quote' => null, 'has_consent' => true]);
-
-    $this->get(route('services.show', 'company-profile'))
-        ->assertInertia(fn (Assert $page) => $page->has('testimonials', 1)->where('testimonials.0.business_name', 'Ada Kutipan'));
 });

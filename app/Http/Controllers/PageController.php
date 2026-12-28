@@ -3,10 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Models\Article;
+use App\Models\Portfolio;
 use App\Models\Template;
 use App\Models\Testimonial;
 use App\Services\ArticleService;
 use App\Services\CatalogService;
+use App\Services\PortfolioService;
 use App\Services\TestimonialService;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -16,6 +18,7 @@ class PageController extends Controller
     public function __construct(
         private CatalogService $catalog,
         private TestimonialService $testimonials,
+        private PortfolioService $portfolios,
         private ArticleService $articles,
     ) {}
 
@@ -29,7 +32,7 @@ class PageController extends Controller
             'categories' => $this->catalog->categories(),
             'templates' => $this->catalog->templates()->map(fn (Template $t) => [...$t->card(), 'category_slug' => $t->category->slug]),
             'packages' => $this->catalog->packages(),
-            'testimonials' => $this->testimonials->published()->whereNotNull('quote')->values()->map(fn (Testimonial $t) => $t->card()),
+            'testimonials' => $this->testimonials->published()->shuffle()->take(5)->values()->map(fn (Testimonial $t) => $t->card()),
             'articles' => $this->articles->latest()->map(fn (Article $a) => $a->card()),
         ]);
     }
@@ -53,7 +56,7 @@ class PageController extends Controller
                 'description' => 'Website yang sudah dikerjakan Moorden Creative untuk UMKM dan lembaga, lengkap dengan cerita dari pemiliknya.',
             ],
             'industries' => config('portofolio.industries'),
-            'items' => $this->testimonials->published()->map(fn (Testimonial $t) => $t->card()),
+            'items' => $this->portfolios->published()->map(fn (Portfolio $p) => $p->card()),
         ]);
     }
 
