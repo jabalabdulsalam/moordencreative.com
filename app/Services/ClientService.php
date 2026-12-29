@@ -6,6 +6,7 @@ use App\Data\ClientData;
 use App\Data\WebsiteData;
 use App\Models\Client;
 use App\Models\Website;
+use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 
@@ -62,12 +63,12 @@ class ClientService
     {
         $until = today()->addDays($days);
 
-        return Website::with('client:id,name')
+        return array_values(Website::with('client:id,name')
             // Yang sudah lewat tenggat ikut tampil sampai tanggalnya diperbarui.
             ->where(fn (Builder $q) => $q->whereDate('domain_expires_at', '<=', $until)->orWhereDate('hosting_expires_at', '<=', $until))
             ->get()
             ->flatMap(fn (Website $website) => collect(['domain' => $website->domain_expires_at, 'hosting' => $website->hosting_expires_at])
-                ->filter(fn ($date) => $date?->lte($until))
+                ->filter(fn (?CarbonInterface $date) => $date !== null && $date->lte($until))
                 ->map(fn ($date, $kind) => [
                     'website_id' => $website->id,
                     'client_id' => $website->client_id,
@@ -78,7 +79,6 @@ class ClientService
                 ])
                 ->values())
             ->sortBy('expires_at')
-            ->values()
-            ->all();
+            ->all());
     }
 }
