@@ -17,10 +17,12 @@ jobs:
   tests:
     uses: ./.github/workflows/tests.yml
 
-  deploy:
+  build:
     needs: tests
     runs-on: ubuntu-latest
     environment: production
+    permissions:
+      contents: write
 
     steps:
       - name: Checkout code
@@ -31,7 +33,7 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # v2
         with:
-          php-version: ${{ vars.PHP_VERSION || '8.3' }}
+          php-version: ${{ vars.PHP_VERSION || '8.4' }}
           tools: composer:v2
           coverage: none
 
@@ -49,50 +51,21 @@ jobs:
           npm ci
           npm run build
           rm .env
-          tar czf "$RUNNER_TEMP/release.tgz" \
-            --exclude=./.git --exclude=./.github --exclude=./node_modules \
-            --exclude=./tests --exclude=./storage --exclude=./.env .
+          mkdir "$RUNNER_TEMP/out"
+          tar cf - --exclude=./.git --exclude=./.github --exclude=./node_modules \
+            --exclude=./tests --exclude=./storage --exclude=./.env . | tar xf - -C "$RUNNER_TEMP/out"
 
-      - name: Setup SSH
+      - name: Push to production branch
         env:
-          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
-          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SOURCE_SHA: ${{ github.sha }}
+        working-directory: ${{ runner.temp }}/out
         run: |
-          install -m 700 -d ~/.ssh
-          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/id_deploy
-          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
-          chmod 600 ~/.ssh/id_deploy ~/.ssh/known_hosts
-
-      - name: Upload and activate release
-        env:
-          SSH_TARGET: ${{ vars.SSH_USER }}@${{ vars.SSH_HOST }}
-          SSH_PORT: ${{ vars.SSH_PORT || '22' }}
-          DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
-          PHP_BIN: ${{ vars.PHP_BIN || 'php' }}
-          RELEASE: ${{ github.sha }}
-        run: |
-          SSH="ssh -i $HOME/.ssh/id_deploy -p $SSH_PORT -o BatchMode=yes $SSH_TARGET"
-
-          $SSH "mkdir -p '$DEPLOY_PATH/releases/$RELEASE' && tar xzf - -C '$DEPLOY_PATH/releases/$RELEASE'" < "$RUNNER_TEMP/release.tgz"
-
-          $SSH bash -s -- "$DEPLOY_PATH" "$RELEASE" "$PHP_BIN" <<'EOF'
-          set -euo pipefail
-          APP="$1"; REL="$APP/releases/$2"; PHP="$3"
-
-          test -f "$APP/shared/.env" || { echo "File $APP/shared/.env belum dibuat"; exit 1; }
-          mkdir -p "$APP/shared/storage/app/public" "$APP/shared/storage/logs" \
-            "$APP/shared/storage/framework/cache/data" "$APP/shared/storage/framework/sessions" \
-            "$APP/shared/storage/framework/views"
-
-          cd "$REL"
-          ln -sfn "$APP/shared/.env" .env
-          ln -sfn "$APP/shared/storage" storage
-          "$PHP" artisan storage:link
-          "$PHP" artisan migrate --force
-          "$PHP" artisan optimize
-
-          ln -sfn "$REL" "$APP/current"
-
-          # Simpan 5 rilis terakhir untuk rollback.
-          cd "$APP/releases" && ls -1t | tail -n +6 | xargs -r rm -rf
-          EOF
+          git init -q -b production
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # vendor dan public/build di-ignore di main, jadi harus dipaksa masuk.
+          git add -A -f
+          git commit -q -m "Rilis dari $SOURCE_SHA"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" HEAD:production
