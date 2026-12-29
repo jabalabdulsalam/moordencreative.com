@@ -128,30 +128,10 @@ class OrderService
                 }
             });
 
-        $bucket = function (int $count, string $unit, callable $key) use ($payments, $today): array {
-            $start = match ($unit) {
-                'day' => $today->copy(),
-                'week' => $today->copy()->startOfWeek(CarbonInterface::MONDAY),
-                'month' => $today->copy()->startOfMonth(),
-            };
-            $series = [];
-            for ($i = $count - 1; $i >= 0; $i--) {
-                $label = $start->copy()->sub($unit, $i)->toDateString();
-                $series[$label] = ['label' => $label, 'down_payment' => 0, 'final_payment' => 0];
-            }
-            foreach ($payments as [$date, $field, $amount]) {
-                if (isset($series[$k = $key($date)])) {
-                    $series[$k][$field] += $amount;
-                }
-            }
-
-            return array_values($series);
-        };
-
         $cashflow = [
-            '30d' => $bucket(30, 'day', fn (CarbonInterface $d) => $d->toDateString()),
-            '90d' => $bucket(13, 'week', fn (CarbonInterface $d) => $d->copy()->startOfWeek(CarbonInterface::MONDAY)->toDateString()),
-            '1y' => $bucket(12, 'month', fn (CarbonInterface $d) => $d->copy()->startOfMonth()->toDateString()),
+            '30d' => $this->cashflowSeries($payments, 30, 'day', fn (CarbonInterface $d) => $d->toDateString()),
+            '90d' => $this->cashflowSeries($payments, 13, 'week', fn (CarbonInterface $d) => $d->copy()->startOfWeek(CarbonInterface::MONDAY)->toDateString()),
+            '1y' => $this->cashflowSeries($payments, 12, 'month', fn (CarbonInterface $d) => $d->copy()->startOfMonth()->toDateString()),
         ];
 
         $received = array_map(fn (array $m) => ['label' => $m['label'], 'value' => $m['down_payment'] + $m['final_payment']], array_slice($cashflow['1y'], -6));
@@ -169,6 +149,38 @@ class OrderService
             'oldest_new_days' => $oldestNew === null ? null : (int) Carbon::parse($oldestNew)->startOfDay()->diffInDays($today),
             'cashflow' => $cashflow,
         ];
+    }
+
+    /**
+     * @param  list<array{0: CarbonInterface, 1: 'down_payment'|'final_payment', 2: int}>  $payments
+     * @param  'day'|'week'|'month'  $unit
+     * @param  callable(CarbonInterface): string  $key
+     * @return list<array{label: string, down_payment: int, final_payment: int}>
+     */
+    private function cashflowSeries(array $payments, int $count, string $unit, callable $key): array
+    {
+        $today = today();
+        $start = match ($unit) {
+            'day' => $today,
+            'week' => $today->startOfWeek(CarbonInterface::MONDAY),
+            'month' => $today->startOfMonth(),
+        };
+        $totals = [];
+        foreach ($payments as [$date, $field, $amount]) {
+            $k = $key($date);
+            $totals[$k][$field] = ($totals[$k][$field] ?? 0) + $amount;
+        }
+        $series = [];
+        for ($i = $count - 1; $i >= 0; $i--) {
+            $label = $start->copy()->sub($unit, $i)->toDateString();
+            $series[] = [
+                'label' => $label,
+                'down_payment' => $totals[$label]['down_payment'] ?? 0,
+                'final_payment' => $totals[$label]['final_payment'] ?? 0,
+            ];
+        }
+
+        return $series;
     }
 
     /**

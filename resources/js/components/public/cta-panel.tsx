@@ -1,15 +1,15 @@
-import { Link, usePage } from "@inertiajs/react";
-import { ArrowRight } from "lucide-react";
-import { SectionLabel } from "@/components/public/section";
-import { Button } from "@/components/ui/button";
-import { whatsappUrl } from "@/lib/whatsapp";
-import order from "@/routes/order";
+import { Link, usePage } from '@inertiajs/react';
+import { ArrowRight } from 'lucide-react';
+import { SectionLabel } from '@/components/public/section';
+import { Button } from '@/components/ui/button';
+import { whatsappUrl } from '@/lib/whatsapp';
+import order from '@/routes/order';
 
 export default function CtaPanel({
     number,
     title,
     text,
-    orderLabel = "Pesan Website",
+    orderLabel = 'Pesan Website',
 }: {
     number: string;
     title: string;
@@ -55,7 +55,7 @@ export default function CtaPanel({
                                     <a
                                         href={whatsappUrl(
                                             contact.whatsapp,
-                                            "Halo Moorden Creative, saya ingin bertanya.",
+                                            'Halo Moorden Creative, saya ingin bertanya.',
                                         )}
                                         target="_blank"
                                         rel="noopener noreferrer"

@@ -54,7 +54,8 @@ return [
 
     'url' => env('APP_URL', 'http://localhost'),
 
-    'demo_domain' => env('DEMO_DOMAIN', 'demo.'.parse_url((string) env('APP_URL', 'http://localhost'), PHP_URL_HOST)),
+    // `?:` bukan default env(): DEMO_DOMAIN= kosong akan membuat rute demo menelan semua URL.
+    'demo_domain' => env('DEMO_DOMAIN') ?: 'demo.'.parse_url((string) env('APP_URL', 'http://localhost'), PHP_URL_HOST),
 
     'contact' => [
         'whatsapp' => env('CONTACT_WHATSAPP'),

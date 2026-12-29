@@ -1,4 +1,4 @@
-import { Head, Link } from "@inertiajs/react";
+import { Head, Link } from '@inertiajs/react';
 import {
     ArrowDownRight,
     ArrowUpRight,
@@ -10,21 +10,21 @@ import {
     Receipt,
     Wallet,
     Workflow,
-} from "lucide-react";
-import type { ComponentType, ReactNode } from "react";
-import CashflowChart from "@/components/dashboard/cashflow-chart";
+} from 'lucide-react';
+import type { ComponentType, ReactNode } from 'react';
+import CashflowChart from '@/components/dashboard/cashflow-chart';
 import type {
     CashflowPoint,
     CashflowRange,
-} from "@/components/dashboard/cashflow-chart";
-import PipelineRing from "@/components/dashboard/pipeline-ring";
-import { Panel as Card, PanelEmpty as Empty } from "@/components/panel";
-import { daysUntil } from "@/components/expiry-date";
-import OrderStatusBadge from "@/components/order-status-badge";
-import { formatDate, formatRupiah } from "@/lib/format";
-import { cn } from "@/lib/utils";
-import { dashboard } from "@/routes";
-import admin from "@/routes/admin";
+} from '@/components/dashboard/cashflow-chart';
+import PipelineRing from '@/components/dashboard/pipeline-ring';
+import { Panel as Card, PanelEmpty as Empty } from '@/components/panel';
+import { daysUntil } from '@/components/expiry-date';
+import OrderStatusBadge from '@/components/order-status-badge';
+import { formatDate, formatRupiah } from '@/lib/format';
+import { cn } from '@/lib/utils';
+import { dashboard } from '@/routes';
+import admin from '@/routes/admin';
 
 type LatestOrder = {
     id: number;
@@ -40,7 +40,7 @@ type Expiring = {
     client_id: number;
     client_name: string;
     domain: string;
-    kind: "domain" | "hosting";
+    kind: 'domain' | 'hosting';
     expires_at: string;
 };
 
@@ -59,35 +59,35 @@ type Stats = {
 };
 
 const pipeline = [
-    { status: "baru", dot: "bg-primary", stroke: "stroke-primary" },
+    { status: 'baru', dot: 'bg-primary', stroke: 'stroke-primary' },
     {
-        status: "dibahas",
-        dot: "bg-foreground/75",
-        stroke: "stroke-foreground/75",
+        status: 'dibahas',
+        dot: 'bg-foreground/75',
+        stroke: 'stroke-foreground/75',
     },
-    { status: "deal", dot: "bg-foreground/50", stroke: "stroke-foreground/50" },
+    { status: 'deal', dot: 'bg-foreground/50', stroke: 'stroke-foreground/50' },
     {
-        status: "dikerjakan",
-        dot: "bg-foreground/30",
-        stroke: "stroke-foreground/30",
+        status: 'dikerjakan',
+        dot: 'bg-foreground/30',
+        stroke: 'stroke-foreground/30',
     },
     {
-        status: "selesai",
-        dot: "bg-foreground/15",
-        stroke: "stroke-foreground/15",
+        status: 'selesai',
+        dot: 'bg-foreground/15',
+        stroke: 'stroke-foreground/15',
     },
 ];
 
 const focusRing =
-    "outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+    'outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background';
 
-const month = new Intl.DateTimeFormat("id-ID", {
-    month: "long",
-    year: "numeric",
+const month = new Intl.DateTimeFormat('id-ID', {
+    month: 'long',
+    year: 'numeric',
 }).format(new Date());
 
 const monthName = (label: string) =>
-    new Intl.DateTimeFormat("id-ID", { month: "long" }).format(
+    new Intl.DateTimeFormat('id-ID', { month: 'long' }).format(
         new Date(`${label}T00:00:00`),
     );
 
@@ -158,11 +158,11 @@ export default function Dashboard({
                         note={`dari ${money.outstanding_orders} pesanan`}
                     />
                     <Link
-                        href={admin.orders.index({ query: { status: "baru" } })}
+                        href={admin.orders.index({ query: { status: 'baru' } })}
                         className={cn(
-                            "bg-card transition-colors hover:bg-muted/50",
+                            'bg-card transition-colors hover:bg-muted/50',
                             focusRing,
-                            "focus-visible:ring-offset-0 focus-visible:ring-inset",
+                            'focus-visible:ring-offset-0 focus-visible:ring-inset',
                         )}
                     >
                         <StatCard
@@ -172,7 +172,7 @@ export default function Dashboard({
                             accent={waiting > 0}
                             note={
                                 stats.oldest_new_days === null
-                                    ? "Tidak ada yang menunggu"
+                                    ? 'Tidak ada yang menunggu'
                                     : `terlama ${stats.oldest_new_days} hari`
                             }
                         />
@@ -211,13 +211,13 @@ export default function Dashboard({
                                                 query: { status },
                                             })}
                                             className={cn(
-                                                "-mx-2 flex items-center gap-3 rounded-lg px-2 py-2 text-sm transition-colors hover:bg-muted/60",
+                                                '-mx-2 flex items-center gap-3 rounded-lg px-2 py-2 text-sm transition-colors hover:bg-muted/60',
                                                 focusRing,
                                             )}
                                         >
                                             <span
                                                 className={cn(
-                                                    "h-3 w-1 rounded-full",
+                                                    'h-3 w-1 rounded-full',
                                                     dot,
                                                 )}
                                             />
@@ -243,7 +243,7 @@ export default function Dashboard({
                             <Link
                                 href={admin.orders.index()}
                                 className={cn(
-                                    "rounded-md text-sm font-semibold text-primary-hover hover:underline",
+                                    'rounded-md text-sm font-semibold text-primary-hover hover:underline',
                                     focusRing,
                                 )}
                             >
@@ -285,7 +285,7 @@ export default function Dashboard({
                                                             order.id,
                                                         )}
                                                         className={cn(
-                                                            "rounded-sm font-mono text-muted-foreground tabular-nums after:absolute after:inset-0",
+                                                            'rounded-sm font-mono text-muted-foreground tabular-nums after:absolute after:inset-0',
                                                             focusRing,
                                                         )}
                                                     >
@@ -342,9 +342,9 @@ export default function Dashboard({
                                                     item.client_id,
                                                 )}
                                                 className={cn(
-                                                    "flex items-center justify-between gap-4 px-5 py-3 transition-colors hover:bg-muted/50",
+                                                    'flex items-center justify-between gap-4 px-5 py-3 transition-colors hover:bg-muted/50',
                                                     focusRing,
-                                                    "focus-visible:ring-offset-0 focus-visible:ring-inset",
+                                                    'focus-visible:ring-offset-0 focus-visible:ring-inset',
                                                 )}
                                             >
                                                 <span className="flex min-w-0 flex-col gap-0.5">
@@ -352,18 +352,18 @@ export default function Dashboard({
                                                         {item.domain}
                                                     </span>
                                                     <span className="truncate text-xs text-muted-foreground">
-                                                        {item.kind === "domain"
-                                                            ? "Domain"
-                                                            : "Hosting"}{" "}
+                                                        {item.kind === 'domain'
+                                                            ? 'Domain'
+                                                            : 'Hosting'}{' '}
                                                         · {item.client_name}
                                                     </span>
                                                 </span>
                                                 <span
                                                     className={cn(
-                                                        "shrink-0 font-mono text-sm tabular-nums",
+                                                        'shrink-0 font-mono text-sm tabular-nums',
                                                         days <= 7
-                                                            ? "text-primary-hover"
-                                                            : "text-muted-foreground",
+                                                            ? 'text-primary-hover'
+                                                            : 'text-muted-foreground',
                                                     )}
                                                     title={formatDate(
                                                         item.expires_at,
@@ -372,7 +372,7 @@ export default function Dashboard({
                                                     {days < 0
                                                         ? `lewat ${-days} hari`
                                                         : days === 0
-                                                          ? "hari ini"
+                                                          ? 'hari ini'
                                                           : `${days} hari`}
                                                 </span>
                                             </Link>
@@ -413,8 +413,8 @@ function StatCard({
                 <div className="flex min-w-0 flex-col gap-1">
                     <span
                         className={cn(
-                            "truncate text-2xl font-semibold tabular-nums",
-                            accent ? "text-primary-hover" : "text-foreground",
+                            'truncate text-2xl font-semibold tabular-nums',
+                            accent ? 'text-primary-hover' : 'text-foreground',
                         )}
                     >
                         {value}
@@ -437,7 +437,7 @@ function Delta({ trend }: { trend: Trend }) {
                 kosong
             </>
         ) : (
-            "Belum ada bulan ini dan lalu"
+            'Belum ada bulan ini dan lalu'
         );
     }
 
@@ -448,14 +448,14 @@ function Delta({ trend }: { trend: Trend }) {
         <>
             <span
                 className={cn(
-                    "inline-flex items-center font-semibold tabular-nums",
-                    up ? "text-jade" : "text-destructive",
+                    'inline-flex items-center font-semibold tabular-nums',
+                    up ? 'text-jade' : 'text-destructive',
                 )}
             >
                 <Arrow className="size-3.5" aria-hidden />
-                {up ? "+" : "−"}
-                {Math.abs(trend.change).toLocaleString("id-ID")}%
-            </span>{" "}
+                {up ? '+' : '−'}
+                {Math.abs(trend.change).toLocaleString('id-ID')}%
+            </span>{' '}
             dibanding bulan lalu
         </>
     );
@@ -465,7 +465,7 @@ function SparkBars({
     series,
     format,
 }: {
-    series: Trend["series"];
+    series: Trend['series'];
     format: (value: number) => string;
 }) {
     const max = Math.max(1, ...series.map((p) => p.value));
@@ -477,10 +477,10 @@ function SparkBars({
                     key={p.label}
                     title={`${monthName(p.label)}: ${format(p.value)}`}
                     className={cn(
-                        "w-1 rounded-full",
+                        'w-1 rounded-full',
                         i === series.length - 1
-                            ? "bg-foreground"
-                            : "bg-foreground/20",
+                            ? 'bg-foreground'
+                            : 'bg-foreground/20',
                     )}
                     style={{ height: `${Math.max(8, (p.value / max) * 100)}%` }}
                 />
@@ -489,14 +489,14 @@ function SparkBars({
     );
 }
 
-function SparkLine({ series }: { series: Trend["series"] }) {
+function SparkLine({ series }: { series: Trend['series'] }) {
     const max = Math.max(1, ...series.map((p) => p.value));
     const points = series
         .map(
             (p, i) =>
                 `${(i / (series.length - 1)) * 56 + 2},${38 - (p.value / max) * 34}`,
         )
-        .join(" ");
+        .join(' ');
 
     return (
         <svg
@@ -517,5 +517,5 @@ function SparkLine({ series }: { series: Trend["series"] }) {
 }
 
 Dashboard.layout = {
-    breadcrumbs: [{ title: "Ringkasan", href: dashboard() }],
+    breadcrumbs: [{ title: 'Ringkasan', href: dashboard() }],
 };

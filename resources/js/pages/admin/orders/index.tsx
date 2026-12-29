@@ -1,7 +1,7 @@
-import { Form, Head, Link } from "@inertiajs/react";
-import { ClipboardList, Search, X } from "lucide-react";
-import OrderStatusBadge from "@/components/order-status-badge";
-import { Panel, PanelEmpty } from "@/components/panel";
+import { Form, Head, Link } from '@inertiajs/react';
+import { ClipboardList, Search, X } from 'lucide-react';
+import OrderStatusBadge from '@/components/order-status-badge';
+import { Panel, PanelEmpty } from '@/components/panel';
 import {
     Table,
     TableBody,
@@ -9,13 +9,13 @@ import {
     TableHead,
     TableHeader,
     TableRow,
-} from "@/components/ui/table";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { daysUntil } from "@/components/expiry-date";
-import { formatDate } from "@/lib/format";
-import { cn } from "@/lib/utils";
-import admin from "@/routes/admin";
+} from '@/components/ui/table';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { daysUntil } from '@/components/expiry-date';
+import { formatDate } from '@/lib/format';
+import { cn } from '@/lib/utils';
+import admin from '@/routes/admin';
 
 type OrderRow = {
     id: number;
@@ -39,13 +39,13 @@ function PendingAge({ date }: { date: string }) {
     return (
         <span
             className={cn(
-                "w-fit text-sm tabular-nums",
+                'w-fit text-sm tabular-nums',
                 days >= 2
-                    ? "rounded bg-light-yellow px-1.5 font-semibold text-foreground"
-                    : "text-muted-foreground",
+                    ? 'rounded bg-light-yellow px-1.5 font-semibold text-foreground'
+                    : 'text-muted-foreground',
             )}
         >
-            {days < 1 ? "Baru masuk hari ini" : `${days} hari belum dibalas`}
+            {days < 1 ? 'Baru masuk hari ini' : `${days} hari belum dibalas`}
         </span>
     );
 }
@@ -77,7 +77,7 @@ export default function OrdersIndex({
                     <h1 className="text-title">Pesanan</h1>
                     <p className="text-sm text-muted-foreground tabular-nums">
                         {orders.total} pesanan
-                        {filters.q || filters.status ? " cocok" : ""}
+                        {filters.q || filters.status ? ' cocok' : ''}
                     </p>
                 </header>
 
@@ -99,7 +99,7 @@ export default function OrdersIndex({
                             <Input
                                 name="q"
                                 type="search"
-                                defaultValue={filters.q ?? ""}
+                                defaultValue={filters.q ?? ''}
                                 placeholder="Nomor, nama, usaha, email, atau WhatsApp"
                                 aria-label="Cari pesanan"
                                 className="max-w-md"
@@ -129,21 +129,21 @@ export default function OrdersIndex({
                         >
                             {[null, ...Object.keys(counts)].map((status) => (
                                 <Link
-                                    key={status ?? "semua"}
+                                    key={status ?? 'semua'}
                                     href={statusLink(status)}
                                     aria-current={
                                         filters.status === status
-                                            ? "page"
+                                            ? 'page'
                                             : undefined
                                     }
                                     className={cn(
-                                        "inline-flex h-8 items-center gap-2 rounded-lg border px-3 text-sm capitalize transition-colors",
+                                        'inline-flex h-8 items-center gap-2 rounded-lg border px-3 text-sm capitalize transition-colors',
                                         filters.status === status
-                                            ? "border-foreground/20 bg-muted font-semibold text-foreground"
-                                            : "border-transparent text-muted-foreground hover:bg-muted/60 hover:text-foreground",
+                                            ? 'border-foreground/20 bg-muted font-semibold text-foreground'
+                                            : 'border-transparent text-muted-foreground hover:bg-muted/60 hover:text-foreground',
                                     )}
                                 >
-                                    {status ?? "Semua"}
+                                    {status ?? 'Semua'}
                                     <span className="text-xs text-muted-foreground tabular-nums">
                                         {status ? counts[status] : total}
                                     </span>
@@ -182,10 +182,10 @@ export default function OrdersIndex({
                                                     {order.business_name}
                                                 </Link>
                                                 <span className="text-xs text-muted-foreground tabular-nums">
-                                                    {order.number} ·{" "}
+                                                    {order.number} ·{' '}
                                                     {order.name}
                                                 </span>
-                                                {order.status === "baru" && (
+                                                {order.status === 'baru' && (
                                                     <PendingAge
                                                         date={order.created_at}
                                                     />
@@ -223,19 +223,19 @@ export default function OrdersIndex({
                                         key={index}
                                         href={link.url}
                                         aria-current={
-                                            link.active ? "page" : undefined
+                                            link.active ? 'page' : undefined
                                         }
                                         className={cn(
-                                            "inline-flex h-8 items-center rounded-lg border px-3 text-sm tabular-nums transition-colors",
+                                            'inline-flex h-8 items-center rounded-lg border px-3 text-sm tabular-nums transition-colors',
                                             link.active
-                                                ? "border-foreground/20 bg-muted font-semibold"
-                                                : "border-transparent text-muted-foreground hover:bg-muted/60 hover:text-foreground",
+                                                ? 'border-foreground/20 bg-muted font-semibold'
+                                                : 'border-transparent text-muted-foreground hover:bg-muted/60 hover:text-foreground',
                                         )}
                                     >
                                         {index === 0
-                                            ? "‹ Sebelumnya"
+                                            ? '‹ Sebelumnya'
                                             : index === lastLink
-                                              ? "Berikutnya ›"
+                                              ? 'Berikutnya ›'
                                               : link.label}
                                     </Link>
                                 ) : null,
@@ -249,5 +249,5 @@ export default function OrdersIndex({
 }
 
 OrdersIndex.layout = {
-    breadcrumbs: [{ title: "Pesanan", href: admin.orders.index() }],
+    breadcrumbs: [{ title: 'Pesanan', href: admin.orders.index() }],
 };

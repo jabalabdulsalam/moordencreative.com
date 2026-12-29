@@ -2,6 +2,7 @@
 
 namespace App\Listeners;
 
+use App\Models\User;
 use Illuminate\Auth\Events\Login;
 use Illuminate\Support\Facades\Auth;
 
@@ -11,7 +12,7 @@ class ConfirmPasswordForTwoFactorSetup
 
     public function handle(Login $event): void
     {
-        if ($event->user->two_factor_confirmed_at || Auth::guard($event->guard)->viaRemember()) {
+        if (! $event->user instanceof User || $event->user->two_factor_confirmed_at || Auth::guard($event->guard)->viaRemember()) {
             return;
         }
 

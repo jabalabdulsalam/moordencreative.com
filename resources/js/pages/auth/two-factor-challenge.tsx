@@ -1,20 +1,20 @@
-import { Form, Head, setLayoutProps } from "@inertiajs/react";
-import { REGEXP_ONLY_DIGITS } from "input-otp";
-import { useMemo, useState } from "react";
-import InputError from "@/components/input-error";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { Form, Head, setLayoutProps } from '@inertiajs/react';
+import { REGEXP_ONLY_DIGITS } from 'input-otp';
+import { useMemo, useState } from 'react';
+import InputError from '@/components/input-error';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 import {
     InputOTP,
     InputOTPGroup,
     InputOTPSlot,
-} from "@/components/ui/input-otp";
-import { OTP_MAX_LENGTH } from "@/hooks/use-two-factor-auth";
-import { store } from "@/routes/two-factor/login";
+} from '@/components/ui/input-otp';
+import { OTP_MAX_LENGTH } from '@/hooks/use-two-factor-auth';
+import { store } from '@/routes/two-factor/login';
 
 export default function TwoFactorChallenge() {
     const [showRecoveryInput, setShowRecoveryInput] = useState<boolean>(false);
-    const [code, setCode] = useState<string>("");
+    const [code, setCode] = useState<string>('');
 
     const authConfigContent = useMemo<{
         title: string;
@@ -23,18 +23,18 @@ export default function TwoFactorChallenge() {
     }>(() => {
         if (showRecoveryInput) {
             return {
-                title: "Kode cadangan",
+                title: 'Kode cadangan',
                 description:
-                    "Masukkan salah satu kode cadangan Anda untuk melanjutkan.",
-                toggleText: "masuk dengan kode dari aplikasi",
+                    'Masukkan salah satu kode cadangan Anda untuk melanjutkan.',
+                toggleText: 'masuk dengan kode dari aplikasi',
             };
         }
 
         return {
-            title: "Kode verifikasi",
+            title: 'Kode verifikasi',
             description:
-                "Masukkan kode 6 digit dari aplikasi autentikator Anda.",
-            toggleText: "masuk dengan kode cadangan",
+                'Masukkan kode 6 digit dari aplikasi autentikator Anda.',
+            toggleText: 'masuk dengan kode cadangan',
         };
     }, [showRecoveryInput]);
 
@@ -46,7 +46,7 @@ export default function TwoFactorChallenge() {
     const toggleRecoveryMode = (clearErrors: () => void): void => {
         setShowRecoveryInput(!showRecoveryInput);
         clearErrors();
-        setCode("");
+        setCode('');
     };
 
     return (

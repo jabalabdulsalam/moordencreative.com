@@ -1,4 +1,4 @@
-import type { ComponentType, ReactNode } from "react";
+import type { ComponentType, ReactNode } from 'react';
 
 // Kartu berbingkai dengan baris judul, dipakai Ringkasan dan halaman daftar admin.
 export function Panel({
@@ -19,7 +19,7 @@ export function Panel({
                     {Icon && <Icon className="size-4 text-muted-foreground" />}
                     {title}
                 </h2>
-                {typeof action === "string" ? (
+                {typeof action === 'string' ? (
                     <span className="text-xs text-muted-foreground">
                         {action}
                     </span>

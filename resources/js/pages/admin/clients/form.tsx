@@ -1,15 +1,15 @@
-import { Form, Head, Link, setLayoutProps } from "@inertiajs/react";
-import ClientController from "@/actions/App/Http/Controllers/Admin/ClientController";
-import WebsiteController from "@/actions/App/Http/Controllers/Admin/WebsiteController";
-import ConfirmDelete from "@/components/confirm-delete";
-import ExpiryDate from "@/components/expiry-date";
-import Heading from "@/components/heading";
-import InputError from "@/components/input-error";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import admin from "@/routes/admin";
-import type { Website } from "./index";
+import { Form, Head, Link, setLayoutProps } from '@inertiajs/react';
+import ClientController from '@/actions/App/Http/Controllers/Admin/ClientController';
+import WebsiteController from '@/actions/App/Http/Controllers/Admin/WebsiteController';
+import ConfirmDelete from '@/components/confirm-delete';
+import ExpiryDate from '@/components/expiry-date';
+import Heading from '@/components/heading';
+import InputError from '@/components/input-error';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import admin from '@/routes/admin';
+import type { Website } from './index';
 
 type ClientForm = {
     id: number;
@@ -21,7 +21,7 @@ type ClientForm = {
 };
 
 const textareaClass =
-    "rounded-xl border border-input bg-transparent px-3 py-2 text-sm shadow-xs focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none";
+    'rounded-xl border border-input bg-transparent px-3 py-2 text-sm shadow-xs focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none';
 
 function WebsiteFields({
     website,
@@ -30,7 +30,7 @@ function WebsiteFields({
     website?: Website;
     errors: Record<string, string | undefined>;
 }) {
-    const id = website?.id ?? "new";
+    const id = website?.id ?? 'new';
 
     return (
         <div className="grid gap-3 sm:grid-cols-2">
@@ -50,7 +50,7 @@ function WebsiteFields({
                 <Input
                     id={`package-${id}`}
                     name="package"
-                    defaultValue={website?.package ?? ""}
+                    defaultValue={website?.package ?? ''}
                 />
                 <InputError message={errors.package} />
             </div>
@@ -61,7 +61,7 @@ function WebsiteFields({
                     name="domain_expires_at"
                     type="date"
                     defaultValue={
-                        website?.domain_expires_at?.slice(0, 10) ?? ""
+                        website?.domain_expires_at?.slice(0, 10) ?? ''
                     }
                 />
                 <InputError message={errors.domain_expires_at} />
@@ -73,7 +73,7 @@ function WebsiteFields({
                     name="hosting_expires_at"
                     type="date"
                     defaultValue={
-                        website?.hosting_expires_at?.slice(0, 10) ?? ""
+                        website?.hosting_expires_at?.slice(0, 10) ?? ''
                     }
                 />
                 <InputError message={errors.hosting_expires_at} />
@@ -91,11 +91,11 @@ export default function ClientFormPage({
         ? ClientController.update.form(client.id)
         : ClientController.store.form();
 
-    const title = client ? client.name : "Tambah klien";
+    const title = client ? client.name : 'Tambah klien';
 
     setLayoutProps({
         breadcrumbs: [
-            { title: "Klien", href: admin.clients.index() },
+            { title: 'Klien', href: admin.clients.index() },
             { title, href: admin.clients.index() },
         ],
     });
@@ -105,7 +105,7 @@ export default function ClientFormPage({
             <Head title={title} />
             <div className="mx-auto flex w-full max-w-3xl flex-col gap-8 p-6 lg:p-8">
                 <section className="flex flex-col gap-4">
-                    <Heading title={client ? client.name : "Tambah klien"} />
+                    <Heading title={client ? client.name : 'Tambah klien'} />
                     <Form
                         {...action}
                         options={{ preserveScroll: true }}
@@ -134,7 +134,7 @@ export default function ClientFormPage({
                                             id="email"
                                             name="email"
                                             type="email"
-                                            defaultValue={client?.email ?? ""}
+                                            defaultValue={client?.email ?? ''}
                                         />
                                         <InputError message={errors.email} />
                                     </div>
@@ -147,7 +147,7 @@ export default function ClientFormPage({
                                             name="whatsapp"
                                             type="tel"
                                             defaultValue={
-                                                client?.whatsapp ?? ""
+                                                client?.whatsapp ?? ''
                                             }
                                             aria-describedby="whatsapp-hint"
                                         />
@@ -168,7 +168,7 @@ export default function ClientFormPage({
                                         id="notes"
                                         name="notes"
                                         rows={3}
-                                        defaultValue={client?.notes ?? ""}
+                                        defaultValue={client?.notes ?? ''}
                                         className={textareaClass}
                                     />
                                     <InputError message={errors.notes} />

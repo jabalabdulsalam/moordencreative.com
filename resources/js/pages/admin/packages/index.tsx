@@ -1,11 +1,11 @@
-import { Head, Link } from "@inertiajs/react";
-import { Package, Pencil, Plus } from "lucide-react";
-import PackageController from "@/actions/App/Http/Controllers/Admin/PackageController";
-import ConfirmDelete from "@/components/confirm-delete";
-import Heading from "@/components/heading";
-import { Panel, PanelEmpty } from "@/components/panel";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Head, Link } from '@inertiajs/react';
+import { Package, Pencil, Plus } from 'lucide-react';
+import PackageController from '@/actions/App/Http/Controllers/Admin/PackageController';
+import ConfirmDelete from '@/components/confirm-delete';
+import Heading from '@/components/heading';
+import { Panel, PanelEmpty } from '@/components/panel';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import {
     Table,
     TableBody,
@@ -13,9 +13,9 @@ import {
     TableHead,
     TableHeader,
     TableRow,
-} from "@/components/ui/table";
-import { formatPackagePrice } from "@/lib/format";
-import admin from "@/routes/admin";
+} from '@/components/ui/table';
+import { formatPackagePrice } from '@/lib/format';
+import admin from '@/routes/admin';
 
 type PackageRow = {
     id: number;
@@ -91,7 +91,7 @@ export default function PackagesIndex({
                                                     `${pkg.features.length} poin isi`,
                                                 ]
                                                     .filter(Boolean)
-                                                    .join(" · ")}
+                                                    .join(' · ')}
                                             </span>
                                         </TableCell>
                                         <TableCell className="text-right font-medium whitespace-nowrap tabular-nums">
@@ -108,13 +108,13 @@ export default function PackagesIndex({
                                                 <Badge
                                                     variant={
                                                         pkg.is_visible
-                                                            ? "outline"
-                                                            : "secondary"
+                                                            ? 'outline'
+                                                            : 'secondary'
                                                     }
                                                 >
                                                     {pkg.is_visible
-                                                        ? "Tampil"
-                                                        : "Disembunyikan"}
+                                                        ? 'Tampil'
+                                                        : 'Disembunyikan'}
                                                 </Badge>
                                             </div>
                                         </TableCell>
@@ -153,5 +153,5 @@ export default function PackagesIndex({
 }
 
 PackagesIndex.layout = {
-    breadcrumbs: [{ title: "Paket", href: admin.packages.index() }],
+    breadcrumbs: [{ title: 'Paket', href: admin.packages.index() }],
 };

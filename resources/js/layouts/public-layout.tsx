@@ -1,4 +1,4 @@
-import { Link, usePage } from "@inertiajs/react";
+import { Link, usePage } from '@inertiajs/react';
 import {
     ArrowRight,
     Clock,
@@ -6,13 +6,13 @@ import {
     Mail,
     Menu,
     MessageCircle,
-} from "lucide-react";
-import { useState } from "react";
-import type { ReactNode } from "react";
-import AppLogoIcon from "@/components/app-logo-icon";
-import RollText from "@/components/public/roll-text";
-import Ticker from "@/components/public/ticker";
-import { Button } from "@/components/ui/button";
+} from 'lucide-react';
+import { useState } from 'react';
+import type { ReactNode } from 'react';
+import AppLogoIcon from '@/components/app-logo-icon';
+import RollText from '@/components/public/roll-text';
+import Ticker from '@/components/public/ticker';
+import { Button } from '@/components/ui/button';
 import {
     NavigationMenu,
     NavigationMenuContent,
@@ -20,17 +20,17 @@ import {
     NavigationMenuLink,
     NavigationMenuList,
     NavigationMenuTrigger,
-} from "@/components/ui/navigation-menu";
+} from '@/components/ui/navigation-menu';
 import {
     Sheet,
     SheetContent,
     SheetTitle,
     SheetTrigger,
-} from "@/components/ui/sheet";
-import { useReveal } from "@/hooks/use-reveal";
-import { useServices } from "@/lib/services";
-import { cn } from "@/lib/utils";
-import { whatsappUrl } from "@/lib/whatsapp";
+} from '@/components/ui/sheet';
+import { useReveal } from '@/hooks/use-reveal';
+import { useServices } from '@/lib/services';
+import { cn } from '@/lib/utils';
+import { whatsappUrl } from '@/lib/whatsapp';
 import {
     contact as contactRoute,
     faq,
@@ -39,34 +39,34 @@ import {
     login,
     packages,
     portfolio,
-} from "@/routes";
-import catalog from "@/routes/catalog";
-import journal from "@/routes/journal";
-import order from "@/routes/order";
+} from '@/routes';
+import catalog from '@/routes/catalog';
+import journal from '@/routes/journal';
+import order from '@/routes/order';
 
 const nav = [
-    { label: "Cari Design", href: catalog.index().url },
-    { label: "Layanan", href: packages().url, dropdown: true },
-    { label: "Portofolio", href: portfolio().url },
+    { label: 'Cari Design', href: catalog.index().url },
+    { label: 'Layanan', href: packages().url, dropdown: true },
+    { label: 'Portofolio', href: portfolio().url },
     {
-        label: "Tutorial",
-        href: journal.index({ query: { kategori: "Tutorial" } }).url,
+        label: 'Tutorial',
+        href: journal.index({ query: { kategori: 'Tutorial' } }).url,
     },
-    { label: "Pertanyaan", href: faq().url },
-    { label: "Blog", href: journal.index().url },
+    { label: 'Pertanyaan', href: faq().url },
+    { label: 'Blog', href: journal.index().url },
 ];
 
 /** Menu aktif: cocokkan alamat lengkap dulu (untuk Tutorial ber-query), lalu jalurnya saja. */
 function activeHref(pageUrl: string): string | undefined {
     const path = pageUrl.split(/[?#]/)[0];
 
-    if (path.startsWith("/layanan/")) {
+    if (path.startsWith('/layanan/')) {
         return packages().url;
     }
 
     return (
         nav.find((item) => item.href === pageUrl)?.href ??
-        nav.find((item) => !item.href.includes("?") && item.href === path)?.href
+        nav.find((item) => !item.href.includes('?') && item.href === path)?.href
     );
 }
 
@@ -80,9 +80,9 @@ function NavLink({
     href: string;
     className: string;
     children: ReactNode;
-    "aria-current"?: "page";
+    'aria-current'?: 'page';
 }) {
-    return href.includes("#") ? (
+    return href.includes('#') ? (
         <a href={href} className={className} {...props}>
             {children}
         </a>
@@ -94,7 +94,7 @@ function NavLink({
 }
 
 const mobileLinkClass =
-    "block rounded-xl px-3 py-3 font-medium text-foreground transition-colors duration-150 hover:bg-accent aria-[current=page]:text-primary";
+    'block rounded-xl px-3 py-3 font-medium text-foreground transition-colors duration-150 hover:bg-accent aria-[current=page]:text-primary';
 
 /** Salinan tebal tak terlihat menahan lebar label, agar menu tidak bergeser saat teks menebal ketika disorot. */
 function NavLabel({ children }: { children: ReactNode }) {
@@ -116,8 +116,8 @@ function Brand({ inverted = false }: { inverted?: boolean }) {
         <Link
             href={home()}
             className={cn(
-                "flex items-center gap-2 font-heading text-lg font-bold whitespace-nowrap",
-                inverted ? "text-white" : "text-foreground",
+                'flex items-center gap-2 font-heading text-lg font-bold whitespace-nowrap',
+                inverted ? 'text-white' : 'text-foreground',
             )}
         >
             <AppLogoIcon className="size-8 text-logo" aria-hidden />
@@ -159,24 +159,24 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
     useReveal(root, pageUrl);
     const waLink = whatsappUrl(
         contact.whatsapp,
-        "Halo Moorden Creative, saya ingin bertanya tentang pembuatan website.",
+        'Halo Moorden Creative, saya ingin bertanya tentang pembuatan website.',
     );
     const contactCards = [
         contact.whatsapp && {
             icon: MessageCircle,
-            label: "WhatsApp",
+            label: 'WhatsApp',
             value: `+${contact.whatsapp}`,
             href: waLink,
         },
         contact.email && {
             icon: Mail,
-            label: "Email",
+            label: 'Email',
             value: contact.email,
             href: `mailto:${contact.email}`,
         },
         contact.hours && {
             icon: Clock,
-            label: "Jam layanan",
+            label: 'Jam layanan',
             value: contact.hours,
         },
     ].filter((card) => !!card);
@@ -201,10 +201,10 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
                             {nav.map((item) => {
                                 const current =
                                     activeHref(pageUrl) === item.href
-                                        ? "page"
+                                        ? 'page'
                                         : undefined;
                                 const linkClass =
-                                    "group text-base font-medium whitespace-nowrap text-foreground/80 transition-colors duration-150 hover:font-bold hover:text-foreground aria-[current=page]:text-primary";
+                                    'group text-base font-medium whitespace-nowrap text-foreground/80 transition-colors duration-150 hover:font-bold hover:text-foreground aria-[current=page]:text-primary';
 
                                 return (
                                     <NavigationMenuItem key={item.href}>
@@ -214,7 +214,7 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
                                                     aria-current={current}
                                                     className={cn(
                                                         linkClass,
-                                                        "h-auto bg-transparent p-0 font-medium hover:bg-transparent focus:bg-transparent aria-[current=page]:text-primary data-[state=open]:bg-transparent data-[state=open]:font-bold data-[state=open]:text-foreground",
+                                                        'h-auto bg-transparent p-0 font-medium hover:bg-transparent focus:bg-transparent aria-[current=page]:text-primary data-[state=open]:bg-transparent data-[state=open]:font-bold data-[state=open]:text-foreground',
                                                     )}
                                                 >
                                                     <NavLabel>
@@ -254,17 +254,17 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
                                                                                 }
                                                                                 aria-current={
                                                                                     active
-                                                                                        ? "page"
+                                                                                        ? 'page'
                                                                                         : undefined
                                                                                 }
                                                                                 className="group/item flex-row items-center gap-3 rounded-xl p-3 hover:bg-transparent focus:bg-transparent data-active:bg-primary-soft data-active:hover:bg-primary-soft data-active:focus:bg-primary-soft"
                                                                             >
                                                                                 <span
                                                                                     className={cn(
-                                                                                        "flex size-10 shrink-0 items-center justify-center rounded-lg transition-colors duration-150",
+                                                                                        'flex size-10 shrink-0 items-center justify-center rounded-lg transition-colors duration-150',
                                                                                         active
-                                                                                            ? "bg-primary text-white"
-                                                                                            : "bg-primary-soft text-primary group-hover/item:bg-primary group-hover/item:text-white group-focus-visible/item:bg-primary group-focus-visible/item:text-white",
+                                                                                            ? 'bg-primary text-white'
+                                                                                            : 'bg-primary-soft text-primary group-hover/item:bg-primary group-hover/item:text-white group-focus-visible/item:bg-primary group-focus-visible/item:text-white',
                                                                                     )}
                                                                                 >
                                                                                     <Icon
@@ -275,10 +275,10 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
                                                                                 <span className="flex flex-1 flex-col gap-0.5">
                                                                                     <span
                                                                                         className={cn(
-                                                                                            "font-semibold",
+                                                                                            'font-semibold',
                                                                                             active
-                                                                                                ? "text-primary"
-                                                                                                : "text-foreground",
+                                                                                                ? 'text-primary'
+                                                                                                : 'text-foreground',
                                                                                         )}
                                                                                     >
                                                                                         {
@@ -369,7 +369,7 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
                                             aria-current={
                                                 activeHref(pageUrl) ===
                                                 item.href
-                                                    ? "page"
+                                                    ? 'page'
                                                     : undefined
                                             }
                                             className={mobileLinkClass}
@@ -426,17 +426,17 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
                         title="Jelajahi"
                         links={[
                             {
-                                label: "Katalog template",
+                                label: 'Katalog template',
                                 href: catalog.index().url,
                             },
                             {
-                                label: "Cek domain",
+                                label: 'Cek domain',
                                 href: `${home().url}#cek-domain`,
                             },
-                            { label: "Paket harga", href: packages().url },
-                            { label: "Portofolio", href: portfolio().url },
+                            { label: 'Paket harga', href: packages().url },
+                            { label: 'Portofolio', href: portfolio().url },
                             {
-                                label: "Pesan website",
+                                label: 'Pesan website',
                                 href: order.create().url,
                             },
                         ]}
@@ -444,30 +444,30 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
                     <FooterColumn
                         title="Bantuan"
                         links={[
-                            { label: "Pertanyaan umum", href: faq().url },
+                            { label: 'Pertanyaan umum', href: faq().url },
                             {
-                                label: "Tutorial",
+                                label: 'Tutorial',
                                 href: journal.index({
-                                    query: { kategori: "Tutorial" },
+                                    query: { kategori: 'Tutorial' },
                                 }).url,
                             },
-                            { label: "Blog", href: journal.index().url },
-                            { label: "Hubungi kami", href: contactRoute().url },
+                            { label: 'Blog', href: journal.index().url },
+                            { label: 'Hubungi kami', href: contactRoute().url },
                         ]}
                     />
                     <FooterColumn
                         title="Legal"
                         links={[
                             {
-                                label: "Syarat layanan",
+                                label: 'Syarat layanan',
                                 href: `${legal().url}#syarat`,
                             },
                             {
-                                label: "Kebijakan privasi",
+                                label: 'Kebijakan privasi',
                                 href: `${legal().url}#privasi`,
                             },
                             {
-                                label: "Kebijakan pengembalian",
+                                label: 'Kebijakan pengembalian',
                                 href: `${legal().url}#pengembalian`,
                             },
                         ]}
@@ -497,21 +497,21 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
                                     </>
                                 );
                                 const className =
-                                    "flex min-w-0 items-center gap-4 rounded-2xl border border-white/10 bg-white/5 p-4";
+                                    'flex min-w-0 items-center gap-4 rounded-2xl border border-white/10 bg-white/5 p-4';
 
                                 return href ? (
                                     <a
                                         key={label}
                                         href={href}
                                         target={
-                                            href.startsWith("http")
-                                                ? "_blank"
+                                            href.startsWith('http')
+                                                ? '_blank'
                                                 : undefined
                                         }
                                         rel="noopener noreferrer"
                                         className={cn(
                                             className,
-                                            "transition-colors duration-150 hover:bg-white/10",
+                                            'transition-colors duration-150 hover:bg-white/10',
                                         )}
                                     >
                                         {body}

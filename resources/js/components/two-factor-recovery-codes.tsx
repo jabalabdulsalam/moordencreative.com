@@ -1,17 +1,17 @@
-import { Form } from "@inertiajs/react";
-import { Check, Copy, Eye, EyeOff, LockKeyhole, RefreshCw } from "lucide-react";
-import { useCallback, useEffect, useRef, useState } from "react";
-import AlertError from "@/components/alert-error";
-import { Button } from "@/components/ui/button";
+import { Form } from '@inertiajs/react';
+import { Check, Copy, Eye, EyeOff, LockKeyhole, RefreshCw } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import AlertError from '@/components/alert-error';
+import { Button } from '@/components/ui/button';
 import {
     Card,
     CardContent,
     CardDescription,
     CardHeader,
     CardTitle,
-} from "@/components/ui/card";
-import { useClipboard } from "@/hooks/use-clipboard";
-import { regenerateRecoveryCodes } from "@/routes/two-factor";
+} from '@/components/ui/card';
+import { useClipboard } from '@/hooks/use-clipboard';
+import { regenerateRecoveryCodes } from '@/routes/two-factor';
 
 type Props = {
     recoveryCodesList: string[];
@@ -26,7 +26,7 @@ export default function TwoFactorRecoveryCodes({
 }: Props) {
     const [codesAreVisible, setCodesAreVisible] = useState<boolean>(false);
     const [copiedText, copy] = useClipboard();
-    const allCodes = recoveryCodesList.join("\n");
+    const allCodes = recoveryCodesList.join('\n');
     const codesSectionRef = useRef<HTMLDivElement | null>(null);
     const canRegenerateCodes = recoveryCodesList.length > 0 && codesAreVisible;
 
@@ -40,8 +40,8 @@ export default function TwoFactorRecoveryCodes({
         if (!codesAreVisible) {
             setTimeout(() => {
                 codesSectionRef.current?.scrollIntoView({
-                    behavior: "smooth",
-                    block: "nearest",
+                    behavior: 'smooth',
+                    block: 'nearest',
                 });
             });
         }
@@ -80,7 +80,7 @@ export default function TwoFactorRecoveryCodes({
                             className="size-4"
                             aria-hidden="true"
                         />
-                        {codesAreVisible ? "Sembunyikan" : "Lihat"} kode
+                        {codesAreVisible ? 'Sembunyikan' : 'Lihat'} kode
                         cadangan
                     </Button>
 
@@ -92,7 +92,7 @@ export default function TwoFactorRecoveryCodes({
                             onClick={() => copy(allCodes)}
                         >
                             {copiedText === allCodes ? <Check /> : <Copy />}
-                            {copiedText === allCodes ? "Tersalin" : "Salin"}
+                            {copiedText === allCodes ? 'Tersalin' : 'Salin'}
                         </Button>
                     )}
 
@@ -117,7 +117,7 @@ export default function TwoFactorRecoveryCodes({
                 </div>
                 <div
                     id="recovery-codes-section"
-                    className={`relative overflow-hidden transition-all duration-300 ${codesAreVisible ? "h-auto opacity-100" : "h-0 opacity-0"}`}
+                    className={`relative overflow-hidden transition-all duration-300 ${codesAreVisible ? 'h-auto opacity-100' : 'h-0 opacity-0'}`}
                     aria-hidden={!codesAreVisible}
                 >
                     <div className="mt-3 space-y-3">
@@ -165,10 +165,10 @@ export default function TwoFactorRecoveryCodes({
                                         Simpan kode ini di tempat aman. Setiap
                                         kode hanya bisa dipakai sekali dan
                                         hangus setelah dipakai. Jika kode hampir
-                                        habis, klik{" "}
+                                        habis, klik{' '}
                                         <span className="font-bold">
                                             Buat kode baru
-                                        </span>{" "}
+                                        </span>{' '}
                                         di atas; kode lama tidak berlaku lagi.
                                     </p>
                                 </div>

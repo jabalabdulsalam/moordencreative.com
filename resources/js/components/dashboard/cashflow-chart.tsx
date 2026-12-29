@@ -1,7 +1,7 @@
-import { useState } from "react";
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { formatRupiah, formatRupiahShort } from "@/lib/format";
-import { cn } from "@/lib/utils";
+import { useState } from 'react';
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
+import { formatRupiah, formatRupiahShort } from '@/lib/format';
+import { cn } from '@/lib/utils';
 
 export type CashflowPoint = {
     label: string;
@@ -9,7 +9,7 @@ export type CashflowPoint = {
     final_payment: number;
 };
 
-export type CashflowRange = "30d" | "90d" | "1y";
+export type CashflowRange = '30d' | '90d' | '1y';
 
 const ranges: Record<
     CashflowRange,
@@ -20,29 +20,29 @@ const ranges: Record<
         date: Intl.DateTimeFormatOptions;
     }
 > = {
-    "30d": {
-        short: "30H",
-        long: "30 hari terakhir",
+    '30d': {
+        short: '30H',
+        long: '30 hari terakhir',
         every: 4,
-        date: { day: "numeric", month: "short" },
+        date: { day: 'numeric', month: 'short' },
     },
-    "90d": {
-        short: "90H",
-        long: "13 minggu terakhir",
+    '90d': {
+        short: '90H',
+        long: '13 minggu terakhir',
         every: 2,
-        date: { day: "numeric", month: "short" },
+        date: { day: 'numeric', month: 'short' },
     },
-    "1y": {
-        short: "1T",
-        long: "12 bulan terakhir",
+    '1y': {
+        short: '1T',
+        long: '12 bulan terakhir',
         every: 1,
-        date: { month: "short" },
+        date: { month: 'short' },
     },
 };
 
 // Garis horizontal di dalam batang, meniru batang bergaris di referensi.
 const stripes =
-    "repeating-linear-gradient(to top, currentColor 0 2px, transparent 2px 4px)";
+    'repeating-linear-gradient(to top, currentColor 0 2px, transparent 2px 4px)';
 
 function niceMax(value: number): number {
     if (value <= 0) {
@@ -58,7 +58,7 @@ function niceMax(value: number): number {
 }
 
 function formatLabel(label: string, range: CashflowRange): string {
-    return new Intl.DateTimeFormat("id-ID", ranges[range].date).format(
+    return new Intl.DateTimeFormat('id-ID', ranges[range].date).format(
         new Date(`${label}T00:00:00`),
     );
 }
@@ -68,7 +68,7 @@ export default function CashflowChart({
 }: {
     series: Record<CashflowRange, CashflowPoint[]>;
 }) {
-    const [range, setRange] = useState<CashflowRange>("30d");
+    const [range, setRange] = useState<CashflowRange>('30d');
     const points = series[range];
     const total = points.reduce(
         (sum, p) => sum + p.down_payment + p.final_payment,
@@ -143,10 +143,10 @@ export default function CashflowChart({
                                 }}
                             >
                                 {value === 0
-                                    ? "0"
+                                    ? '0'
                                     : formatRupiahShort(value).replace(
-                                          "Rp",
-                                          "",
+                                          'Rp',
+                                          '',
                                       )}
                             </span>
                         ))}
@@ -156,10 +156,10 @@ export default function CashflowChart({
                             <span
                                 key={i}
                                 className={cn(
-                                    "absolute inset-x-0 border-t",
+                                    'absolute inset-x-0 border-t',
                                     i === ticks.length - 1
-                                        ? "border-border"
-                                        : "border-dashed border-border/70",
+                                        ? 'border-border'
+                                        : 'border-dashed border-border/70',
                                 )}
                                 style={{
                                     top: `${(i / (ticks.length - 1)) * 100}%`,
@@ -175,17 +175,17 @@ export default function CashflowChart({
                                 >
                                     {(
                                         [
-                                            "down_payment",
-                                            "final_payment",
+                                            'down_payment',
+                                            'final_payment',
                                         ] as const
                                     ).map((field) => (
                                         <span
                                             key={field}
                                             className={cn(
-                                                "w-full max-w-3",
-                                                field === "down_payment"
-                                                    ? "text-foreground"
-                                                    : "text-foreground/30",
+                                                'w-full max-w-3',
+                                                field === 'down_payment'
+                                                    ? 'text-foreground'
+                                                    : 'text-foreground/30',
                                             )}
                                             style={{
                                                 height: `${(p[field] / max) * 100}%`,
@@ -206,7 +206,7 @@ export default function CashflowChart({
                             >
                                 {i % ranges[range].every === 0
                                     ? formatLabel(p.label, range)
-                                    : ""}
+                                    : ''}
                             </span>
                         ))}
                     </div>

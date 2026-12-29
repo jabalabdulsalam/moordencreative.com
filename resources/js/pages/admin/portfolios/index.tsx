@@ -1,11 +1,11 @@
-import { Head, Link } from "@inertiajs/react";
-import { ExternalLink, FolderOpen, Pencil, Plus } from "lucide-react";
-import PortfolioController from "@/actions/App/Http/Controllers/Admin/PortfolioController";
-import ConfirmDelete from "@/components/confirm-delete";
-import Heading from "@/components/heading";
-import { Panel, PanelEmpty } from "@/components/panel";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Head, Link } from '@inertiajs/react';
+import { ExternalLink, FolderOpen, Pencil, Plus } from 'lucide-react';
+import PortfolioController from '@/actions/App/Http/Controllers/Admin/PortfolioController';
+import ConfirmDelete from '@/components/confirm-delete';
+import Heading from '@/components/heading';
+import { Panel, PanelEmpty } from '@/components/panel';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import {
     Table,
     TableBody,
@@ -13,9 +13,9 @@ import {
     TableHead,
     TableHeader,
     TableRow,
-} from "@/components/ui/table";
-import admin from "@/routes/admin";
-import type { IndustryData, PortfolioData } from "@/types/public";
+} from '@/components/ui/table';
+import admin from '@/routes/admin';
+import type { IndustryData, PortfolioData } from '@/types/public';
 
 type Row = PortfolioData & { has_consent: boolean; is_visible: boolean };
 
@@ -91,7 +91,7 @@ export default function PortfoliosIndex({
                                                             industries[
                                                                 p.industry
                                                             ]?.name) ??
-                                                            "Lainnya"}
+                                                            'Lainnya'}
                                                     </span>
                                                     <a
                                                         href={p.website_url}
@@ -113,14 +113,14 @@ export default function PortfoliosIndex({
                                                     variant={
                                                         p.is_visible &&
                                                         p.has_consent
-                                                            ? "outline"
-                                                            : "secondary"
+                                                            ? 'outline'
+                                                            : 'secondary'
                                                     }
                                                 >
                                                     {p.is_visible &&
                                                     p.has_consent
-                                                        ? "Tampil"
-                                                        : "Disembunyikan"}
+                                                        ? 'Tampil'
+                                                        : 'Disembunyikan'}
                                                 </Badge>
                                                 {!p.has_consent && (
                                                     <Badge variant="outline">
@@ -164,5 +164,5 @@ export default function PortfoliosIndex({
 }
 
 PortfoliosIndex.layout = {
-    breadcrumbs: [{ title: "Portofolio", href: admin.portfolios.index() }],
+    breadcrumbs: [{ title: 'Portofolio', href: admin.portfolios.index() }],
 };

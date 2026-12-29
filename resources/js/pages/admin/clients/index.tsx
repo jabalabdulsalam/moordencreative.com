@@ -1,10 +1,10 @@
-import { Form, Head, Link, usePage } from "@inertiajs/react";
-import { Pencil, Plus, Search, Upload, Users, X } from "lucide-react";
-import ClientController from "@/actions/App/Http/Controllers/Admin/ClientController";
-import ExpiryDate from "@/components/expiry-date";
-import Heading from "@/components/heading";
-import InputError from "@/components/input-error";
-import { Panel, PanelEmpty } from "@/components/panel";
+import { Form, Head, Link, usePage } from '@inertiajs/react';
+import { Pencil, Plus, Search, Upload, Users, X } from 'lucide-react';
+import ClientController from '@/actions/App/Http/Controllers/Admin/ClientController';
+import ExpiryDate from '@/components/expiry-date';
+import Heading from '@/components/heading';
+import InputError from '@/components/input-error';
+import { Panel, PanelEmpty } from '@/components/panel';
 import {
     Table,
     TableBody,
@@ -12,16 +12,16 @@ import {
     TableHead,
     TableHeader,
     TableRow,
-} from "@/components/ui/table";
-import { Button } from "@/components/ui/button";
+} from '@/components/ui/table';
+import { Button } from '@/components/ui/button';
 import {
     Collapsible,
     CollapsibleContent,
     CollapsibleTrigger,
-} from "@/components/ui/collapsible";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import admin from "@/routes/admin";
+} from '@/components/ui/collapsible';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import admin from '@/routes/admin';
 
 export type Website = {
     id: number;
@@ -96,8 +96,8 @@ export default function ClientsIndex({
                                         Impor klien lama dari CSV
                                     </Label>
                                     <p className="text-sm text-muted-foreground">
-                                        Baris pertama berisi kolom:{" "}
-                                        <code>{columns.join(",")}</code>.
+                                        Baris pertama berisi kolom:{' '}
+                                        <code>{columns.join(',')}</code>.
                                         Tanggal habis dipakai untuk domain dan
                                         hosting, format YYYY-MM-DD atau
                                         DD/MM/YYYY.
@@ -112,10 +112,10 @@ export default function ClientsIndex({
                                             className="max-w-sm"
                                         />
                                         <Button disabled={processing}>
-                                            <Upload />{" "}
+                                            <Upload />{' '}
                                             {processing
-                                                ? "Mengimpor…"
-                                                : "Impor"}
+                                                ? 'Mengimpor…'
+                                                : 'Impor'}
                                         </Button>
                                     </div>
                                     <InputError message={errors.file} />
@@ -128,7 +128,7 @@ export default function ClientsIndex({
                 {importReport && (
                     <div
                         role={
-                            importReport.errors.length > 0 ? "alert" : "status"
+                            importReport.errors.length > 0 ? 'alert' : 'status'
                         }
                         className="flex flex-col gap-2 rounded-xl border bg-card p-4"
                     >
@@ -163,7 +163,7 @@ export default function ClientsIndex({
                             <Input
                                 name="q"
                                 type="search"
-                                defaultValue={filters.q ?? ""}
+                                defaultValue={filters.q ?? ''}
                                 placeholder="Cari nama, email, atau domain"
                                 aria-label="Cari klien"
                                 className="max-w-md"
@@ -186,7 +186,7 @@ export default function ClientsIndex({
                         <PanelEmpty>
                             {filters.q
                                 ? `Tidak ada klien yang cocok dengan "${filters.q}".`
-                                : "Belum ada klien."}
+                                : 'Belum ada klien.'}
                         </PanelEmpty>
                     ) : (
                         <Table className="min-w-[32rem]">
@@ -224,7 +224,7 @@ export default function ClientsIndex({
                                                                 `+${client.whatsapp}`,
                                                         ]
                                                             .filter(Boolean)
-                                                            .join(" · ")}
+                                                            .join(' · ')}
                                                     </span>
                                                 )}
                                             </div>
@@ -248,8 +248,8 @@ export default function ClientsIndex({
                                                                     }
                                                                     {website.package && (
                                                                         <span className="font-normal text-muted-foreground">
-                                                                            {" "}
-                                                                            ·{" "}
+                                                                            {' '}
+                                                                            ·{' '}
                                                                             {
                                                                                 website.package
                                                                             }
@@ -301,5 +301,5 @@ export default function ClientsIndex({
 }
 
 ClientsIndex.layout = {
-    breadcrumbs: [{ title: "Klien", href: admin.clients.index() }],
+    breadcrumbs: [{ title: 'Klien', href: admin.clients.index() }],
 };

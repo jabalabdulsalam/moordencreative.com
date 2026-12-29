@@ -1,34 +1,34 @@
-import PageMeta from "@/components/public/page-meta";
-import Section from "@/components/public/section";
-import type { PageMetaData } from "@/types/public";
+import PageMeta from '@/components/public/page-meta';
+import Section from '@/components/public/section';
+import type { PageMetaData } from '@/types/public';
 
 // shortcut: teks draf, wajib diganti teks final sebelum rilis (TASKS.md langkah 9)
 const sections = [
     {
-        id: "syarat",
-        title: "Syarat layanan",
+        id: 'syarat',
+        title: 'Syarat layanan',
         points: [
-            "Pesanan diproses setelah detail dan harga disepakati lewat WhatsApp, lalu uang muka diterima.",
-            "Isi website (teks, foto, logo) disediakan oleh klien. Klien menjamin berhak memakai materi tersebut.",
-            "Jumlah revisi dan biaya perubahan isi setelah website aktif disepakati saat membahas pesanan, sebelum Anda membayar uang muka.",
-            "Domain, hosting, dan SSL aktif selama langganan berjalan. Langganan dibayar per tahun dan perlu diperpanjang sebelum masa berlakunya habis.",
+            'Pesanan diproses setelah detail dan harga disepakati lewat WhatsApp, lalu uang muka diterima.',
+            'Isi website (teks, foto, logo) disediakan oleh klien. Klien menjamin berhak memakai materi tersebut.',
+            'Jumlah revisi dan biaya perubahan isi setelah website aktif disepakati saat membahas pesanan, sebelum Anda membayar uang muka.',
+            'Domain, hosting, dan SSL aktif selama langganan berjalan. Langganan dibayar per tahun dan perlu diperpanjang sebelum masa berlakunya habis.',
         ],
     },
     {
-        id: "privasi",
-        title: "Kebijakan privasi",
+        id: 'privasi',
+        title: 'Kebijakan privasi',
         points: [
-            "Data di formulir pesanan dipakai untuk menghubungi Anda dan mengerjakan pesanan.",
-            "Data tidak dijual atau dibagikan ke pihak lain, kecuali penyedia domain dan hosting yang diperlukan untuk website Anda.",
-            "Kami tidak meminta kata sandi atau data kartu pembayaran lewat formulir.",
-            "Anda dapat meminta data Anda dihapus dengan menghubungi kami.",
+            'Data di formulir pesanan dipakai untuk menghubungi Anda dan mengerjakan pesanan.',
+            'Data tidak dijual atau dibagikan ke pihak lain, kecuali penyedia domain dan hosting yang diperlukan untuk website Anda.',
+            'Kami tidak meminta kata sandi atau data kartu pembayaran lewat formulir.',
+            'Anda dapat meminta data Anda dihapus dengan menghubungi kami.',
         ],
     },
     {
-        id: "pengembalian",
-        title: "Kebijakan pengembalian",
+        id: 'pengembalian',
+        title: 'Kebijakan pengembalian',
         points: [
-            "Ketentuan pengembalian uang muka kami sampaikan tertulis lewat WhatsApp dan disepakati bersama sebelum Anda membayar uang muka.",
+            'Ketentuan pengembalian uang muka kami sampaikan tertulis lewat WhatsApp dan disepakati bersama sebelum Anda membayar uang muka.',
         ],
     },
 ];

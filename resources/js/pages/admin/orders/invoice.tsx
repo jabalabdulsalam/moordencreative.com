@@ -1,10 +1,10 @@
-import { Head, Link } from "@inertiajs/react";
-import { ArrowLeft, Check, Printer } from "lucide-react";
-import type { ReactNode } from "react";
-import AdminOrderController from "@/actions/App/Http/Controllers/Admin/OrderController";
-import AppLogoIcon from "@/components/app-logo-icon";
-import { Button } from "@/components/ui/button";
-import { formatDate, formatRupiah } from "@/lib/format";
+import { Head, Link } from '@inertiajs/react';
+import { ArrowLeft, Check, Printer } from 'lucide-react';
+import type { ReactNode } from 'react';
+import AdminOrderController from '@/actions/App/Http/Controllers/Admin/OrderController';
+import AppLogoIcon from '@/components/app-logo-icon';
+import { Button } from '@/components/ui/button';
+import { formatDate, formatRupiah } from '@/lib/format';
 
 type InvoicePackage = {
     name: string;
@@ -41,9 +41,9 @@ type Contact = {
 };
 
 const statusStyle: Record<string, string> = {
-    lunas: "bg-light-green text-jade",
-    "uang muka": "bg-light-yellow text-neutral-900",
-    "belum bayar": "bg-primary-soft text-logo",
+    lunas: 'bg-light-green text-jade',
+    'uang muka': 'bg-light-yellow text-neutral-900',
+    'belum bayar': 'bg-primary-soft text-logo',
 };
 
 function Info({ label, children }: { label: string; children: ReactNode }) {
@@ -65,21 +65,21 @@ export default function OrderInvoice({
     website: string | null;
 }) {
     const payments = [
-        ["Uang muka", order.down_payment, order.down_payment_paid_at],
-        ["Pelunasan", order.final_payment, order.final_payment_paid_at],
+        ['Uang muka', order.down_payment, order.down_payment_paid_at],
+        ['Pelunasan', order.final_payment, order.final_payment_paid_at],
     ] as const;
     const paid = payments.filter(([, amount]) => amount);
     const pkg = order.package;
     const terms = pkg
         ? [
-              pkg.duration && ["Lama pengerjaan", pkg.duration],
-              pkg.revisions !== null && ["Revisi", `${pkg.revisions} kali`],
+              pkg.duration && ['Lama pengerjaan', pkg.duration],
+              pkg.revisions !== null && ['Revisi', `${pkg.revisions} kali`],
               pkg.change_fee !== null && [
-                  "Perubahan isi",
+                  'Perubahan isi',
                   formatRupiah(pkg.change_fee),
               ],
               pkg.renewal_fee !== null && [
-                  "Perpanjangan",
+                  'Perpanjangan',
                   `${formatRupiah(pkg.renewal_fee)} / tahun`,
               ],
           ].filter((row) => !!row)
@@ -88,7 +88,7 @@ export default function OrderInvoice({
     return (
         <div className="min-h-screen bg-muted py-6 print:bg-white print:py-0">
             <Head title={`Invoice ${order.number}`} />
-            <style>{"@page { margin: 16mm }"}</style>
+            <style>{'@page { margin: 16mm }'}</style>
             <div className="mx-auto flex max-w-3xl flex-col gap-4 px-4 print:max-w-none print:px-0">
                 <div className="flex justify-between gap-2 print:hidden">
                     <Button asChild variant="outline">
@@ -161,13 +161,13 @@ export default function OrderInvoice({
                             <Info label="Tanggal pesanan">
                                 {formatDate(order.created_at)}
                             </Info>
-                            <Info label="Paket">{pkg?.name ?? "-"}</Info>
+                            <Info label="Paket">{pkg?.name ?? '-'}</Info>
                             <div>
                                 <p className="text-sm text-muted-foreground">
                                     Status
                                 </p>
                                 <span
-                                    className={`mt-0.5 inline-block rounded-full px-2.5 py-0.5 text-sm font-semibold capitalize ${statusStyle[order.payment_status] ?? "bg-muted"}`}
+                                    className={`mt-0.5 inline-block rounded-full px-2.5 py-0.5 text-sm font-semibold capitalize ${statusStyle[order.payment_status] ?? 'bg-muted'}`}
                                 >
                                     {order.payment_status}
                                 </span>
@@ -220,7 +220,7 @@ export default function OrderInvoice({
                                                 {terms.map(([label, value]) => (
                                                     <div key={label}>
                                                         <dt className="inline text-muted-foreground">
-                                                            {label}:{" "}
+                                                            {label}:{' '}
                                                         </dt>
                                                         <dd className="inline font-medium">
                                                             {value}
