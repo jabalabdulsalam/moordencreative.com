@@ -1,12 +1,12 @@
-import { Form, Head, Link, setLayoutProps } from "@inertiajs/react";
-import { Check, Copy, FileText, MessageCircle } from "lucide-react";
-import { useState } from "react";
-import type { ReactNode } from "react";
-import { flushSync } from "react-dom";
-import { toast } from "sonner";
-import AdminOrderController from "@/actions/App/Http/Controllers/Admin/OrderController";
-import InputError from "@/components/input-error";
-import { Button } from "@/components/ui/button";
+import { Form, Head, Link, setLayoutProps } from '@inertiajs/react';
+import { Check, Copy, FileText, MessageCircle } from 'lucide-react';
+import { useState } from 'react';
+import type { ReactNode } from 'react';
+import { flushSync } from 'react-dom';
+import { toast } from 'sonner';
+import AdminOrderController from '@/actions/App/Http/Controllers/Admin/OrderController';
+import InputError from '@/components/input-error';
+import { Button } from '@/components/ui/button';
 import {
     Dialog,
     DialogClose,
@@ -14,14 +14,14 @@ import {
     DialogDescription,
     DialogFooter,
     DialogTitle,
-} from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { useClipboard } from "@/hooks/use-clipboard";
-import { formatDate, formatRupiah } from "@/lib/format";
-import { cn } from "@/lib/utils";
-import { whatsappUrl } from "@/lib/whatsapp";
-import admin from "@/routes/admin";
+} from '@/components/ui/dialog';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { useClipboard } from '@/hooks/use-clipboard';
+import { formatDate, formatRupiah } from '@/lib/format';
+import { cn } from '@/lib/utils';
+import { whatsappUrl } from '@/lib/whatsapp';
+import admin from '@/routes/admin';
 
 type OrderDetail = {
     id: number;
@@ -56,68 +56,68 @@ type OrderDetail = {
 
 function brief(order: OrderDetail): string {
     const line = (label: string, value: string | null) =>
-        `- **${label}:** ${value || "-"}`;
+        `- **${label}:** ${value || '-'}`;
 
     return [
         `# PRD website ${order.business_name}`,
-        "",
+        '',
         `Pesanan ${order.number}, ${formatDate(order.created_at)}`,
-        "",
-        "## Klien",
-        line("Nama", order.name),
-        line("WhatsApp", `+${order.whatsapp}`),
-        line("Email", order.email),
-        line("Kategori", order.category),
-        line("Demo", order.template ?? "Belum memilih"),
-        line("Paket", order.package),
-        "",
-        "## Profil usaha dan target pengunjung",
+        '',
+        '## Klien',
+        line('Nama', order.name),
+        line('WhatsApp', `+${order.whatsapp}`),
+        line('Email', order.email),
+        line('Kategori', order.category),
+        line('Demo', order.template ?? 'Belum memilih'),
+        line('Paket', order.package),
+        '',
+        '## Profil usaha dan target pengunjung',
         order.business_profile,
-        "",
-        "## Tujuan website",
+        '',
+        '## Tujuan website',
         order.goals,
-        "",
-        "## Halaman dan fitur",
+        '',
+        '## Halaman dan fitur',
         ...order.pages.map((page) => `- ${page}`),
-        ...(order.pages_note ? ["", order.pages_note] : []),
-        "",
-        "## Lainnya",
-        line("Domain", order.domain),
-        line("Warna dan referensi", order.style_preferences),
-        line("Materi", order.materials_url),
-        line("Target waktu", order.timeline),
-        line("Catatan", order.notes),
-    ].join("\n");
+        ...(order.pages_note ? ['', order.pages_note] : []),
+        '',
+        '## Lainnya',
+        line('Domain', order.domain),
+        line('Warna dan referensi', order.style_preferences),
+        line('Materi', order.materials_url),
+        line('Target waktu', order.timeline),
+        line('Catatan', order.notes),
+    ].join('\n');
 }
 
-const stages = ["baru", "dibahas", "deal", "dikerjakan", "selesai"];
+const stages = ['baru', 'dibahas', 'deal', 'dikerjakan', 'selesai'];
 
 const nextSteps: Record<string, { hint: string; next: string; label: string }> =
     {
         baru: {
-            hint: "Balas pemesan lewat WhatsApp untuk membahas kebutuhannya",
-            next: "dibahas",
-            label: "Tandai dibahas",
+            hint: 'Balas pemesan lewat WhatsApp untuk membahas kebutuhannya',
+            next: 'dibahas',
+            label: 'Tandai dibahas',
         },
         dibahas: {
-            hint: "Isi harga yang disepakati di bawah, lalu tandai deal",
-            next: "deal",
-            label: "Tandai deal",
+            hint: 'Isi harga yang disepakati di bawah, lalu tandai deal',
+            next: 'deal',
+            label: 'Tandai deal',
         },
         deal: {
-            hint: "Catat uang muka di bawah, lalu mulai pengerjaan",
-            next: "dikerjakan",
-            label: "Mulai dikerjakan",
+            hint: 'Catat uang muka di bawah, lalu mulai pengerjaan',
+            next: 'dikerjakan',
+            label: 'Mulai dikerjakan',
         },
         dikerjakan: {
-            hint: "Setelah website diserahkan ke klien, tandai selesai",
-            next: "selesai",
-            label: "Tandai selesai",
+            hint: 'Setelah website diserahkan ke klien, tandai selesai',
+            next: 'selesai',
+            label: 'Tandai selesai',
         },
     };
 
 function StageTrack({ status }: { status: string }) {
-    if (status === "batal") {
+    if (status === 'batal') {
         return (
             <p className="text-sm text-muted-foreground">Pesanan dibatalkan</p>
         );
@@ -133,37 +133,37 @@ function StageTrack({ status }: { status: string }) {
             {stages.map((stage, index) => (
                 <li
                     key={stage}
-                    aria-current={index === current ? "step" : undefined}
+                    aria-current={index === current ? 'step' : undefined}
                     className="flex items-center gap-2"
                 >
                     {index > 0 && (
                         <span
                             className={cn(
-                                "h-px w-6",
+                                'h-px w-6',
                                 index <= current
-                                    ? "bg-foreground/40"
-                                    : "bg-border",
+                                    ? 'bg-foreground/40'
+                                    : 'bg-border',
                             )}
                         />
                     )}
                     <span
                         className={cn(
-                            "size-2 rounded-full",
+                            'size-2 rounded-full',
                             index === current
-                                ? "bg-primary"
+                                ? 'bg-primary'
                                 : index < current
-                                  ? "bg-foreground/40"
-                                  : "border border-foreground/25",
+                                  ? 'bg-foreground/40'
+                                  : 'border border-foreground/25',
                         )}
                     />
                     <span
                         className={cn(
-                            "capitalize",
+                            'capitalize',
                             index === current
-                                ? "font-semibold text-foreground"
+                                ? 'font-semibold text-foreground'
                                 : index < current
-                                  ? "text-foreground/70"
-                                  : "text-muted-foreground",
+                                  ? 'text-foreground/70'
+                                  : 'text-muted-foreground',
                         )}
                     >
                         {stage}
@@ -188,16 +188,16 @@ function Row({ label, children }: { label: string; children: ReactNode }) {
         <div className="grid gap-1 sm:grid-cols-[12rem_1fr] sm:gap-4">
             <dt className="text-sm text-muted-foreground">{label}</dt>
             <dd className="break-words whitespace-pre-line">
-                {children || "-"}
+                {children || '-'}
             </dd>
         </div>
     );
 }
 
 const textareaClass =
-    "rounded-xl border border-input bg-transparent px-3 py-2 text-sm shadow-xs focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none";
+    'rounded-xl border border-input bg-transparent px-3 py-2 text-sm shadow-xs focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none';
 
-const confirmStatuses = ["batal", "selesai"];
+const confirmStatuses = ['batal', 'selesai'];
 
 function MoneyInput({
     id,
@@ -210,7 +210,7 @@ function MoneyInput({
     value: string;
     onChange: (value: string) => void;
 }) {
-    const amount = value.trim() === "" ? NaN : Number(value);
+    const amount = value.trim() === '' ? NaN : Number(value);
 
     return (
         <div className="grid gap-1.5">
@@ -233,7 +233,7 @@ function MoneyInput({
     );
 }
 
-const linkClass = "text-primary-hover underline-offset-4 hover:underline";
+const linkClass = 'text-primary-hover underline-offset-4 hover:underline';
 
 export default function OrderShow({
     order,
@@ -245,15 +245,15 @@ export default function OrderShow({
     const [copied, copy] = useClipboard();
     const [status, setStatus] = useState(order.status);
     const [confirming, setConfirming] = useState(false);
-    const [price, setPrice] = useState(String(order.agreed_price ?? ""));
+    const [price, setPrice] = useState(String(order.agreed_price ?? ''));
     const [downPayment, setDownPayment] = useState(
-        String(order.down_payment ?? ""),
+        String(order.down_payment ?? ''),
     );
     const [finalPayment, setFinalPayment] = useState(
-        String(order.final_payment ?? ""),
+        String(order.final_payment ?? ''),
     );
     const step = nextSteps[order.status];
-    const needsPrice = step?.next === "deal" && price.trim() === "";
+    const needsPrice = step?.next === 'deal' && price.trim() === '';
     const replyUrl = whatsappUrl(
         order.whatsapp,
         `Halo ${order.name}, terima kasih sudah memesan di Moorden Creative (nomor ${order.number}).`,
@@ -261,7 +261,7 @@ export default function OrderShow({
 
     setLayoutProps({
         breadcrumbs: [
-            { title: "Pesanan", href: admin.orders.index() },
+            { title: 'Pesanan', href: admin.orders.index() },
             { title: order.number, href: admin.orders.show(order.id) },
         ],
     });
@@ -278,7 +278,7 @@ export default function OrderShow({
                                     {order.business_name}
                                 </h1>
                                 <p className="text-sm text-muted-foreground tabular-nums">
-                                    {order.number} · masuk{" "}
+                                    {order.number} · masuk{' '}
                                     {formatDate(order.created_at)}
                                 </p>
                             </div>
@@ -292,13 +292,13 @@ export default function OrderShow({
                                         (ok) =>
                                             ok ||
                                             toast.error(
-                                                "Gagal menyalin. Penyalinan butuh HTTPS.",
+                                                'Gagal menyalin. Penyalinan butuh HTTPS.',
                                             ),
                                     )
                                 }
                             >
                                 {copied ? <Check /> : <Copy />}
-                                {copied ? "Tersalin" : "Salin detail untuk PRD"}
+                                {copied ? 'Tersalin' : 'Salin detail untuk PRD'}
                             </Button>
                             {order.agreed_price !== null && (
                                 <Button asChild variant="outline">
@@ -327,7 +327,7 @@ export default function OrderShow({
                                     href={replyUrl}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className={cn(linkClass, "tabular-nums")}
+                                    className={cn(linkClass, 'tabular-nums')}
                                 >
                                     +{order.whatsapp}
                                 </a>
@@ -344,7 +344,7 @@ export default function OrderShow({
                         <Group title="Usaha">
                             <Row label="Kategori">{order.category}</Row>
                             <Row label="Demo">
-                                {order.template ?? "Belum memilih"}
+                                {order.template ?? 'Belum memilih'}
                             </Row>
                             <Row label="Paket">{order.package}</Row>
                             <Row label="Profil dan target">
@@ -353,7 +353,7 @@ export default function OrderShow({
                             <Row label="Tujuan website">{order.goals}</Row>
                         </Group>
                         <Group title="Kebutuhan website">
-                            <Row label="Halaman">{order.pages.join(", ")}</Row>
+                            <Row label="Halaman">{order.pages.join(', ')}</Row>
                             <Row label="Fitur lain">{order.pages_note}</Row>
                             <Row label="Domain">{order.domain}</Row>
                             <Row label="Warna dan referensi">
@@ -365,7 +365,7 @@ export default function OrderShow({
                                         href={order.materials_url}
                                         target="_blank"
                                         rel="noopener noreferrer nofollow"
-                                        className={cn(linkClass, "break-all")}
+                                        className={cn(linkClass, 'break-all')}
                                     >
                                         {order.materials_url}
                                     </a>
@@ -393,7 +393,7 @@ export default function OrderShow({
                                         {step.hint}
                                     </p>
                                     <div className="flex flex-wrap gap-2">
-                                        {order.status === "baru" && (
+                                        {order.status === 'baru' && (
                                             <Button asChild>
                                                 <a
                                                     href={replyUrl}
@@ -408,9 +408,9 @@ export default function OrderShow({
                                         <Button
                                             type="button"
                                             variant={
-                                                order.status === "baru"
-                                                    ? "outline"
-                                                    : "default"
+                                                order.status === 'baru'
+                                                    ? 'outline'
+                                                    : 'default'
                                             }
                                             disabled={processing || needsPrice}
                                             onClick={() => {
@@ -429,7 +429,7 @@ export default function OrderShow({
                                             }}
                                         >
                                             {processing
-                                                ? "Menyimpan…"
+                                                ? 'Menyimpan…'
                                                 : step.label}
                                         </Button>
                                     </div>
@@ -458,7 +458,7 @@ export default function OrderShow({
                                     </dt>
                                     <dd className="font-medium tabular-nums">
                                         {order.remaining_balance === null
-                                            ? "-"
+                                            ? '-'
                                             : formatRupiah(
                                                   order.remaining_balance,
                                               )}
@@ -509,7 +509,7 @@ export default function OrderShow({
                                             name="down_payment_paid_at"
                                             type="date"
                                             defaultValue={
-                                                order.down_payment_paid_at ?? ""
+                                                order.down_payment_paid_at ?? ''
                                             }
                                         />
                                     </div>
@@ -537,7 +537,7 @@ export default function OrderShow({
                                             type="date"
                                             defaultValue={
                                                 order.final_payment_paid_at ??
-                                                ""
+                                                ''
                                             }
                                         />
                                     </div>
@@ -557,7 +557,7 @@ export default function OrderShow({
                                         name="internal_notes"
                                         rows={5}
                                         defaultValue={
-                                            order.internal_notes ?? ""
+                                            order.internal_notes ?? ''
                                         }
                                         className={textareaClass}
                                     />
@@ -567,7 +567,7 @@ export default function OrderShow({
                                 </div>
                                 <Button
                                     type="button"
-                                    variant={step ? "outline" : "default"}
+                                    variant={step ? 'outline' : 'default'}
                                     disabled={processing}
                                     onClick={() =>
                                         confirmStatuses.includes(status) &&
@@ -576,7 +576,7 @@ export default function OrderShow({
                                             : submit()
                                     }
                                 >
-                                    {processing ? "Menyimpan…" : "Simpan"}
+                                    {processing ? 'Menyimpan…' : 'Simpan'}
                                 </Button>
                             </section>
                             <Dialog
@@ -590,14 +590,14 @@ export default function OrderShow({
                             >
                                 <DialogContent>
                                     <DialogTitle>
-                                        {status === "batal"
-                                            ? "Batalkan pesanan?"
-                                            : "Tandai pesanan selesai?"}
+                                        {status === 'batal'
+                                            ? 'Batalkan pesanan?'
+                                            : 'Tandai pesanan selesai?'}
                                     </DialogTitle>
                                     <DialogDescription>
-                                        {status === "batal"
-                                            ? "Pesanan ini akan keluar dari alur dan tidak dihitung sebagai berjalan."
-                                            : "Pastikan website sudah diserahkan ke klien dan pelunasan tercatat."}
+                                        {status === 'batal'
+                                            ? 'Pesanan ini akan keluar dari alur dan tidak dihitung sebagai berjalan.'
+                                            : 'Pastikan website sudah diserahkan ke klien dan pelunasan tercatat.'}
                                     </DialogDescription>
                                     <DialogFooter>
                                         <DialogClose asChild>
@@ -607,9 +607,9 @@ export default function OrderShow({
                                         </DialogClose>
                                         <Button
                                             variant={
-                                                status === "batal"
-                                                    ? "destructive"
-                                                    : "default"
+                                                status === 'batal'
+                                                    ? 'destructive'
+                                                    : 'default'
                                             }
                                             disabled={processing}
                                             onClick={() => {
@@ -617,9 +617,9 @@ export default function OrderShow({
                                                 submit();
                                             }}
                                         >
-                                            {status === "batal"
-                                                ? "Ya, batalkan"
-                                                : "Ya, tandai selesai"}
+                                            {status === 'batal'
+                                                ? 'Ya, batalkan'
+                                                : 'Ya, tandai selesai'}
                                         </Button>
                                     </DialogFooter>
                                 </DialogContent>

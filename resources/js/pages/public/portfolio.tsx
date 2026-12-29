@@ -1,17 +1,13 @@
-import { Link } from "@inertiajs/react";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
-import CtaPanel from "@/components/public/cta-panel";
-import PageMeta from "@/components/public/page-meta";
+import { Link } from '@inertiajs/react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import CtaPanel from '@/components/public/cta-panel';
+import PageMeta from '@/components/public/page-meta';
 import Section, {
     HighlightedTitle,
     SectionLabel,
-} from "@/components/public/section";
-import { useServices } from "@/lib/services";
-import type {
-    IndustryData,
-    PageMetaData,
-    PortfolioData,
-} from "@/types/public";
+} from '@/components/public/section';
+import { useServices } from '@/lib/services';
+import type { IndustryData, PageMetaData, PortfolioData } from '@/types/public';
 
 function PortfolioCard({ item, tag }: { item: PortfolioData; tag: string }) {
     return (
@@ -74,10 +70,10 @@ export default function Portfolio({
             items: items.filter((item) => item.industry === slug),
         })),
         {
-            key: "lainnya",
-            name: "Lainnya",
-            title: "Website untuk kebutuhan lain",
-            text: "Website yang tidak termasuk layanan di atas, misalnya untuk yayasan, komunitas, atau acara.",
+            key: 'lainnya',
+            name: 'Lainnya',
+            title: 'Website untuk kebutuhan lain',
+            text: 'Website yang tidak termasuk layanan di atas, misalnya untuk yayasan, komunitas, atau acara.',
             service: null,
             items: items.filter(
                 (item) => !item.industry || !(item.industry in industries),
@@ -143,11 +139,11 @@ export default function Portfolio({
             {groups.map((group, i) => (
                 <Section
                     key={group.key}
-                    number={String(i + 1).padStart(2, "0")}
+                    number={String(i + 1).padStart(2, '0')}
                     label={group.name}
                     title={group.title}
                     intro={group.text}
-                    className={i % 2 === 0 ? "bg-surface" : undefined}
+                    className={i % 2 === 0 ? 'bg-surface' : undefined}
                 >
                     <div
                         data-reveal-stagger
@@ -177,7 +173,7 @@ export default function Portfolio({
             ))}
 
             <CtaPanel
-                number={String(groups.length + 1).padStart(2, "0")}
+                number={String(groups.length + 1).padStart(2, '0')}
                 title="Website usaha Anda bisa jadi yang berikutnya"
                 text="Pilih desain dan isi formulirnya. Tidak ada pembayaran sebelum harga disepakati."
             />

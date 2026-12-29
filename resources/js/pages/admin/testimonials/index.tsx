@@ -1,11 +1,11 @@
-import { Head, Link } from "@inertiajs/react";
-import { ExternalLink, MessageSquareQuote, Pencil, Plus } from "lucide-react";
-import TestimonialController from "@/actions/App/Http/Controllers/Admin/TestimonialController";
-import ConfirmDelete from "@/components/confirm-delete";
-import Heading from "@/components/heading";
-import { Panel, PanelEmpty } from "@/components/panel";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Head, Link } from '@inertiajs/react';
+import { ExternalLink, MessageSquareQuote, Pencil, Plus } from 'lucide-react';
+import TestimonialController from '@/actions/App/Http/Controllers/Admin/TestimonialController';
+import ConfirmDelete from '@/components/confirm-delete';
+import Heading from '@/components/heading';
+import { Panel, PanelEmpty } from '@/components/panel';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import {
     Table,
     TableBody,
@@ -13,9 +13,9 @@ import {
     TableHead,
     TableHeader,
     TableRow,
-} from "@/components/ui/table";
-import admin from "@/routes/admin";
-import type { TestimonialData } from "@/types/public";
+} from '@/components/ui/table';
+import admin from '@/routes/admin';
+import type { TestimonialData } from '@/types/public';
 
 type Row = TestimonialData & { has_consent: boolean; is_visible: boolean };
 
@@ -119,7 +119,7 @@ export default function TestimonialsIndex({
                                             </p>
                                         </TableCell>
                                         <TableCell className="hidden text-right tabular-nums md:table-cell">
-                                            {t.rating ?? "-"}
+                                            {t.rating ?? '-'}
                                         </TableCell>
                                         <TableCell>
                                             <div className="flex gap-2">
@@ -127,14 +127,14 @@ export default function TestimonialsIndex({
                                                     variant={
                                                         t.is_visible &&
                                                         t.has_consent
-                                                            ? "outline"
-                                                            : "secondary"
+                                                            ? 'outline'
+                                                            : 'secondary'
                                                     }
                                                 >
                                                     {t.is_visible &&
                                                     t.has_consent
-                                                        ? "Tampil"
-                                                        : "Disembunyikan"}
+                                                        ? 'Tampil'
+                                                        : 'Disembunyikan'}
                                                 </Badge>
                                                 {!t.has_consent && (
                                                     <Badge variant="outline">
@@ -179,6 +179,6 @@ export default function TestimonialsIndex({
 
 TestimonialsIndex.layout = {
     breadcrumbs: [
-        { title: "Suara Pengguna", href: admin.testimonials.index() },
+        { title: 'Suara Pengguna', href: admin.testimonials.index() },
     ],
 };

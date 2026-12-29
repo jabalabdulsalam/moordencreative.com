@@ -1,10 +1,10 @@
-import { Link } from "@inertiajs/react";
-import PageMeta from "@/components/public/page-meta";
-import Section from "@/components/public/section";
-import TemplateCard from "@/components/public/template-card";
-import { cn } from "@/lib/utils";
-import catalog from "@/routes/catalog";
-import type { PageMetaData, TemplateCardData } from "@/types/public";
+import { Link } from '@inertiajs/react';
+import PageMeta from '@/components/public/page-meta';
+import Section from '@/components/public/section';
+import TemplateCard from '@/components/public/template-card';
+import { cn } from '@/lib/utils';
+import catalog from '@/routes/catalog';
+import type { PageMetaData, TemplateCardData } from '@/types/public';
 
 type Category = {
     id: number;
@@ -32,12 +32,12 @@ function FilterLink({
         <Link
             href={href}
             preserveScroll
-            aria-current={active ? "page" : undefined}
+            aria-current={active ? 'page' : undefined}
             className={cn(
-                "rounded-full border px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors duration-150",
+                'rounded-full border px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors duration-150',
                 active
-                    ? "border-primary bg-primary text-primary-foreground"
-                    : "bg-background text-foreground hover:border-primary/40",
+                    ? 'border-primary bg-primary text-primary-foreground'
+                    : 'bg-background text-foreground hover:border-primary/40',
             )}
         >
             {children}
@@ -120,14 +120,14 @@ export default function Catalog({
                                     key={index}
                                     href={link.url}
                                     aria-current={
-                                        link.active ? "page" : undefined
+                                        link.active ? 'page' : undefined
                                     }
                                     aria-label={`Halaman ${link.label}`}
                                     className={cn(
-                                        "grid size-10 place-items-center rounded-full border text-sm font-semibold tabular-nums transition-colors duration-150",
+                                        'grid size-10 place-items-center rounded-full border text-sm font-semibold tabular-nums transition-colors duration-150',
                                         link.active
-                                            ? "border-primary bg-primary text-primary-foreground"
-                                            : "bg-background text-foreground hover:border-primary/40",
+                                            ? 'border-primary bg-primary text-primary-foreground'
+                                            : 'bg-background text-foreground hover:border-primary/40',
                                     )}
                                 >
                                     {link.label}

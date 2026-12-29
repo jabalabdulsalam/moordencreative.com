@@ -1,11 +1,11 @@
-import { Link, usePage } from "@inertiajs/react";
-import { ArrowRight, Check, MessageCircle } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { formatRupiah, packageSubscription } from "@/lib/format";
-import { cn } from "@/lib/utils";
-import { whatsappUrl } from "@/lib/whatsapp";
-import order from "@/routes/order";
-import type { PackageData } from "@/types/public";
+import { Link, usePage } from '@inertiajs/react';
+import { ArrowRight, Check, MessageCircle } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { formatRupiah, packageSubscription } from '@/lib/format';
+import { cn } from '@/lib/utils';
+import { whatsappUrl } from '@/lib/whatsapp';
+import order from '@/routes/order';
+import type { PackageData } from '@/types/public';
 
 /**
  * Kartu harga lima baris (header, harga, isi, detail, tombol). Induknya harus grid; kartu memakai
@@ -17,13 +17,13 @@ export default function PackageCard({ pkg }: { pkg: PackageData }) {
     const featured = pkg.is_popular;
     const subscription = packageSubscription(pkg);
     const details = [
-        pkg.duration && { label: "Lama pengerjaan", value: pkg.duration },
+        pkg.duration && { label: 'Lama pengerjaan', value: pkg.duration },
         pkg.revisions !== null && {
-            label: "Revisi",
+            label: 'Revisi',
             value: `${pkg.revisions} kali`,
         },
         pkg.change_fee !== null && {
-            label: "Perubahan isi",
+            label: 'Perubahan isi',
             value: formatRupiah(pkg.change_fee),
         },
     ].filter((row) => !!row);
@@ -32,14 +32,14 @@ export default function PackageCard({ pkg }: { pkg: PackageData }) {
         <article
             id={pkg.slug}
             className={cn(
-                "row-span-5 grid scroll-mt-28 grid-rows-subgrid overflow-hidden rounded-2xl border bg-card pb-7 transition-colors duration-200 hover:border-primary",
-                featured && "border-deep shadow-brand",
+                'row-span-5 grid scroll-mt-28 grid-rows-subgrid overflow-hidden rounded-2xl border bg-card pb-7 transition-colors duration-200 hover:border-primary',
+                featured && 'border-deep shadow-brand',
             )}
         >
             <header
                 className={cn(
-                    "flex flex-col gap-2 px-7 pt-7",
-                    featured && "bg-deep pb-6",
+                    'flex flex-col gap-2 px-7 pt-7',
+                    featured && 'bg-deep pb-6',
                 )}
             >
                 {featured && (
@@ -47,14 +47,14 @@ export default function PackageCard({ pkg }: { pkg: PackageData }) {
                         Rekomendasi
                     </span>
                 )}
-                <h3 className={cn(featured && "text-white")}>{pkg.name}</h3>
+                <h3 className={cn(featured && 'text-white')}>{pkg.name}</h3>
                 {pkg.tagline && (
                     <p
                         className={cn(
-                            "text-sm leading-relaxed",
+                            'text-sm leading-relaxed',
                             featured
-                                ? "text-white/75"
-                                : "text-muted-foreground",
+                                ? 'text-white/75'
+                                : 'text-muted-foreground',
                         )}
                     >
                         {pkg.tagline}
@@ -67,20 +67,20 @@ export default function PackageCard({ pkg }: { pkg: PackageData }) {
                     <>
                         <p className="text-xs font-semibold tracking-[0.08em] text-subtle uppercase">
                             {pkg.is_starting_price
-                                ? "Tahun pertama, mulai dari"
-                                : "Tahun pertama"}
+                                ? 'Tahun pertama, mulai dari'
+                                : 'Tahun pertama'}
                         </p>
                         <p className="font-heading text-title leading-tight font-bold text-foreground tabular-nums">
                             {formatRupiah(pkg.price ?? 0)}
                         </p>
                         <p className="text-sm font-semibold text-foreground tabular-nums">
                             Pembuatan {formatRupiah(subscription.setup)} +
-                            langganan setahun{" "}
+                            langganan setahun{' '}
                             {formatRupiah(subscription.yearly)}
                         </p>
                         <p className="text-sm text-muted-foreground tabular-nums">
-                            Tahun berikutnya {formatRupiah(subscription.yearly)}{" "}
-                            per tahun, sekitar{" "}
+                            Tahun berikutnya {formatRupiah(subscription.yearly)}{' '}
+                            per tahun, sekitar{' '}
                             {formatRupiah(subscription.monthly)} per bulan.
                         </p>
                     </>
@@ -88,20 +88,20 @@ export default function PackageCard({ pkg }: { pkg: PackageData }) {
                     <>
                         <p className="text-xs font-semibold tracking-[0.08em] text-subtle uppercase">
                             {consultation
-                                ? "Harga"
+                                ? 'Harga'
                                 : pkg.is_starting_price
-                                  ? "Mulai dari"
-                                  : "Biaya pembuatan"}
+                                  ? 'Mulai dari'
+                                  : 'Biaya pembuatan'}
                         </p>
                         <p className="font-heading text-title leading-tight font-bold text-foreground tabular-nums">
                             {consultation
-                                ? "Konsultasi"
+                                ? 'Konsultasi'
                                 : formatRupiah(pkg.price ?? 0)}
                         </p>
                         <p className="text-sm text-muted-foreground">
                             {consultation
-                                ? "Disesuaikan dengan kebutuhan sistem Anda"
-                                : "Perpanjangan dibahas saat pemesanan"}
+                                ? 'Disesuaikan dengan kebutuhan sistem Anda'
+                                : 'Perpanjangan dibahas saat pemesanan'}
                         </p>
                     </>
                 )}
@@ -152,7 +152,7 @@ export default function PackageCard({ pkg }: { pkg: PackageData }) {
                     <Button
                         asChild
                         size="lg"
-                        variant={featured ? "default" : "outline"}
+                        variant={featured ? 'default' : 'outline'}
                         className="h-12 w-full font-semibold"
                     >
                         <a
@@ -170,15 +170,15 @@ export default function PackageCard({ pkg }: { pkg: PackageData }) {
                     <Button
                         asChild
                         size="lg"
-                        variant={featured ? "default" : "outline"}
+                        variant={featured ? 'default' : 'outline'}
                         className="h-12 w-full font-semibold"
                     >
                         <Link
                             href={order.create({ query: { paket: pkg.slug } })}
                         >
                             {consultation
-                                ? "Ceritakan kebutuhan Anda"
-                                : `Pilih ${pkg.name}`}{" "}
+                                ? 'Ceritakan kebutuhan Anda'
+                                : `Pilih ${pkg.name}`}{' '}
                             <ArrowRight />
                         </Link>
                     </Button>

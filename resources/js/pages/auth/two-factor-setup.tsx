@@ -1,48 +1,57 @@
-import { Form, Head, Link, router, setLayoutProps } from "@inertiajs/react";
-import { REGEXP_ONLY_DIGITS } from "input-otp";
-import { Check, Copy, Download, Smartphone } from "lucide-react";
-import { useEffect, useState } from "react";
-import AlertError from "@/components/alert-error";
-import InputError from "@/components/input-error";
-import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
-import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
-import { Label } from "@/components/ui/label";
-import { Spinner } from "@/components/ui/spinner";
-import { useClipboard } from "@/hooks/use-clipboard";
-import { OTP_MAX_LENGTH, useTwoFactorAuth } from "@/hooks/use-two-factor-auth";
-import { dashboard } from "@/routes";
-import { confirm, enable } from "@/routes/two-factor";
+import { Form, Head, Link, router, setLayoutProps } from '@inertiajs/react';
+import { REGEXP_ONLY_DIGITS } from 'input-otp';
+import { Check, Copy, Download, Smartphone } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import AlertError from '@/components/alert-error';
+import InputError from '@/components/input-error';
+import { Button } from '@/components/ui/button';
+import { Checkbox } from '@/components/ui/checkbox';
+import {
+    InputOTP,
+    InputOTPGroup,
+    InputOTPSlot,
+} from '@/components/ui/input-otp';
+import { Label } from '@/components/ui/label';
+import { Spinner } from '@/components/ui/spinner';
+import { useClipboard } from '@/hooks/use-clipboard';
+import { OTP_MAX_LENGTH, useTwoFactorAuth } from '@/hooks/use-two-factor-auth';
+import { dashboard } from '@/routes';
+import { confirm, enable } from '@/routes/two-factor';
 
-type Step = "install" | "scan" | "verify" | "codes";
+type Step = 'install' | 'scan' | 'verify' | 'codes';
 
 const STEPS: Record<Step, { title: string; description: string }> = {
     install: {
-        title: "Pasang aplikasi autentikator",
+        title: 'Pasang aplikasi autentikator',
         description:
-            "Akun admin wajib memakai verifikasi dua langkah. Siapkan dulu aplikasinya di ponsel Anda.",
+            'Akun admin wajib memakai verifikasi dua langkah. Siapkan dulu aplikasinya di ponsel Anda.',
     },
     scan: {
-        title: "Pindai kode QR",
-        description: 'Buka Google Authenticator, ketuk tombol +, lalu pilih "Pindai kode QR".',
+        title: 'Pindai kode QR',
+        description:
+            'Buka Google Authenticator, ketuk tombol +, lalu pilih "Pindai kode QR".',
     },
     verify: {
-        title: "Masukkan kode 6 digit",
+        title: 'Masukkan kode 6 digit',
         description:
-            "Ketik kode yang sekarang tampil di aplikasi untuk memastikan semuanya tersambung.",
+            'Ketik kode yang sekarang tampil di aplikasi untuk memastikan semuanya tersambung.',
     },
     codes: {
-        title: "Simpan kode cadangan",
+        title: 'Simpan kode cadangan',
         description:
-            "Pakai salah satu kode ini untuk masuk kalau ponsel Anda hilang. Setiap kode hanya berlaku sekali.",
+            'Pakai salah satu kode ini untuk masuk kalau ponsel Anda hilang. Setiap kode hanya berlaku sekali.',
     },
 };
 
-const ORDER: Step[] = ["install", "scan", "verify", "codes"];
+const ORDER: Step[] = ['install', 'scan', 'verify', 'codes'];
 
-export default function TwoFactorSetup({ twoFactorEnabled }: { twoFactorEnabled: boolean }) {
-    const [chosenStep, setStep] = useState<Step>("install");
-    const step = twoFactorEnabled ? "codes" : chosenStep;
+export default function TwoFactorSetup({
+    twoFactorEnabled,
+}: {
+    twoFactorEnabled: boolean;
+}) {
+    const [chosenStep, setStep] = useState<Step>('install');
+    const step = twoFactorEnabled ? 'codes' : chosenStep;
 
     setLayoutProps(STEPS[step]);
 
@@ -53,12 +62,19 @@ export default function TwoFactorSetup({ twoFactorEnabled }: { twoFactorEnabled:
             <div className="space-y-6">
                 <Progress step={step} />
 
-                {step === "install" && <InstallStep onNext={() => setStep("scan")} />}
-                {step === "scan" && (
-                    <ScanStep onBack={() => setStep("install")} onNext={() => setStep("verify")} />
+                {step === 'install' && (
+                    <InstallStep onNext={() => setStep('scan')} />
                 )}
-                {step === "verify" && <VerifyStep onBack={() => setStep("scan")} />}
-                {step === "codes" && <CodesStep />}
+                {step === 'scan' && (
+                    <ScanStep
+                        onBack={() => setStep('install')}
+                        onNext={() => setStep('verify')}
+                    />
+                )}
+                {step === 'verify' && (
+                    <VerifyStep onBack={() => setStep('scan')} />
+                )}
+                {step === 'codes' && <CodesStep />}
             </div>
         </>
     );
@@ -76,7 +92,7 @@ function Progress({ step }: { step: Step }) {
                 {ORDER.map((s, i) => (
                     <div
                         key={s}
-                        className={`h-1 flex-1 rounded-full ${i <= index ? "bg-primary" : "bg-muted"}`}
+                        className={`h-1 flex-1 rounded-full ${i <= index ? 'bg-primary' : 'bg-muted'}`}
                     />
                 ))}
             </div>
@@ -90,8 +106,9 @@ function InstallStep({ onNext }: { onNext: () => void }) {
             <div className="flex items-start gap-3 rounded-lg border p-4 text-sm">
                 <Smartphone className="mt-0.5 size-5 shrink-0 text-muted-foreground" />
                 <p>
-                    Unduh <strong>Google Authenticator</strong> dari toko aplikasi. Aplikasi ini
-                    membuat kode baru setiap 30 detik, dan kode itu diminta setiap kali Anda masuk.
+                    Unduh <strong>Google Authenticator</strong> dari toko
+                    aplikasi. Aplikasi ini membuat kode baru setiap 30 detik,
+                    dan kode itu diminta setiap kali Anda masuk.
                 </p>
             </div>
 
@@ -123,8 +140,15 @@ function InstallStep({ onNext }: { onNext: () => void }) {
     );
 }
 
-function ScanStep({ onBack, onNext }: { onBack: () => void; onNext: () => void }) {
-    const { qrCodeSvg, manualSetupKey, fetchSetupData, errors } = useTwoFactorAuth();
+function ScanStep({
+    onBack,
+    onNext,
+}: {
+    onBack: () => void;
+    onNext: () => void;
+}) {
+    const { qrCodeSvg, manualSetupKey, fetchSetupData, errors } =
+        useTwoFactorAuth();
     const [copiedText, copy] = useClipboard();
 
     useEffect(() => {
@@ -158,14 +182,14 @@ function ScanStep({ onBack, onNext }: { onBack: () => void; onNext: () => void }
 
             <div className="space-y-2">
                 <p className="text-center text-sm text-muted-foreground">
-                    Membuka halaman ini dari ponsel? Salin kunci di bawah, lalu pilih "Masukkan
-                    kunci penyiapan" di aplikasi.
+                    Membuka halaman ini dari ponsel? Salin kunci di bawah, lalu
+                    pilih "Masukkan kunci penyiapan" di aplikasi.
                 </p>
                 <div className="flex overflow-hidden rounded-md border">
                     <input
                         readOnly
                         aria-label="Kunci penyiapan"
-                        value={manualSetupKey ?? ""}
+                        value={manualSetupKey ?? ''}
                         className="w-full bg-background px-3 py-2 font-mono text-sm outline-none"
                     />
                     <button
@@ -188,7 +212,11 @@ function ScanStep({ onBack, onNext }: { onBack: () => void; onNext: () => void }
                 <Button variant="outline" className="flex-1" onClick={onBack}>
                     Kembali
                 </Button>
-                <Button className="flex-1" onClick={onNext} disabled={!qrCodeSvg}>
+                <Button
+                    className="flex-1"
+                    onClick={onNext}
+                    disabled={!qrCodeSvg}
+                >
                     Sudah dipindai
                 </Button>
             </div>
@@ -197,10 +225,14 @@ function ScanStep({ onBack, onNext }: { onBack: () => void; onNext: () => void }
 }
 
 function VerifyStep({ onBack }: { onBack: () => void }) {
-    const [code, setCode] = useState("");
+    const [code, setCode] = useState('');
 
     return (
-        <Form {...confirm.form()} options={{ preserveState: true }} resetOnError>
+        <Form
+            {...confirm.form()}
+            options={{ preserveState: true }}
+            resetOnError
+        >
             {({
                 processing,
                 errors,
@@ -219,15 +251,18 @@ function VerifyStep({ onBack }: { onBack: () => void }) {
                             autoFocus
                         >
                             <InputOTPGroup>
-                                {Array.from({ length: OTP_MAX_LENGTH }, (_, i) => (
-                                    <InputOTPSlot key={i} index={i} />
-                                ))}
+                                {Array.from(
+                                    { length: OTP_MAX_LENGTH },
+                                    (_, i) => (
+                                        <InputOTPSlot key={i} index={i} />
+                                    ),
+                                )}
                             </InputOTPGroup>
                         </InputOTP>
                         <InputError
                             message={
                                 errors?.confirmTwoFactorAuthentication?.code &&
-                                "Kode tidak cocok. Pakai kode terbaru di aplikasi dan pastikan jam ponsel otomatis."
+                                'Kode tidak cocok. Pakai kode terbaru di aplikasi dan pastikan jam ponsel otomatis.'
                             }
                         />
                     </div>
@@ -245,7 +280,9 @@ function VerifyStep({ onBack }: { onBack: () => void }) {
                         <Button
                             type="submit"
                             className="flex-1"
-                            disabled={processing || code.length < OTP_MAX_LENGTH}
+                            disabled={
+                                processing || code.length < OTP_MAX_LENGTH
+                            }
                         >
                             {processing && <Spinner />}
                             Verifikasi
@@ -258,10 +295,11 @@ function VerifyStep({ onBack }: { onBack: () => void }) {
 }
 
 function CodesStep() {
-    const { recoveryCodesList, fetchRecoveryCodes, errors } = useTwoFactorAuth();
+    const { recoveryCodesList, fetchRecoveryCodes, errors } =
+        useTwoFactorAuth();
     const [copiedText, copy] = useClipboard();
     const [saved, setSaved] = useState(false);
-    const text = recoveryCodesList.join("\n");
+    const text = recoveryCodesList.join('\n');
 
     useEffect(() => {
         void fetchRecoveryCodes();
@@ -270,12 +308,12 @@ function CodesStep() {
     const download = () => {
         const url = URL.createObjectURL(
             new Blob([`Kode cadangan moordencreative\n\n${text}\n`], {
-                type: "text/plain",
+                type: 'text/plain',
             }),
         );
-        const a = document.createElement("a");
+        const a = document.createElement('a');
         a.href = url;
-        a.download = "kode-cadangan-moordencreative.txt";
+        a.download = 'kode-cadangan-moordencreative.txt';
         a.click();
         URL.revokeObjectURL(url);
     };
@@ -301,7 +339,11 @@ function CodesStep() {
             </div>
 
             <div className="grid grid-cols-2 gap-3">
-                <Button variant="outline" onClick={() => copy(text)} disabled={!text}>
+                <Button
+                    variant="outline"
+                    onClick={() => copy(text)}
+                    disabled={!text}
+                >
                     {copiedText === text && text ? <Check /> : <Copy />}
                     Salin
                 </Button>
@@ -318,12 +360,17 @@ function CodesStep() {
                     onCheckedChange={(v) => setSaved(v === true)}
                 />
                 <Label htmlFor="saved" className="leading-snug font-normal">
-                    Saya sudah menyimpan kode ini di tempat aman, misalnya pengelola kata sandi.
+                    Saya sudah menyimpan kode ini di tempat aman, misalnya
+                    pengelola kata sandi.
                 </Label>
             </div>
 
             <Button className="w-full" disabled={!saved} asChild={saved}>
-                {saved ? <Link href={dashboard()}>Masuk ke dashboard</Link> : "Masuk ke dashboard"}
+                {saved ? (
+                    <Link href={dashboard()}>Masuk ke dashboard</Link>
+                ) : (
+                    'Masuk ke dashboard'
+                )}
             </Button>
         </div>
     );

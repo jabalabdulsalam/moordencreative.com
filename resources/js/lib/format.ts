@@ -1,14 +1,14 @@
-const rupiah = new Intl.NumberFormat("id-ID", {
-    style: "currency",
-    currency: "IDR",
+const rupiah = new Intl.NumberFormat('id-ID', {
+    style: 'currency',
+    currency: 'IDR',
     maximumFractionDigits: 0,
 });
 
-const date = new Intl.DateTimeFormat("id-ID", { dateStyle: "medium" });
+const date = new Intl.DateTimeFormat('id-ID', { dateStyle: 'medium' });
 
 export function formatRupiah(value: number): string {
     // Ejaan baku menulis Rp tanpa spasi: Rp150.000.
-    return rupiah.format(value).replace(/\s/g, "");
+    return rupiah.format(value).replace(/\s/g, '');
 }
 
 export function formatPackagePrice(
@@ -16,7 +16,7 @@ export function formatPackagePrice(
     isStartingPrice = false,
 ): string {
     if (price === null) {
-        return "Konsultasi";
+        return 'Konsultasi';
     }
 
     return isStartingPrice
@@ -48,7 +48,7 @@ export function formatDate(value: string): string {
     return date.format(new Date(value));
 }
 
-const relative = new Intl.RelativeTimeFormat("id-ID", { numeric: "auto" });
+const relative = new Intl.RelativeTimeFormat('id-ID', { numeric: 'auto' });
 
 export function timeAgo(value: string): string {
     const minutes = Math.round(
@@ -56,18 +56,18 @@ export function timeAgo(value: string): string {
     );
 
     if (Math.abs(minutes) < 60) {
-        return relative.format(minutes, "minute");
+        return relative.format(minutes, 'minute');
     }
 
     const hours = Math.round(minutes / 60);
 
     return Math.abs(hours) < 24
-        ? relative.format(hours, "hour")
-        : relative.format(Math.round(hours / 24), "day");
+        ? relative.format(hours, 'hour')
+        : relative.format(Math.round(hours / 24), 'day');
 }
 
-const compact = new Intl.NumberFormat("id-ID", {
-    notation: "compact",
+const compact = new Intl.NumberFormat('id-ID', {
+    notation: 'compact',
     maximumFractionDigits: 1,
 });
 

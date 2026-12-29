@@ -1,11 +1,11 @@
-import { Head, Link } from "@inertiajs/react";
-import { ExternalLink, Newspaper, Pencil, Plus } from "lucide-react";
-import ArticleController from "@/actions/App/Http/Controllers/Admin/ArticleController";
-import ConfirmDelete from "@/components/confirm-delete";
-import Heading from "@/components/heading";
-import { Panel, PanelEmpty } from "@/components/panel";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Head, Link } from '@inertiajs/react';
+import { ExternalLink, Newspaper, Pencil, Plus } from 'lucide-react';
+import ArticleController from '@/actions/App/Http/Controllers/Admin/ArticleController';
+import ConfirmDelete from '@/components/confirm-delete';
+import Heading from '@/components/heading';
+import { Panel, PanelEmpty } from '@/components/panel';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import {
     Table,
     TableBody,
@@ -13,13 +13,13 @@ import {
     TableHead,
     TableHeader,
     TableRow,
-} from "@/components/ui/table";
-import { formatDate } from "@/lib/format";
-import admin from "@/routes/admin";
-import journal from "@/routes/journal";
-import type { ArticleData } from "@/types/public";
+} from '@/components/ui/table';
+import { formatDate } from '@/lib/format';
+import admin from '@/routes/admin';
+import journal from '@/routes/journal';
+import type { ArticleData } from '@/types/public';
 
-type Row = ArticleData & { status: "draf" | "terbit" | "terjadwal" };
+type Row = ArticleData & { status: 'draf' | 'terbit' | 'terjadwal' };
 
 export default function ArticlesIndex({ articles }: { articles: Row[] }) {
     return (
@@ -71,15 +71,15 @@ export default function ArticlesIndex({ articles }: { articles: Row[] }) {
                                                 {a.title}
                                             </Link>
                                             <span className="block truncate text-xs text-muted-foreground">
-                                                {a.category ?? "Tanpa kategori"}
+                                                {a.category ?? 'Tanpa kategori'}
                                             </span>
                                         </TableCell>
                                         <TableCell>
                                             <Badge
                                                 variant={
-                                                    a.status === "terbit"
-                                                        ? "outline"
-                                                        : "secondary"
+                                                    a.status === 'terbit'
+                                                        ? 'outline'
+                                                        : 'secondary'
                                                 }
                                                 className="capitalize"
                                             >
@@ -89,11 +89,11 @@ export default function ArticlesIndex({ articles }: { articles: Row[] }) {
                                         <TableCell className="hidden text-right text-muted-foreground tabular-nums md:table-cell">
                                             {a.published_at
                                                 ? formatDate(a.published_at)
-                                                : "Belum dijadwalkan"}
+                                                : 'Belum dijadwalkan'}
                                         </TableCell>
                                         <TableCell>
                                             <div className="flex justify-end gap-2 whitespace-nowrap">
-                                                {a.status === "terbit" && (
+                                                {a.status === 'terbit' && (
                                                     <Button
                                                         asChild
                                                         variant="outline"
@@ -108,7 +108,7 @@ export default function ArticlesIndex({ articles }: { articles: Row[] }) {
                                                             target="_blank"
                                                             rel="noopener noreferrer"
                                                         >
-                                                            <ExternalLink />{" "}
+                                                            <ExternalLink />{' '}
                                                             Lihat
                                                         </a>
                                                     </Button>
@@ -146,5 +146,5 @@ export default function ArticlesIndex({ articles }: { articles: Row[] }) {
 }
 
 ArticlesIndex.layout = {
-    breadcrumbs: [{ title: "Jurnal", href: admin.articles.index() }],
+    breadcrumbs: [{ title: 'Jurnal', href: admin.articles.index() }],
 };

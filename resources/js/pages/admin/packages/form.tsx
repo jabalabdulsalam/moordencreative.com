@@ -1,14 +1,14 @@
-import { useState } from "react";
-import { Form, Head, Link, setLayoutProps } from "@inertiajs/react";
-import PackageController from "@/actions/App/Http/Controllers/Admin/PackageController";
-import Heading from "@/components/heading";
-import InputError from "@/components/input-error";
-import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { formatRupiah } from "@/lib/format";
-import admin from "@/routes/admin";
+import { useState } from 'react';
+import { Form, Head, Link, setLayoutProps } from '@inertiajs/react';
+import PackageController from '@/actions/App/Http/Controllers/Admin/PackageController';
+import Heading from '@/components/heading';
+import InputError from '@/components/input-error';
+import { Button } from '@/components/ui/button';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { formatRupiah } from '@/lib/format';
+import admin from '@/routes/admin';
 
 type PackageForm = {
     id: number;
@@ -28,57 +28,57 @@ type PackageForm = {
 };
 
 const fields = [
-    { name: "name", label: "Nama paket", placeholder: "Paket Dasar" },
+    { name: 'name', label: 'Nama paket', placeholder: 'Paket Dasar' },
     {
-        name: "tagline",
-        label: "Cocok untuk (satu kalimat, opsional)",
-        placeholder: "Untuk usaha yang butuh profil resmi.",
+        name: 'tagline',
+        label: 'Cocok untuk (satu kalimat, opsional)',
+        placeholder: 'Untuk usaha yang butuh profil resmi.',
         optional: true,
     },
     {
-        name: "slug",
-        label: "Slug",
-        placeholder: "dasar",
-        hint: "Huruf kecil, angka, dan tanda hubung.",
+        name: 'slug',
+        label: 'Slug',
+        placeholder: 'dasar',
+        hint: 'Huruf kecil, angka, dan tanda hubung.',
     },
     {
-        name: "price",
-        label: "Total tahun pertama (Rp, opsional)",
-        hint: "Setup + langganan 1 tahun. Kosongkan jika harganya lewat konsultasi.",
-        type: "number",
+        name: 'price',
+        label: 'Total tahun pertama (Rp, opsional)',
+        hint: 'Setup + langganan 1 tahun. Kosongkan jika harganya lewat konsultasi.',
+        type: 'number',
         optional: true,
     },
     {
-        name: "duration",
-        label: "Lama pengerjaan (opsional)",
-        placeholder: "14 hari kerja",
+        name: 'duration',
+        label: 'Lama pengerjaan (opsional)',
+        placeholder: '14 hari kerja',
         optional: true,
     },
     {
-        name: "revisions",
-        label: "Jatah revisi (opsional)",
-        hint: "Bilangan bulat 0 sampai 50.",
-        type: "number",
+        name: 'revisions',
+        label: 'Jatah revisi (opsional)',
+        hint: 'Bilangan bulat 0 sampai 50.',
+        type: 'number',
         optional: true,
     },
     {
-        name: "renewal_fee",
-        label: "Langganan per tahun (Rp, opsional)",
-        hint: "Situs menampilkannya per bulan. Biaya setup = total tahun pertama dikurangi langganan.",
-        type: "number",
+        name: 'renewal_fee',
+        label: 'Langganan per tahun (Rp, opsional)',
+        hint: 'Situs menampilkannya per bulan. Biaya setup = total tahun pertama dikurangi langganan.',
+        type: 'number',
         optional: true,
     },
     {
-        name: "change_fee",
-        label: "Biaya perubahan isi (Rp, opsional)",
-        type: "number",
+        name: 'change_fee',
+        label: 'Biaya perubahan isi (Rp, opsional)',
+        type: 'number',
         optional: true,
     },
     {
-        name: "sort_order",
-        label: "Urutan tampil",
-        hint: "Bilangan bulat 0 sampai 1000; angka kecil tampil lebih dulu.",
-        type: "number",
+        name: 'sort_order',
+        label: 'Urutan tampil',
+        hint: 'Bilangan bulat 0 sampai 1000; angka kecil tampil lebih dulu.',
+        type: 'number',
     },
 ] as const;
 
@@ -87,17 +87,17 @@ export default function PackageFormPage({
 }: {
     package: PackageForm | null;
 }) {
-    const [price, setPrice] = useState(pkg?.price?.toString() ?? "");
-    const [renewal, setRenewal] = useState(pkg?.renewal_fee?.toString() ?? "");
+    const [price, setPrice] = useState(pkg?.price?.toString() ?? '');
+    const [renewal, setRenewal] = useState(pkg?.renewal_fee?.toString() ?? '');
     const action = pkg
         ? PackageController.update.form(pkg.id)
         : PackageController.store.form();
 
-    const title = pkg ? "Ubah paket" : "Tambah paket";
+    const title = pkg ? 'Ubah paket' : 'Tambah paket';
 
     setLayoutProps({
         breadcrumbs: [
-            { title: "Paket", href: admin.packages.index() },
+            { title: 'Paket', href: admin.packages.index() },
             { title, href: admin.packages.index() },
         ],
     });
@@ -106,7 +106,7 @@ export default function PackageFormPage({
         <>
             <Head title={title} />
             <div className="flex max-w-2xl flex-col gap-6 p-6 lg:p-8">
-                <Heading title={pkg ? `Ubah ${pkg.name}` : "Tambah paket"} />
+                <Heading title={pkg ? `Ubah ${pkg.name}` : 'Tambah paket'} />
 
                 <Form {...action} className="flex flex-col gap-5">
                     {({ processing, errors }) => (
@@ -120,28 +120,28 @@ export default function PackageFormPage({
                                         id={field.name}
                                         name={field.name}
                                         type={
-                                            "type" in field
+                                            'type' in field
                                                 ? field.type
-                                                : "text"
+                                                : 'text'
                                         }
                                         min={
-                                            "type" in field &&
-                                            field.type === "number"
+                                            'type' in field &&
+                                            field.type === 'number'
                                                 ? 0
                                                 : undefined
                                         }
                                         max={
-                                            field.name === "revisions"
+                                            field.name === 'revisions'
                                                 ? 50
-                                                : field.name === "sort_order"
+                                                : field.name === 'sort_order'
                                                   ? 1000
                                                   : undefined
                                         }
                                         onChange={
-                                            field.name === "price"
+                                            field.name === 'price'
                                                 ? (e) =>
                                                       setPrice(e.target.value)
-                                                : field.name === "renewal_fee"
+                                                : field.name === 'renewal_fee'
                                                   ? (e) =>
                                                         setRenewal(
                                                             e.target.value,
@@ -149,24 +149,24 @@ export default function PackageFormPage({
                                                   : undefined
                                         }
                                         placeholder={
-                                            "placeholder" in field
+                                            'placeholder' in field
                                                 ? field.placeholder
                                                 : undefined
                                         }
-                                        required={!("optional" in field)}
+                                        required={!('optional' in field)}
                                         defaultValue={
                                             pkg?.[field.name] ??
-                                            (field.name === "sort_order"
+                                            (field.name === 'sort_order'
                                                 ? 0
                                                 : undefined)
                                         }
                                         aria-describedby={
-                                            "hint" in field
+                                            'hint' in field
                                                 ? `${field.name}-hint`
                                                 : undefined
                                         }
                                     />
-                                    {"hint" in field && (
+                                    {'hint' in field && (
                                         <p
                                             id={`${field.name}-hint`}
                                             className="text-sm text-muted-foreground"
@@ -174,15 +174,15 @@ export default function PackageFormPage({
                                             {field.hint}
                                         </p>
                                     )}
-                                    {field.name === "price" && price !== "" && (
+                                    {field.name === 'price' && price !== '' && (
                                         <p className="text-sm font-medium">
-                                            Tampil:{" "}
+                                            Tampil:{' '}
                                             {formatRupiah(Number(price))}
                                         </p>
                                     )}
-                                    {field.name === "renewal_fee" &&
-                                        renewal !== "" &&
-                                        (price !== "" &&
+                                    {field.name === 'renewal_fee' &&
+                                        renewal !== '' &&
+                                        (price !== '' &&
                                         Number(renewal) > Number(price) ? (
                                             <p
                                                 role="alert"
@@ -195,7 +195,7 @@ export default function PackageFormPage({
                                             </p>
                                         ) : (
                                             <p className="text-sm font-medium">
-                                                Tampil:{" "}
+                                                Tampil:{' '}
                                                 {formatRupiah(Number(renewal))}
                                             </p>
                                         ))}
@@ -220,7 +220,7 @@ export default function PackageFormPage({
                                     rows={6}
                                     required
                                     aria-describedby="features-hint"
-                                    defaultValue={pkg?.features.join("\n")}
+                                    defaultValue={pkg?.features.join('\n')}
                                     className="rounded-xl border border-input bg-transparent px-3 py-2 text-sm shadow-xs focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
                                 />
                                 <InputError message={errors.features} />
@@ -264,7 +264,7 @@ export default function PackageFormPage({
 
                             <div className="flex flex-wrap gap-2">
                                 <Button disabled={processing}>
-                                    {processing ? "Menyimpan…" : "Simpan"}
+                                    {processing ? 'Menyimpan…' : 'Simpan'}
                                 </Button>
                                 <Button asChild variant="ghost">
                                     <Link href={admin.packages.index()}>

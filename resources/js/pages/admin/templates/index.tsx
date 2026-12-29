@@ -1,11 +1,11 @@
-import { Head, Link } from "@inertiajs/react";
-import { ExternalLink, LayoutTemplate, Pencil, Plus } from "lucide-react";
-import TemplateController from "@/actions/App/Http/Controllers/Admin/TemplateController";
-import ConfirmDelete from "@/components/confirm-delete";
-import Heading from "@/components/heading";
-import { Panel, PanelEmpty } from "@/components/panel";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Head, Link } from '@inertiajs/react';
+import { ExternalLink, LayoutTemplate, Pencil, Plus } from 'lucide-react';
+import TemplateController from '@/actions/App/Http/Controllers/Admin/TemplateController';
+import ConfirmDelete from '@/components/confirm-delete';
+import Heading from '@/components/heading';
+import { Panel, PanelEmpty } from '@/components/panel';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import {
     Table,
     TableBody,
@@ -13,8 +13,8 @@ import {
     TableHead,
     TableHeader,
     TableRow,
-} from "@/components/ui/table";
-import admin from "@/routes/admin";
+} from '@/components/ui/table';
+import admin from '@/routes/admin';
 
 type TemplateRow = {
     id: number;
@@ -95,7 +95,7 @@ export default function TemplatesIndex({
                                                         {template.name}
                                                     </Link>
                                                     <span className="block truncate text-xs text-muted-foreground">
-                                                        {template.category} ·{" "}
+                                                        {template.category} ·{' '}
                                                         {template.slug}
                                                     </span>
                                                 </div>
@@ -106,13 +106,13 @@ export default function TemplatesIndex({
                                                 <Badge
                                                     variant={
                                                         template.is_visible
-                                                            ? "outline"
-                                                            : "secondary"
+                                                            ? 'outline'
+                                                            : 'secondary'
                                                     }
                                                 >
                                                     {template.is_visible
-                                                        ? "Tampil"
-                                                        : "Disembunyikan"}
+                                                        ? 'Tampil'
+                                                        : 'Disembunyikan'}
                                                 </Badge>
                                                 {template.is_featured && (
                                                     <Badge variant="outline">
@@ -169,5 +169,5 @@ export default function TemplatesIndex({
 }
 
 TemplatesIndex.layout = {
-    breadcrumbs: [{ title: "Template", href: admin.templates.index() }],
+    breadcrumbs: [{ title: 'Template', href: admin.templates.index() }],
 };

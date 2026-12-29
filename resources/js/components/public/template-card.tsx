@@ -1,8 +1,8 @@
-import { Link } from "@inertiajs/react";
-import { ExternalLink, ShoppingCart } from "lucide-react";
-import catalog from "@/routes/catalog";
-import order from "@/routes/order";
-import type { TemplateCardData } from "@/types/public";
+import { Link } from '@inertiajs/react';
+import { ExternalLink, ShoppingCart } from 'lucide-react';
+import catalog from '@/routes/catalog';
+import order from '@/routes/order';
+import type { TemplateCardData } from '@/types/public';
 
 export default function TemplateCard({
     template,

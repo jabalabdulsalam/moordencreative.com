@@ -1,26 +1,26 @@
-import { Form } from "@inertiajs/react";
-import { REGEXP_ONLY_DIGITS } from "input-otp";
-import { Check, Copy, ScanLine } from "lucide-react";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import AlertError from "@/components/alert-error";
-import InputError from "@/components/input-error";
-import { Button } from "@/components/ui/button";
+import { Form } from '@inertiajs/react';
+import { REGEXP_ONLY_DIGITS } from 'input-otp';
+import { Check, Copy, ScanLine } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import AlertError from '@/components/alert-error';
+import InputError from '@/components/input-error';
+import { Button } from '@/components/ui/button';
 import {
     Dialog,
     DialogContent,
     DialogDescription,
     DialogHeader,
     DialogTitle,
-} from "@/components/ui/dialog";
+} from '@/components/ui/dialog';
 import {
     InputOTP,
     InputOTPGroup,
     InputOTPSlot,
-} from "@/components/ui/input-otp";
-import { Spinner } from "@/components/ui/spinner";
-import { useClipboard } from "@/hooks/use-clipboard";
-import { OTP_MAX_LENGTH } from "@/hooks/use-two-factor-auth";
-import { confirm } from "@/routes/two-factor";
+} from '@/components/ui/input-otp';
+import { Spinner } from '@/components/ui/spinner';
+import { useClipboard } from '@/hooks/use-clipboard';
+import { OTP_MAX_LENGTH } from '@/hooks/use-two-factor-auth';
+import { confirm } from '@/routes/two-factor';
 
 function GridScanIcon() {
     return (
@@ -137,12 +137,12 @@ function TwoFactorVerificationStep({
     onClose: () => void;
     onBack: () => void;
 }) {
-    const [code, setCode] = useState<string>("");
+    const [code, setCode] = useState<string>('');
     const pinInputContainerRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
         setTimeout(() => {
-            pinInputContainerRef.current?.querySelector("input")?.focus();
+            pinInputContainerRef.current?.querySelector('input')?.focus();
         }, 0);
     }, []);
 
@@ -254,27 +254,27 @@ export default function TwoFactorSetupModal({
     }>(() => {
         if (twoFactorEnabled) {
             return {
-                title: "Verifikasi dua langkah aktif",
+                title: 'Verifikasi dua langkah aktif',
                 description:
-                    "Verifikasi dua langkah sudah aktif. Pindai kode QR atau masukkan kunci penyiapan di aplikasi autentikator Anda.",
-                buttonText: "Tutup",
+                    'Verifikasi dua langkah sudah aktif. Pindai kode QR atau masukkan kunci penyiapan di aplikasi autentikator Anda.',
+                buttonText: 'Tutup',
             };
         }
 
         if (showVerificationStep) {
             return {
-                title: "Verifikasi kode",
+                title: 'Verifikasi kode',
                 description:
-                    "Masukkan kode 6 digit dari aplikasi autentikator Anda",
-                buttonText: "Lanjut",
+                    'Masukkan kode 6 digit dari aplikasi autentikator Anda',
+                buttonText: 'Lanjut',
             };
         }
 
         return {
-            title: "Aktifkan verifikasi dua langkah",
+            title: 'Aktifkan verifikasi dua langkah',
             description:
-                "Untuk menyelesaikan, pindai kode QR atau masukkan kunci penyiapan di aplikasi autentikator Anda",
-            buttonText: "Lanjut",
+                'Untuk menyelesaikan, pindai kode QR atau masukkan kunci penyiapan di aplikasi autentikator Anda',
+            buttonText: 'Lanjut',
         };
     }, [twoFactorEnabled, showVerificationStep]);
 

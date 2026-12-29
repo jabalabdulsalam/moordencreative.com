@@ -1,10 +1,10 @@
-import { Link } from "@inertiajs/react";
-import ArticleCard from "@/components/public/article-card";
-import PageMeta from "@/components/public/page-meta";
-import Section from "@/components/public/section";
-import { cn } from "@/lib/utils";
-import journal from "@/routes/journal";
-import type { ArticleData, PageMetaData } from "@/types/public";
+import { Link } from '@inertiajs/react';
+import ArticleCard from '@/components/public/article-card';
+import PageMeta from '@/components/public/page-meta';
+import Section from '@/components/public/section';
+import { cn } from '@/lib/utils';
+import journal from '@/routes/journal';
+import type { ArticleData, PageMetaData } from '@/types/public';
 
 type Paginated<T> = {
     data: T[];
@@ -25,26 +25,26 @@ export default function Journal({
     activeCategory: string | null;
     articles: Paginated<ArticleData>;
 }) {
-    const isTutorial = activeCategory === "Tutorial";
+    const isTutorial = activeCategory === 'Tutorial';
 
     return (
         <>
             <PageMeta meta={meta} />
             <Section
                 heading="h1"
-                label={isTutorial ? "Tutorial" : "Blog"}
+                label={isTutorial ? 'Tutorial' : 'Blog'}
                 title={
                     isTutorial
-                        ? "Tutorial langkah demi langkah"
-                        : "Panduan praktis untuk usaha yang mulai berjualan online"
+                        ? 'Tutorial langkah demi langkah'
+                        : 'Panduan praktis untuk usaha yang mulai berjualan online'
                 }
                 highlight={
-                    isTutorial ? "langkah demi langkah" : "Panduan praktis"
+                    isTutorial ? 'langkah demi langkah' : 'Panduan praktis'
                 }
                 intro={
                     isTutorial
-                        ? "Ikuti langkahnya satu per satu, mulai dari menyiapkan materi sampai mengelola website Anda."
-                        : "Tips seputar website, domain, dan pemasaran online yang bisa langsung Anda terapkan."
+                        ? 'Ikuti langkahnya satu per satu, mulai dari menyiapkan materi sampai mengelola website Anda.'
+                        : 'Tips seputar website, domain, dan pemasaran online yang bisa langsung Anda terapkan.'
                 }
             >
                 {categories.length > 1 && (
@@ -54,7 +54,7 @@ export default function Journal({
                     >
                         {[null, ...categories].map((category) => (
                             <Link
-                                key={category ?? "semua"}
+                                key={category ?? 'semua'}
                                 href={journal.index(
                                     category
                                         ? { query: { kategori: category } }
@@ -62,17 +62,17 @@ export default function Journal({
                                 )}
                                 aria-current={
                                     activeCategory === category
-                                        ? "page"
+                                        ? 'page'
                                         : undefined
                                 }
                                 className={cn(
-                                    "rounded-full border px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors duration-150",
+                                    'rounded-full border px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors duration-150',
                                     activeCategory === category
-                                        ? "border-primary bg-primary text-primary-foreground"
-                                        : "bg-background text-foreground hover:border-primary/40",
+                                        ? 'border-primary bg-primary text-primary-foreground'
+                                        : 'bg-background text-foreground hover:border-primary/40',
                                 )}
                             >
-                                {category ?? "Semua"}
+                                {category ?? 'Semua'}
                             </Link>
                         ))}
                     </nav>
@@ -100,21 +100,21 @@ export default function Journal({
                         {[
                             {
                                 url: articles.prev_page_url,
-                                label: "‹ Artikel lebih baru",
+                                label: '‹ Artikel lebih baru',
                             },
                             {
                                 url: articles.next_page_url,
-                                label: "Artikel lebih lama ›",
+                                label: 'Artikel lebih lama ›',
                             },
                         ].map((link) => (
                             <Link
                                 key={link.label}
-                                href={link.url ?? "#"}
+                                href={link.url ?? '#'}
                                 aria-disabled={!link.url}
                                 className={cn(
-                                    "rounded-full border px-5 py-2 text-sm font-semibold text-foreground",
+                                    'rounded-full border px-5 py-2 text-sm font-semibold text-foreground',
                                     !link.url &&
-                                        "pointer-events-none opacity-40",
+                                        'pointer-events-none opacity-40',
                                 )}
                             >
                                 {link.label}

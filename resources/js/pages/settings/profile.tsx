@@ -1,14 +1,14 @@
-import { Form, Head, usePage } from "@inertiajs/react";
-import { Link } from "@inertiajs/react";
-import ProfileController from "@/actions/App/Http/Controllers/Settings/ProfileController";
-import Heading from "@/components/heading";
-import InputError from "@/components/input-error";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { edit } from "@/routes/profile";
-import type { Auth } from "@/types";
-import { send } from "@/routes/verification";
+import { Form, Head, usePage } from '@inertiajs/react';
+import { Link } from '@inertiajs/react';
+import ProfileController from '@/actions/App/Http/Controllers/Settings/ProfileController';
+import Heading from '@/components/heading';
+import InputError from '@/components/input-error';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { edit } from '@/routes/profile';
+import type { Auth } from '@/types';
+import { send } from '@/routes/verification';
 
 type PageProps = {
     auth: Auth;
@@ -87,7 +87,7 @@ export default function Profile({
                                     <div>
                                         <p className="-mt-4 text-sm text-muted-foreground">
                                             Alamat email Anda belum
-                                            diverifikasi.{" "}
+                                            diverifikasi.{' '}
                                             <Link
                                                 href={send()}
                                                 as="button"
@@ -99,7 +99,7 @@ export default function Profile({
                                         </p>
 
                                         {status ===
-                                            "verification-link-sent" && (
+                                            'verification-link-sent' && (
                                             <div className="mt-2 text-sm font-medium text-green-600">
                                                 Tautan verifikasi baru sudah
                                                 dikirim ke alamat email Anda.
@@ -127,7 +127,7 @@ export default function Profile({
 Profile.layout = {
     breadcrumbs: [
         {
-            title: "Profil",
+            title: 'Profil',
             href: edit(),
         },
     ],

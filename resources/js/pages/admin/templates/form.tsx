@@ -1,19 +1,19 @@
-import { Form, Head, Link, setLayoutProps } from "@inertiajs/react";
-import TemplateController from "@/actions/App/Http/Controllers/Admin/TemplateController";
-import Heading from "@/components/heading";
-import InputError from "@/components/input-error";
-import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { Form, Head, Link, setLayoutProps } from '@inertiajs/react';
+import TemplateController from '@/actions/App/Http/Controllers/Admin/TemplateController';
+import Heading from '@/components/heading';
+import InputError from '@/components/input-error';
+import { Button } from '@/components/ui/button';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import {
     Select,
     SelectContent,
     SelectItem,
     SelectTrigger,
     SelectValue,
-} from "@/components/ui/select";
-import admin from "@/routes/admin";
+} from '@/components/ui/select';
+import admin from '@/routes/admin';
 
 type TemplateForm = {
     id: number;
@@ -37,11 +37,11 @@ export default function TemplateFormPage({
         ? TemplateController.update.form(template.id)
         : TemplateController.store.form();
 
-    const title = template ? "Ubah template" : "Tambah template";
+    const title = template ? 'Ubah template' : 'Tambah template';
 
     setLayoutProps({
         breadcrumbs: [
-            { title: "Template", href: admin.templates.index() },
+            { title: 'Template', href: admin.templates.index() },
             { title, href: admin.templates.index() },
         ],
     });
@@ -52,7 +52,7 @@ export default function TemplateFormPage({
             <div className="flex max-w-2xl flex-col gap-6 p-6 lg:p-8">
                 <Heading
                     title={
-                        template ? `Ubah ${template.name}` : "Tambah template"
+                        template ? `Ubah ${template.name}` : 'Tambah template'
                     }
                     description="ZIP hanya boleh berisi HTML, CSS, JavaScript, gambar, dan font, dengan index.html di folder utama."
                 />
@@ -120,7 +120,7 @@ export default function TemplateFormPage({
                                     id="description"
                                     name="description"
                                     rows={3}
-                                    defaultValue={template?.description ?? ""}
+                                    defaultValue={template?.description ?? ''}
                                     className="rounded-xl border border-input bg-transparent px-3 py-2 text-sm shadow-xs focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
                                 />
                                 <InputError message={errors.description} />
@@ -152,16 +152,16 @@ export default function TemplateFormPage({
                                     JPG atau WebP, 1200 × 750 px, maksimal 200
                                     KB.
                                     {template &&
-                                        " Kosongkan jika tidak diganti."}
+                                        ' Kosongkan jika tidak diganti.'}
                                 </p>
                                 <InputError message={errors.preview} />
                             </div>
 
                             <div className="grid gap-1.5">
                                 <Label htmlFor="demo">
-                                    ZIP demo{" "}
+                                    ZIP demo{' '}
                                     {template &&
-                                        "(kosongkan jika tidak diganti; ZIP baru menggantikan yang lama)"}
+                                        '(kosongkan jika tidak diganti; ZIP baru menggantikan yang lama)'}
                                 </Label>
                                 <Input
                                     id="demo"
@@ -229,7 +229,7 @@ export default function TemplateFormPage({
 
                             <div className="flex flex-wrap gap-2">
                                 <Button disabled={processing}>
-                                    {processing ? "Mengunggah…" : "Simpan"}
+                                    {processing ? 'Mengunggah…' : 'Simpan'}
                                 </Button>
                                 <Button asChild variant="ghost">
                                     <Link href={admin.templates.index()}>

@@ -39,7 +39,7 @@ export default function PipelineRing({
                             y2={100 + sin * 94}
                             strokeWidth={3.5}
                             strokeLinecap="round"
-                            className={strokes[i] ?? "stroke-foreground/8"}
+                            className={strokes[i] ?? 'stroke-foreground/8'}
                         />
                     );
                 })}

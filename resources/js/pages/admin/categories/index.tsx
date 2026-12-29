@@ -1,10 +1,10 @@
-import { Form, Head, useForm } from "@inertiajs/react";
-import { Tags } from "lucide-react";
-import CategoryController from "@/actions/App/Http/Controllers/Admin/CategoryController";
-import ConfirmDelete from "@/components/confirm-delete";
-import Heading from "@/components/heading";
-import InputError from "@/components/input-error";
-import { Panel, PanelEmpty } from "@/components/panel";
+import { Form, Head, useForm } from '@inertiajs/react';
+import { Tags } from 'lucide-react';
+import CategoryController from '@/actions/App/Http/Controllers/Admin/CategoryController';
+import ConfirmDelete from '@/components/confirm-delete';
+import Heading from '@/components/heading';
+import InputError from '@/components/input-error';
+import { Panel, PanelEmpty } from '@/components/panel';
 import {
     Table,
     TableBody,
@@ -12,11 +12,11 @@ import {
     TableHead,
     TableHeader,
     TableRow,
-} from "@/components/ui/table";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import admin from "@/routes/admin";
+} from '@/components/ui/table';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import admin from '@/routes/admin';
 
 type Category = {
     id: number;
@@ -51,7 +51,7 @@ function CategoryRow({ category }: { category: Category }) {
                     name="name"
                     aria-label={`Nama kategori ${category.name}`}
                     value={data.name}
-                    onChange={(event) => setData("name", event.target.value)}
+                    onChange={(event) => setData('name', event.target.value)}
                     required
                 />
                 <InputError message={errors.name} />
@@ -63,7 +63,7 @@ function CategoryRow({ category }: { category: Category }) {
                     name="slug"
                     aria-label={`Slug kategori ${category.name}`}
                     value={data.slug}
-                    onChange={(event) => setData("slug", event.target.value)}
+                    onChange={(event) => setData('slug', event.target.value)}
                     required
                 />
                 <InputError message={errors.slug} />
@@ -87,7 +87,7 @@ function CategoryRow({ category }: { category: Category }) {
                         description={
                             category.templates_count > 0
                                 ? `Kategori masih dipakai ${category.templates_count} template dan tidak bisa dihapus. Pindahkan template dulu.`
-                                : "Kategori yang dihapus tidak bisa dikembalikan."
+                                : 'Kategori yang dihapus tidak bisa dikembalikan.'
                         }
                     />
                 </div>
@@ -183,5 +183,5 @@ export default function CategoriesIndex({
 }
 
 CategoriesIndex.layout = {
-    breadcrumbs: [{ title: "Kategori", href: admin.categories.index() }],
+    breadcrumbs: [{ title: 'Kategori', href: admin.categories.index() }],
 };

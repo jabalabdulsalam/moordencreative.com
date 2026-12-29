@@ -1,11 +1,11 @@
-import { ArrowRight, MessageCircle, Pause, Play, Store } from "lucide-react";
-import { useEffect, useState } from "react";
-import DomainChecker from "@/components/public/domain-checker";
-import { Button } from "@/components/ui/button";
-import { formatRupiah } from "@/lib/format";
-import { cn } from "@/lib/utils";
-import { whatsappUrl } from "@/lib/whatsapp";
-import type { PackageData } from "@/types/public";
+import { ArrowRight, MessageCircle, Pause, Play, Store } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import DomainChecker from '@/components/public/domain-checker';
+import { Button } from '@/components/ui/button';
+import { formatRupiah } from '@/lib/format';
+import { cn } from '@/lib/utils';
+import { whatsappUrl } from '@/lib/whatsapp';
+import type { PackageData } from '@/types/public';
 
 type Slide = {
     image: number;
@@ -18,7 +18,7 @@ type Slide = {
 
 function shortRupiah(value: number): string {
     return value >= 1_000_000
-        ? `Rp${(value / 1_000_000).toLocaleString("id-ID", { maximumFractionDigits: 1 })} juta`
+        ? `Rp${(value / 1_000_000).toLocaleString('id-ID', { maximumFractionDigits: 1 })} juta`
         : formatRupiah(value);
 }
 
@@ -27,35 +27,35 @@ function buildSlides(minPrice: number | null): Slide[] {
         {
             image: 1,
             // Kartu info sudah tergambar di foto; teksnya diulang di alt untuk pembaca layar.
-            alt: "Pemilik usaha tersenyum sambil memegang laptop. Paket Starter Rp2.500.000 tahun pertama, perpanjangan Rp1,8 juta per tahun, sudah termasuk domain, hosting, dan SSL.",
+            alt: 'Pemilik usaha tersenyum sambil memegang laptop. Paket Starter Rp2.500.000 tahun pertama, perpanjangan Rp1,8 juta per tahun, sudah termasuk domain, hosting, dan SSL.',
             ...(minPrice === null
                 ? {
-                      before: "Harga website",
-                      highlight: "tertulis jelas",
-                      after: "sebelum Anda bayar",
+                      before: 'Harga website',
+                      highlight: 'tertulis jelas',
+                      after: 'sebelum Anda bayar',
                   }
                 : {
-                      before: "Website usaha mulai",
+                      before: 'Website usaha mulai',
                       highlight: shortRupiah(minPrice),
-                      after: "",
+                      after: '',
                   }),
-            text: "Paket company profile sudah termasuk domain, hosting, SSL, dan 5 email nama usaha selama berlangganan. Bayar uang muka setelah harga disepakati, pelunasan setelah website jadi.",
+            text: 'Paket company profile sudah termasuk domain, hosting, SSL, dan 5 email nama usaha selama berlangganan. Bayar uang muka setelah harga disepakati, pelunasan setelah website jadi.',
         },
         {
             image: 2,
-            alt: "Perempuan berhijab sedang berpikir sambil tersenyum. Contoh hasil pencarian tokoloen.com, fondasi SEO berupa sitemap dan meta tag, HTTPS aktif.",
-            before: "Website yang",
-            highlight: "mudah dibaca Google",
-            after: "",
-            text: "Kami siapkan judul, deskripsi, sitemap, HTTPS, dan tampilan ramah ponsel. Peringkat tidak bisa dijamin siapa pun, tapi fondasi SEO-nya rapi sejak awal.",
+            alt: 'Perempuan berhijab sedang berpikir sambil tersenyum. Contoh hasil pencarian tokoloen.com, fondasi SEO berupa sitemap dan meta tag, HTTPS aktif.',
+            before: 'Website yang',
+            highlight: 'mudah dibaca Google',
+            after: '',
+            text: 'Kami siapkan judul, deskripsi, sitemap, HTTPS, dan tampilan ramah ponsel. Peringkat tidak bisa dijamin siapa pun, tapi fondasi SEO-nya rapi sejak awal.',
         },
         {
             image: 3,
-            alt: "Perempuan berhijab tersenyum sambil menunjuk ke samping. Contoh hasil cek domain: tokoloen.com masih tersedia. Bisa cek .com, .id, dan .co.id. Domain juga untuk email info@usahaanda.com.",
-            before: "Amankan",
-            highlight: "nama domain",
-            after: "sebelum dipakai orang lain",
-            text: "Cek ketersediaannya di sini dalam hitungan detik. Kalau masih kosong, langsung pesan website dengan domain itu.",
+            alt: 'Perempuan berhijab tersenyum sambil menunjuk ke samping. Contoh hasil cek domain: tokoloen.com masih tersedia. Bisa cek .com, .id, dan .co.id. Domain juga untuk email info@usahaanda.com.',
+            before: 'Amankan',
+            highlight: 'nama domain',
+            after: 'sebelum dipakai orang lain',
+            text: 'Cek ketersediaannya di sini dalam hitungan detik. Kalau masih kosong, langsung pesan website dengan domain itu.',
         },
     ];
 }
@@ -81,21 +81,21 @@ export default function HeroSlider({
         setActive(0);
         setPlaying(false);
         window.requestAnimationFrame(() =>
-            document.getElementById("domain-check")?.focus(),
+            document.getElementById('domain-check')?.focus(),
         );
     };
 
     useEffect(() => {
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
             setPlaying(false);
         }
 
         const onHash = () =>
-            window.location.hash === "#cek-domain" && showDomainForm();
+            window.location.hash === '#cek-domain' && showDomainForm();
         onHash();
-        window.addEventListener("hashchange", onHash);
+        window.addEventListener('hashchange', onHash);
 
-        return () => window.removeEventListener("hashchange", onHash);
+        return () => window.removeEventListener('hashchange', onHash);
     }, []);
 
     useEffect(() => {
@@ -121,7 +121,7 @@ export default function HeroSlider({
             onMouseLeave={() => setHovered(false)}
             onFocusCapture={(e) =>
                 // Hanya fokus keyboard yang menjeda; klik mouse pada titik slide tetap melanjutkan putaran.
-                e.target.matches(":focus-visible") && setHovered(true)
+                e.target.matches(':focus-visible') && setHovered(true)
             }
             onBlurCapture={() => setHovered(false)}
         >
@@ -130,7 +130,7 @@ export default function HeroSlider({
                 className="bg-grid absolute inset-0"
                 style={{
                     maskImage:
-                        "radial-gradient(ellipse at 15% 40%, black 20%, transparent 60%)",
+                        'radial-gradient(ellipse at 15% 40%, black 20%, transparent 60%)',
                 }}
             />
 
@@ -143,11 +143,11 @@ export default function HeroSlider({
 
                     <div
                         key={active}
-                        aria-live={playing && !hovered ? "off" : "polite"}
+                        aria-live={playing && !hovered ? 'off' : 'polite'}
                         className="flex min-h-56 animate-in flex-col gap-5 duration-500 fade-in md:min-h-64"
                     >
                         <h1>
-                            {slide.before}{" "}
+                            {slide.before}{' '}
                             <span className="relative inline-block whitespace-nowrap">
                                 <span
                                     aria-hidden
@@ -190,7 +190,7 @@ export default function HeroSlider({
                                     <a
                                         href={whatsappUrl(
                                             whatsapp,
-                                            "Halo Moorden Creative, saya ingin konsultasi pembuatan website.",
+                                            'Halo Moorden Creative, saya ingin konsultasi pembuatan website.',
                                         )}
                                         target="_blank"
                                         rel="noopener noreferrer"
@@ -212,23 +212,23 @@ export default function HeroSlider({
                                     aria-current={index === active}
                                     onClick={() => setActive(index)}
                                     className={cn(
-                                        "h-2 rounded-full transition-[width,background-color] duration-300",
+                                        'h-2 rounded-full transition-[width,background-color] duration-300',
                                         index === active
-                                            ? "w-8 bg-primary"
-                                            : "w-2 bg-primary/25 hover:bg-primary/50",
+                                            ? 'w-8 bg-primary'
+                                            : 'w-2 bg-primary/25 hover:bg-primary/50',
                                     )}
                                 />
                             ))}
                         </div>
                         <span className="font-mono text-sm text-subtle tabular-nums">
-                            {String(active + 1).padStart(2, "0")} /{" "}
-                            {String(slides.length).padStart(2, "0")}
+                            {String(active + 1).padStart(2, '0')} /{' '}
+                            {String(slides.length).padStart(2, '0')}
                         </span>
                         <button
                             type="button"
                             onClick={() => setPlaying((p) => !p)}
                             aria-label={
-                                playing ? "Jeda slider" : "Putar slider"
+                                playing ? 'Jeda slider' : 'Putar slider'
                             }
                             className="flex size-7 items-center justify-center rounded-full border bg-background text-subtle transition-colors duration-150 hover:text-foreground"
                         >
@@ -251,13 +251,13 @@ export default function HeroSlider({
                             sizes="(min-width: 1024px) 552px, (min-width: 640px) 502px, 364px"
                             width={1380}
                             height={1655}
-                            alt={index === active ? s.alt : ""}
+                            alt={index === active ? s.alt : ''}
                             aria-hidden={index !== active}
-                            loading={index === 0 ? "eager" : "lazy"}
-                            fetchPriority={index === 0 ? "high" : "low"}
+                            loading={index === 0 ? 'eager' : 'lazy'}
+                            fetchPriority={index === 0 ? 'high' : 'low'}
                             className={cn(
-                                "absolute top-[-10.18%] left-[-12.73%] h-auto w-[125.45%] max-w-none transition-opacity duration-700",
-                                index === active ? "opacity-100" : "opacity-0",
+                                'absolute top-[-10.18%] left-[-12.73%] h-auto w-[125.45%] max-w-none transition-opacity duration-700',
+                                index === active ? 'opacity-100' : 'opacity-0',
                             )}
                         />
                     ))}

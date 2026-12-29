@@ -1,15 +1,15 @@
-import { Form, Head } from "@inertiajs/react";
-import InputError from "@/components/input-error";
-import PasswordInput from "@/components/password-input";
-import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
-import { Spinner } from "@/components/ui/spinner";
-import { store } from "@/routes/password/confirm";
+import { Form, Head } from '@inertiajs/react';
+import InputError from '@/components/input-error';
+import PasswordInput from '@/components/password-input';
+import { Button } from '@/components/ui/button';
+import { Label } from '@/components/ui/label';
+import { Spinner } from '@/components/ui/spinner';
+import { store } from '@/routes/password/confirm';
 import {
     index as confirmOptions,
     store as confirmStore,
-} from "@/actions/Laravel/Passkeys/Http/Controllers/PasskeyConfirmationController";
-import PasskeyVerify from "@/components/passkey-verify";
+} from '@/actions/Laravel/Passkeys/Http/Controllers/PasskeyConfirmationController';
+import PasskeyVerify from '@/components/passkey-verify';
 
 export default function ConfirmPassword() {
     return (
@@ -26,7 +26,7 @@ export default function ConfirmPassword() {
                 separator="Atau konfirmasi dengan kata sandi"
             />
 
-            <Form {...store.form()} resetOnSuccess={["password"]}>
+            <Form {...store.form()} resetOnSuccess={['password']}>
                 {({ processing, errors }) => (
                     <div className="space-y-6">
                         <div className="grid gap-2">
@@ -60,7 +60,7 @@ export default function ConfirmPassword() {
 }
 
 ConfirmPassword.layout = {
-    title: "Konfirmasi kata sandi",
+    title: 'Konfirmasi kata sandi',
     description:
-        "Ini area aman. Demi keamanan, masukkan kata sandi Anda sekali lagi sebelum melanjutkan.",
+        'Ini area aman. Demi keamanan, masukkan kata sandi Anda sekali lagi sebelum melanjutkan.',
 };

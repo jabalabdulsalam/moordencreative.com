@@ -1,13 +1,13 @@
 // Components
-import { Form, Head } from "@inertiajs/react";
-import { LoaderCircle } from "lucide-react";
-import InputError from "@/components/input-error";
-import TextLink from "@/components/text-link";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { login } from "@/routes";
-import { email } from "@/routes/password";
+import { Form, Head } from '@inertiajs/react';
+import { LoaderCircle } from 'lucide-react';
+import InputError from '@/components/input-error';
+import TextLink from '@/components/text-link';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { login } from '@/routes';
+import { email } from '@/routes/password';
 
 export default function ForgotPassword({ status }: { status?: string }) {
     return (
@@ -64,7 +64,7 @@ export default function ForgotPassword({ status }: { status?: string }) {
 }
 
 ForgotPassword.layout = {
-    title: "Lupa kata sandi",
+    title: 'Lupa kata sandi',
     description:
-        "Masukkan email Anda untuk menerima tautan atur ulang kata sandi",
+        'Masukkan email Anda untuk menerima tautan atur ulang kata sandi',
 };

@@ -1,32 +1,32 @@
-import { Link, usePage } from "@inertiajs/react";
-import { ArrowDown, ArrowRight, Check } from "lucide-react";
-import CtaPanel from "@/components/public/cta-panel";
-import FaqList from "@/components/public/faq-list";
-import PackageCard from "@/components/public/package-card";
-import PageMeta from "@/components/public/page-meta";
+import { Link, usePage } from '@inertiajs/react';
+import { ArrowDown, ArrowRight, Check } from 'lucide-react';
+import CtaPanel from '@/components/public/cta-panel';
+import FaqList from '@/components/public/faq-list';
+import PackageCard from '@/components/public/package-card';
+import PageMeta from '@/components/public/page-meta';
 import Section, {
     HighlightedTitle,
     SectionLabel,
-} from "@/components/public/section";
-import TemplateCard from "@/components/public/template-card";
-import TestimonialCard from "@/components/public/testimonial-card";
-import { Button } from "@/components/ui/button";
+} from '@/components/public/section';
+import TemplateCard from '@/components/public/template-card';
+import TestimonialCard from '@/components/public/testimonial-card';
+import { Button } from '@/components/ui/button';
 import {
     formatPackagePrice,
     formatRupiah,
     packageSubscription,
-} from "@/lib/format";
-import { serviceIcon } from "@/lib/services";
-import { whatsappUrl } from "@/lib/whatsapp";
-import { packages as packagesRoute } from "@/routes";
-import catalog from "@/routes/catalog";
-import order from "@/routes/order";
+} from '@/lib/format';
+import { serviceIcon } from '@/lib/services';
+import { whatsappUrl } from '@/lib/whatsapp';
+import { packages as packagesRoute } from '@/routes';
+import catalog from '@/routes/catalog';
+import order from '@/routes/order';
 import type {
     PackageData,
     PageMetaData,
     TemplateCardData,
     TestimonialData,
-} from "@/types/public";
+} from '@/types/public';
 
 type Item = { title: string; text: string };
 
@@ -56,70 +56,70 @@ type CategoryData = {
 
 const steps: Item[] = [
     {
-        title: "Pilih desain",
-        text: "Pilih template dari katalog, atau ceritakan kebutuhan Anda jika belum ada yang cocok.",
+        title: 'Pilih desain',
+        text: 'Pilih template dari katalog, atau ceritakan kebutuhan Anda jika belum ada yang cocok.',
     },
     {
-        title: "Isi formulir pesanan",
-        text: "Tulis data usaha dan kirim tautan materi. Tidak ada pembayaran di formulir.",
+        title: 'Isi formulir pesanan',
+        text: 'Tulis data usaha dan kirim tautan materi. Tidak ada pembayaran di formulir.',
     },
     {
-        title: "Sepakati harga di WhatsApp",
-        text: "Kami hubungi Anda untuk membahas detail. Uang muka dibayar setelah harga disepakati.",
+        title: 'Sepakati harga di WhatsApp',
+        text: 'Kami hubungi Anda untuk membahas detail. Uang muka dibayar setelah harga disepakati.',
     },
     {
-        title: "Website tayang",
-        text: "Setelah revisi selesai dan pelunasan diterima, website tayang di domain Anda.",
+        title: 'Website tayang',
+        text: 'Setelah revisi selesai dan pelunasan diterima, website tayang di domain Anda.',
     },
 ];
 
 const consultationSteps: Item[] = [
     {
-        title: "Ceritakan kebutuhan",
-        text: "Jelaskan alur kerja dan masalah yang ingin diselesaikan lewat WhatsApp.",
+        title: 'Ceritakan kebutuhan',
+        text: 'Jelaskan alur kerja dan masalah yang ingin diselesaikan lewat WhatsApp.',
     },
     {
-        title: "Rincian fitur dan harga",
-        text: "Kami susun daftar fitur, harga, dan jadwal. Uang muka dibayar setelah semuanya disepakati.",
+        title: 'Rincian fitur dan harga',
+        text: 'Kami susun daftar fitur, harga, dan jadwal. Uang muka dibayar setelah semuanya disepakati.',
     },
     {
-        title: "Pengerjaan",
-        text: "Sistem dibangun sesuai rincian fitur yang sudah disepakati.",
+        title: 'Pengerjaan',
+        text: 'Sistem dibangun sesuai rincian fitur yang sudah disepakati.',
     },
     {
-        title: "Serah terima",
-        text: "Setelah pelunasan, sistem siap dipakai dan tim Anda kami tunjukkan cara memakainya.",
+        title: 'Serah terima',
+        text: 'Setelah pelunasan, sistem siap dipakai dan tim Anda kami tunjukkan cara memakainya.',
     },
 ];
 
 const payment: Item[] = [
     {
-        title: "Tanpa bayar di formulir",
-        text: "Kirim formulir pesanan dulu. Belum ada tagihan apa pun.",
+        title: 'Tanpa bayar di formulir',
+        text: 'Kirim formulir pesanan dulu. Belum ada tagihan apa pun.',
     },
     {
-        title: "Uang muka setelah harga disepakati",
-        text: "Detail dan harga akhir dibahas di WhatsApp sebelum Anda membayar.",
+        title: 'Uang muka setelah harga disepakati',
+        text: 'Detail dan harga akhir dibahas di WhatsApp sebelum Anda membayar.',
     },
     {
-        title: "Pelunasan setelah website jadi",
-        text: "Setelah revisi selesai, Anda melunasi sisa biaya dan website tayang di domain Anda.",
+        title: 'Pelunasan setelah website jadi',
+        text: 'Setelah revisi selesai, Anda melunasi sisa biaya dan website tayang di domain Anda.',
     },
 ];
 
 const trust = [
-    "Tanpa bayar di formulir",
-    "Uang muka setelah harga disepakati",
-    "Pelunasan setelah website jadi",
+    'Tanpa bayar di formulir',
+    'Uang muka setelah harga disepakati',
+    'Pelunasan setelah website jadi',
 ];
 
 const consultationTrust = [
-    "Konsultasi tanpa kewajiban memesan",
-    "Uang muka setelah harga disepakati",
-    "Pelunasan setelah sistem jadi",
+    'Konsultasi tanpa kewajiban memesan',
+    'Uang muka setelah harga disepakati',
+    'Pelunasan setelah sistem jadi',
 ];
 
-const pad = (n: number) => String(n).padStart(2, "0");
+const pad = (n: number) => String(n).padStart(2, '0');
 
 function NumberedSteps({ items }: { items: Item[] }) {
     return (
@@ -180,7 +180,7 @@ export default function Service({
         categories.reduce((sum, c) => sum + c.templates_count, 0) -
         (templates?.length ?? 0);
     const serviceName = service.title.toLowerCase();
-    const product = consultation ? "sistem" : "website";
+    const product = consultation ? 'sistem' : 'website';
     const waLink =
         contact.whatsapp &&
         whatsappUrl(
@@ -190,7 +190,7 @@ export default function Service({
     let section = 0;
     const next = () => pad(++section);
     // Dipanggil setelah next() di prop yang sama, jadi latar berselang mengikuti section yang tampil.
-    const band = () => (section % 2 === 1 ? "bg-surface" : undefined);
+    const band = () => (section % 2 === 1 ? 'bg-surface' : undefined);
     const [mainFeature, ...otherFeatures] = service.features;
 
     return (
@@ -221,7 +221,7 @@ export default function Service({
                                             target="_blank"
                                             rel="noopener noreferrer"
                                         >
-                                            Konsultasi via WhatsApp{" "}
+                                            Konsultasi via WhatsApp{' '}
                                             <ArrowRight />
                                         </a>
                                     </Button>
@@ -296,7 +296,7 @@ export default function Service({
                         )}
                         {pkg && !consultation && (
                             <p className="text-sm text-muted-foreground">
-                                {pkg.name}:{" "}
+                                {pkg.name}:{' '}
                                 <span className="font-semibold text-foreground tabular-nums">
                                     {subscription
                                         ? `${formatPackagePrice(pkg.price, pkg.is_starting_price)} tahun pertama`
@@ -550,7 +550,7 @@ export default function Service({
                             <h3 className="text-title">
                                 {moreTemplates > 0
                                     ? `Masih ada ${moreTemplates} desain lain di katalog`
-                                    : "Lihat semua desain di katalog"}
+                                    : 'Lihat semua desain di katalog'}
                             </h3>
                             {categories.length > 0 && (
                                 <ul className="flex flex-wrap gap-2">
@@ -699,7 +699,7 @@ export default function Service({
                 number={next()}
                 title={`Siap membuat ${serviceName}?`}
                 text="Ceritakan kebutuhan Anda lewat formulir atau WhatsApp. Tidak ada pembayaran sebelum harga disepakati."
-                orderLabel={consultation ? "Isi formulir kebutuhan" : undefined}
+                orderLabel={consultation ? 'Isi formulir kebutuhan' : undefined}
             />
         </>
     );

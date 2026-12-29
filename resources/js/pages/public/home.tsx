@@ -1,28 +1,28 @@
-import { Link, usePage } from "@inertiajs/react";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
-import { useMemo, useState } from "react";
-import type { CSSProperties } from "react";
-import ArticleCard from "@/components/public/article-card";
-import CtaPanel from "@/components/public/cta-panel";
-import HeroSlider from "@/components/public/hero-slider";
-import PackageCard from "@/components/public/package-card";
-import PageMeta from "@/components/public/page-meta";
-import Section from "@/components/public/section";
-import TemplateCard from "@/components/public/template-card";
-import TestimonialCard from "@/components/public/testimonial-card";
-import { Button } from "@/components/ui/button";
-import { useScrollPinnedSlider } from "@/hooks/use-scroll-pinned-slider";
-import { useServices } from "@/lib/services";
-import { cn } from "@/lib/utils";
-import catalog from "@/routes/catalog";
-import journal from "@/routes/journal";
+import { Link, usePage } from '@inertiajs/react';
+import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import type { CSSProperties } from 'react';
+import ArticleCard from '@/components/public/article-card';
+import CtaPanel from '@/components/public/cta-panel';
+import HeroSlider from '@/components/public/hero-slider';
+import PackageCard from '@/components/public/package-card';
+import PageMeta from '@/components/public/page-meta';
+import Section from '@/components/public/section';
+import TemplateCard from '@/components/public/template-card';
+import TestimonialCard from '@/components/public/testimonial-card';
+import { Button } from '@/components/ui/button';
+import { useScrollPinnedSlider } from '@/hooks/use-scroll-pinned-slider';
+import { useServices } from '@/lib/services';
+import { cn } from '@/lib/utils';
+import catalog from '@/routes/catalog';
+import journal from '@/routes/journal';
 import type {
     ArticleData,
     PackageData,
     PageMetaData,
     TemplateCardData,
     TestimonialData,
-} from "@/types/public";
+} from '@/types/public';
 
 type Category = {
     id: number;
@@ -50,21 +50,21 @@ export default function Home({
     const services = useServices();
     // Latar abu-abu berselang mengikuti section yang benar-benar tampil.
     const bands = [
-        templates.length > 0 && "templates",
-        "layanan",
-        packages.length > 0 && "paket",
-        testimonials.length > 0 && "testimoni",
-        articles.length > 0 && "jurnal",
+        templates.length > 0 && 'templates',
+        'layanan',
+        packages.length > 0 && 'paket',
+        testimonials.length > 0 && 'testimoni',
+        articles.length > 0 && 'jurnal',
     ].filter(Boolean);
     const band = (key: string) =>
-        bands.indexOf(key) % 2 === 1 ? "bg-surface" : undefined;
+        bands.indexOf(key) % 2 === 1 ? 'bg-surface' : undefined;
     const num = (key: string) =>
-        String(bands.indexOf(key) + 1).padStart(2, "0");
+        String(bands.indexOf(key) + 1).padStart(2, '0');
     const servicesSlider = useScrollPinnedSlider<HTMLUListElement>();
     const slideServices = (direction: 1 | -1) =>
         servicesSlider.trackRef.current?.scrollBy({
             left: direction * servicesSlider.trackRef.current.clientWidth,
-            behavior: "smooth",
+            behavior: 'smooth',
         });
     const [filter, setFilter] = useState<string | null>(null);
     const shown = useMemo(
@@ -87,8 +87,8 @@ export default function Home({
 
             {templates.length > 0 && (
                 <Section
-                    number={num("templates")}
-                    className={band("templates")}
+                    number={num('templates')}
+                    className={band('templates')}
                     label="Koleksi desain"
                     title="Lihat dulu contohnya, baru pesan"
                     highlight="contohnya"
@@ -104,16 +104,16 @@ export default function Home({
                             ...categories,
                         ].map((tab) => (
                             <button
-                                key={tab.slug ?? "semua"}
+                                key={tab.slug ?? 'semua'}
                                 type="button"
                                 role="tab"
                                 aria-selected={filter === tab.slug}
                                 onClick={() => setFilter(tab.slug)}
                                 className={cn(
-                                    "rounded-full border px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors duration-150",
+                                    'rounded-full border px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors duration-150',
                                     filter === tab.slug
-                                        ? "border-primary bg-primary text-primary-foreground"
-                                        : "bg-background text-foreground hover:border-primary/40",
+                                        ? 'border-primary bg-primary text-primary-foreground'
+                                        : 'bg-background text-foreground hover:border-primary/40',
                                 )}
                             >
                                 {tab.name}
@@ -162,30 +162,30 @@ export default function Home({
                 style={
                     {
                         height: servicesSlider.height,
-                        "--pin-top": `${servicesSlider.top}px`,
+                        '--pin-top': `${servicesSlider.top}px`,
                     } as CSSProperties
                 }
-                className={band("layanan")}
+                className={band('layanan')}
             >
                 <Section
                     id="layanan"
-                    number={num("layanan")}
+                    number={num('layanan')}
                     label="Layanan"
                     title="Pilih layanan yang paling pas untuk usaha Anda"
                     highlight="paling pas"
                     intro="Mulai dari profil resmi, katalog produk, portal berita, sampai toko online. Pilih yang sesuai dengan cara Anda berjualan dan melayani pelanggan."
                     className={cn(
-                        servicesSlider.pinned && "sticky top-(--pin-top)",
+                        servicesSlider.pinned && 'sticky top-(--pin-top)',
                     )}
                 >
                     <ul
                         ref={servicesSlider.trackRef}
                         data-reveal-stagger
                         className={cn(
-                            "-mx-4 flex gap-5 px-4 pb-2",
+                            '-mx-4 flex gap-5 px-4 pb-2',
                             servicesSlider.pinned
-                                ? "overflow-hidden"
-                                : "snap-x snap-mandatory scroll-px-4 [scrollbar-width:none] overflow-x-auto",
+                                ? 'overflow-hidden'
+                                : 'snap-x snap-mandatory scroll-px-4 [scrollbar-width:none] overflow-x-auto',
                         )}
                     >
                         {services.map(
@@ -229,8 +229,8 @@ export default function Home({
                         <div className="-mt-4 flex justify-end gap-2">
                             {(
                                 [
-                                    [-1, "Layanan sebelumnya", ArrowLeft],
-                                    [1, "Layanan berikutnya", ArrowRight],
+                                    [-1, 'Layanan sebelumnya', ArrowLeft],
+                                    [1, 'Layanan berikutnya', ArrowRight],
                                 ] as const
                             ).map(([direction, label, Arrow]) => (
                                 <button
@@ -250,8 +250,8 @@ export default function Home({
 
             {packages.length > 0 && (
                 <Section
-                    number={num("paket")}
-                    className={band("paket")}
+                    number={num('paket')}
+                    className={band('paket')}
                     label="Paket harga"
                     title="Paket sesuai jenis website Anda"
                     highlight="jenis website"
@@ -270,8 +270,8 @@ export default function Home({
 
             {testimonials.length > 0 && (
                 <Section
-                    number={num("testimoni")}
-                    className={band("testimoni")}
+                    number={num('testimoni')}
+                    className={band('testimoni')}
                     label="Suara pengguna"
                     title="Cerita dari klien yang websitenya kami kerjakan"
                     highlight="kami kerjakan"
@@ -291,8 +291,8 @@ export default function Home({
 
             {articles.length > 0 && (
                 <Section
-                    number={num("jurnal")}
-                    className={band("jurnal")}
+                    number={num('jurnal')}
+                    className={band('jurnal')}
                     label="Blog"
                     title="Panduan praktis untuk usaha yang mulai berjualan online"
                     highlight="Panduan praktis"
@@ -320,7 +320,7 @@ export default function Home({
             )}
 
             <CtaPanel
-                number={String(bands.length + 1).padStart(2, "0")}
+                number={String(bands.length + 1).padStart(2, '0')}
                 title="Siap punya website untuk usaha Anda?"
                 text="Isi formulirnya sekarang. Tidak ada pembayaran di formulir, Anda baru membayar setelah harga disepakati."
             />

@@ -1,11 +1,11 @@
-import { Form, Head, Link, setLayoutProps } from "@inertiajs/react";
-import ArticleController from "@/actions/App/Http/Controllers/Admin/ArticleController";
-import Heading from "@/components/heading";
-import InputError from "@/components/input-error";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import admin from "@/routes/admin";
+import { Form, Head, Link, setLayoutProps } from '@inertiajs/react';
+import ArticleController from '@/actions/App/Http/Controllers/Admin/ArticleController';
+import Heading from '@/components/heading';
+import InputError from '@/components/input-error';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import admin from '@/routes/admin';
 
 type ArticleForm = {
     id: number;
@@ -19,7 +19,7 @@ type ArticleForm = {
 };
 
 const fieldClass =
-    "rounded-xl border border-input bg-transparent px-3 py-2 text-sm shadow-xs focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none";
+    'rounded-xl border border-input bg-transparent px-3 py-2 text-sm shadow-xs focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none';
 
 export default function ArticleFormPage({
     article,
@@ -30,11 +30,11 @@ export default function ArticleFormPage({
         ? ArticleController.update.form(article.id)
         : ArticleController.store.form();
 
-    const title = article ? "Ubah artikel" : "Tulis artikel";
+    const title = article ? 'Ubah artikel' : 'Tulis artikel';
 
     setLayoutProps({
         breadcrumbs: [
-            { title: "Jurnal", href: admin.articles.index() },
+            { title: 'Jurnal', href: admin.articles.index() },
             { title, href: admin.articles.index() },
         ],
     });
@@ -43,7 +43,7 @@ export default function ArticleFormPage({
         <>
             <Head title={title} />
             <div className="flex max-w-3xl flex-col gap-6 p-6 lg:p-8">
-                <Heading title={article ? "Ubah artikel" : "Tulis artikel"} />
+                <Heading title={article ? 'Ubah artikel' : 'Tulis artikel'} />
                 <Form {...action} className="flex flex-col gap-5">
                     {({ processing, errors }) => (
                         <>
@@ -83,7 +83,7 @@ export default function ArticleFormPage({
                                     <Input
                                         id="category"
                                         name="category"
-                                        defaultValue={article?.category ?? ""}
+                                        defaultValue={article?.category ?? ''}
                                         placeholder="Panduan"
                                         maxLength={60}
                                     />
@@ -134,7 +134,7 @@ export default function ArticleFormPage({
                                         type="date"
                                         aria-describedby="published_at-hint"
                                         defaultValue={
-                                            article?.published_at ?? ""
+                                            article?.published_at ?? ''
                                         }
                                     />
                                     <p
@@ -171,14 +171,14 @@ export default function ArticleFormPage({
                                         JPG, PNG, atau WebP, 1200 × 630 px,
                                         maksimal 400 KB.
                                         {article?.cover_url &&
-                                            " Kosongkan jika tidak diganti."}
+                                            ' Kosongkan jika tidak diganti.'}
                                     </p>
                                     <InputError message={errors.cover} />
                                 </div>
                             </div>
                             <div className="flex flex-wrap gap-2">
                                 <Button disabled={processing}>
-                                    {processing ? "Menyimpan…" : "Simpan"}
+                                    {processing ? 'Menyimpan…' : 'Simpan'}
                                 </Button>
                                 <Button asChild variant="ghost">
                                     <Link href={admin.articles.index()}>
