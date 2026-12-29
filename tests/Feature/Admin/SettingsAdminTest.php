@@ -71,3 +71,13 @@ test('contact settings migration replaces placeholders but keeps real values', f
             'address' => 'Simpang Peut, Kec. Kuala, Kab. Nagan Raya, Aceh',
         ]);
 });
+test('hours setting migration replaces the sample value but keeps real hours', function (string $current, string $expected) {
+    Setting::updateOrCreate(['key' => 'hours'], ['value' => $current]);
+
+    (require database_path('migrations/2026_12_29_000002_fill_hours_setting.php'))->up();
+
+    expect(Setting::find('hours')->value)->toBe($expected);
+})->with([
+    ['Senin–Jumat, 09.00–17.00 WIB (contoh)', 'Senin–Jumat, 09.00–17.00 WIB'],
+    ['Setiap hari, 08.00–20.00 WIB', 'Setiap hari, 08.00–20.00 WIB'],
+]);
