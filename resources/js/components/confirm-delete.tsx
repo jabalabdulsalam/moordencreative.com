@@ -17,9 +17,11 @@ import {
 export default function ConfirmDelete({
     action,
     itemName,
+    description = 'Data yang dihapus tidak bisa dikembalikan. Jika hanya ingin menyembunyikan dari situs, ubah status tampilnya.',
 }: {
     action: RouteDefinition<'delete'>;
     itemName: string;
+    description?: string;
 }) {
     const [processing, setProcessing] = useState(false);
 
@@ -36,10 +38,7 @@ export default function ConfirmDelete({
             </DialogTrigger>
             <DialogContent>
                 <DialogTitle>Hapus {itemName}?</DialogTitle>
-                <DialogDescription>
-                    Data yang dihapus tidak bisa dikembalikan. Jika hanya ingin
-                    menyembunyikan dari situs, ubah status tampilnya.
-                </DialogDescription>
+                <DialogDescription>{description}</DialogDescription>
                 <DialogFooter>
                     <DialogClose asChild>
                         <Button variant="outline">Batal</Button>

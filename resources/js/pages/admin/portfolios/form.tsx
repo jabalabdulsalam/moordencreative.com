@@ -1,13 +1,13 @@
-import { Form, Head, Link, setLayoutProps } from '@inertiajs/react';
-import PortfolioController from '@/actions/App/Http/Controllers/Admin/PortfolioController';
-import Heading from '@/components/heading';
-import InputError from '@/components/input-error';
-import { Button } from '@/components/ui/button';
-import { Checkbox } from '@/components/ui/checkbox';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import admin from '@/routes/admin';
-import type { IndustryData, PortfolioData } from '@/types/public';
+import { Form, Head, Link, setLayoutProps } from "@inertiajs/react";
+import PortfolioController from "@/actions/App/Http/Controllers/Admin/PortfolioController";
+import Heading from "@/components/heading";
+import InputError from "@/components/input-error";
+import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import admin from "@/routes/admin";
+import type { IndustryData, PortfolioData } from "@/types/public";
 
 type FormData = PortfolioData & {
     has_consent: boolean;
@@ -16,7 +16,7 @@ type FormData = PortfolioData & {
 };
 
 const fieldClass =
-    'rounded-xl border border-input bg-transparent px-3 py-2 text-sm shadow-xs focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none';
+    "rounded-xl border border-input bg-transparent px-3 py-2 text-sm shadow-xs focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none";
 
 export default function PortfolioForm({
     portfolio,
@@ -29,11 +29,11 @@ export default function PortfolioForm({
         ? PortfolioController.update.form(portfolio.id)
         : PortfolioController.store.form();
 
-    const title = portfolio ? 'Ubah portofolio' : 'Tambah website';
+    const title = portfolio ? "Ubah portofolio" : "Tambah website";
 
     setLayoutProps({
         breadcrumbs: [
-            { title: 'Portofolio', href: admin.portfolios.index() },
+            { title: "Portofolio", href: admin.portfolios.index() },
             { title, href: admin.portfolios.index() },
         ],
     });
@@ -46,7 +46,7 @@ export default function PortfolioForm({
                     title={
                         portfolio
                             ? `Ubah portofolio ${portfolio.name}`
-                            : 'Tambah website ke portofolio'
+                            : "Tambah website ke portofolio"
                     }
                     description="Pastikan klien sudah mengizinkan websitenya ditampilkan."
                 />
@@ -87,7 +87,7 @@ export default function PortfolioForm({
                                     <select
                                         id="industry"
                                         name="industry"
-                                        defaultValue={portfolio?.industry ?? ''}
+                                        defaultValue={portfolio?.industry ?? ""}
                                         className={`${fieldClass} h-9`}
                                     >
                                         <option value="">Lainnya</option>
@@ -110,8 +110,20 @@ export default function PortfolioForm({
                                         name="sort_order"
                                         type="number"
                                         min={0}
-                                        defaultValue={portfolio?.sort_order ?? 0}
+                                        max={1000}
+                                        defaultValue={
+                                            portfolio?.sort_order ?? 0
+                                        }
+                                        aria-describedby="sort_order-hint"
                                     />
+                                    <p
+                                        id="sort_order-hint"
+                                        className="text-sm text-muted-foreground"
+                                    >
+                                        0 sampai 1000; angka kecil tampil lebih
+                                        dulu.
+                                    </p>
+                                    <InputError message={errors.sort_order} />
                                 </div>
                             </div>
                             <div className="grid gap-1.5">
@@ -124,22 +136,37 @@ export default function PortfolioForm({
                                     rows={2}
                                     maxLength={300}
                                     placeholder="Profil toko kue dengan katalog produk dan peta lokasi."
-                                    defaultValue={portfolio?.description ?? ''}
+                                    defaultValue={portfolio?.description ?? ""}
                                     className={fieldClass}
                                 />
                                 <InputError message={errors.description} />
                             </div>
                             <div className="grid gap-1.5">
                                 <Label htmlFor="screenshot">
-                                    Tangkapan layar website (opsional, maks. 600
-                                    KB)
+                                    Tangkapan layar website (opsional)
                                 </Label>
+                                {portfolio?.screenshot_url && (
+                                    <img
+                                        src={portfolio?.screenshot_url}
+                                        alt="Tangkapan layar saat ini"
+                                        className="h-24 w-auto rounded-lg border object-cover"
+                                    />
+                                )}
                                 <Input
                                     id="screenshot"
                                     name="screenshot"
                                     type="file"
                                     accept=".jpg,.jpeg,.png,.webp"
+                                    aria-describedby="screenshot-hint"
                                 />
+                                <p
+                                    id="screenshot-hint"
+                                    className="text-sm text-muted-foreground"
+                                >
+                                    JPG, PNG, atau WebP, maksimal 600 KB.
+                                    {portfolio?.screenshot_url &&
+                                        " Kosongkan jika tidak diganti."}
+                                </p>
                                 <InputError message={errors.screenshot} />
                             </div>
                             <div className="flex items-start gap-2">
@@ -172,8 +199,15 @@ export default function PortfolioForm({
                                     Tampilkan di halaman Portofolio
                                 </Label>
                             </div>
+                            <p className="text-sm text-muted-foreground">
+                                Website baru tampil jika izin klien dicentang di
+                                atas.
+                            </p>
+                            <InputError message={errors.is_visible} />
                             <div className="flex flex-wrap gap-2">
-                                <Button disabled={processing}>Simpan</Button>
+                                <Button disabled={processing}>
+                                    {processing ? "Menyimpan…" : "Simpan"}
+                                </Button>
                                 <Button asChild variant="ghost">
                                     <Link href={admin.portfolios.index()}>
                                         Batal

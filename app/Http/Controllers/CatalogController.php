@@ -23,7 +23,7 @@ class CatalogController extends Controller
             ],
             'categories' => $this->catalog->categories(),
             'activeCategory' => $category,
-            'templates' => $this->catalog->templates($category)->map(fn (Template $t) => $t->card()),
+            'templates' => $this->catalog->paginate($category)->through(fn (Template $t) => $t->card()),
         ]);
     }
 

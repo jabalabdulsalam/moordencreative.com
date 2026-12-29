@@ -8,6 +8,7 @@ use App\Models\Package;
 use App\Models\Template;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Pagination\LengthAwarePaginator;
 
 class CatalogService
 {
@@ -18,6 +19,16 @@ class CatalogService
             ->when($categorySlug, fn (Builder $q) => $q->whereRelation('category', 'slug', $categorySlug))
             ->orderBy('name')
             ->get();
+    }
+
+    /** @return LengthAwarePaginator<int, Template> */
+    public function paginate(?string $categorySlug = null, int $perPage = 12): LengthAwarePaginator
+    {
+        return $this->visible()
+            ->when($categorySlug, fn (Builder $q) => $q->whereRelation('category', 'slug', $categorySlug))
+            ->orderBy('name')
+            ->paginate($perPage)
+            ->withQueryString();
     }
 
     /** @return Collection<int, Template> */

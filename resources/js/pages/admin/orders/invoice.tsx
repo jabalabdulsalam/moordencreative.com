@@ -49,7 +49,7 @@ const statusStyle: Record<string, string> = {
 function Info({ label, children }: { label: string; children: ReactNode }) {
     return (
         <div>
-            <p className="text-xs text-neutral-500">{label}</p>
+            <p className="text-sm text-muted-foreground">{label}</p>
             <p className="font-medium">{children}</p>
         </div>
     );
@@ -86,8 +86,9 @@ export default function OrderInvoice({
         : [];
 
     return (
-        <div className="min-h-screen bg-neutral-100 py-6 print:bg-white print:py-0">
+        <div className="min-h-screen bg-muted py-6 print:bg-white print:py-0">
             <Head title={`Invoice ${order.number}`} />
+            <style>{"@page { margin: 16mm }"}</style>
             <div className="mx-auto flex max-w-3xl flex-col gap-4 px-4 print:max-w-none print:px-0">
                 <div className="flex justify-between gap-2 print:hidden">
                     <Button asChild variant="outline">
@@ -100,7 +101,7 @@ export default function OrderInvoice({
                     </Button>
                 </div>
 
-                <article className="overflow-hidden rounded-2xl bg-white text-sm text-neutral-900 shadow-sm [print-color-adjust:exact] print:rounded-none print:shadow-none">
+                <article className="overflow-hidden rounded-2xl bg-card text-sm text-card-foreground shadow-sm [print-color-adjust:exact] print:rounded-none print:shadow-none">
                     <div className="h-2 bg-logo" />
 
                     <div className="flex flex-col gap-10 p-8 sm:p-10">
@@ -111,7 +112,7 @@ export default function OrderInvoice({
                                     <p className="font-heading text-lg font-semibold">
                                         Moorden Creative
                                     </p>
-                                    <p className="text-xs text-neutral-500">
+                                    <p className="text-sm text-muted-foreground">
                                         Jasa pembuatan website
                                     </p>
                                 </div>
@@ -120,7 +121,7 @@ export default function OrderInvoice({
                                 <h1 className="font-heading text-3xl font-semibold tracking-tight text-deep">
                                     INVOICE
                                 </h1>
-                                <p className="mt-1 text-neutral-500">
+                                <p className="mt-1 text-muted-foreground">
                                     {order.number}
                                 </p>
                             </div>
@@ -128,14 +129,14 @@ export default function OrderInvoice({
 
                         <section className="grid gap-8 sm:grid-cols-2">
                             <div className="flex flex-col gap-1">
-                                <p className="text-xs font-semibold text-logo">
+                                <p className="text-sm font-semibold text-logo">
                                     Dari
                                 </p>
                                 <p className="font-semibold">
                                     Moorden Creative
                                 </p>
                                 {contact.address && (
-                                    <p className="whitespace-pre-line text-neutral-600">
+                                    <p className="whitespace-pre-line text-muted-foreground">
                                         {contact.address}
                                     </p>
                                 )}
@@ -144,7 +145,7 @@ export default function OrderInvoice({
                                 {website && <p>{website}</p>}
                             </div>
                             <div className="flex flex-col gap-1">
-                                <p className="text-xs font-semibold text-logo">
+                                <p className="text-sm font-semibold text-logo">
                                     Ditagihkan kepada
                                 </p>
                                 <p className="font-semibold">
@@ -156,17 +157,17 @@ export default function OrderInvoice({
                             </div>
                         </section>
 
-                        <section className="grid grid-cols-2 gap-4 rounded-xl bg-neutral-50 p-4 sm:grid-cols-3">
+                        <section className="grid grid-cols-2 gap-4 rounded-xl bg-muted p-4 sm:grid-cols-3">
                             <Info label="Tanggal pesanan">
                                 {formatDate(order.created_at)}
                             </Info>
                             <Info label="Paket">{pkg?.name ?? "-"}</Info>
                             <div>
-                                <p className="text-xs text-neutral-500">
+                                <p className="text-sm text-muted-foreground">
                                     Status
                                 </p>
                                 <span
-                                    className={`mt-0.5 inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold capitalize ${statusStyle[order.payment_status] ?? "bg-neutral-200"}`}
+                                    className={`mt-0.5 inline-block rounded-full px-2.5 py-0.5 text-sm font-semibold capitalize ${statusStyle[order.payment_status] ?? "bg-muted"}`}
                                 >
                                     {order.payment_status}
                                 </span>
@@ -175,7 +176,7 @@ export default function OrderInvoice({
 
                         <table className="w-full">
                             <thead>
-                                <tr className="border-b-2 border-deep text-left text-xs text-neutral-500">
+                                <tr className="border-b-2 border-deep text-left text-sm text-muted-foreground">
                                     <th className="pb-2 font-medium">
                                         Keterangan
                                     </th>
@@ -185,13 +186,13 @@ export default function OrderInvoice({
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr className="border-b">
+                                <tr className="border-b print:break-inside-avoid">
                                     <td className="py-3">
                                         <p className="font-medium">
                                             Pembuatan website
                                         </p>
                                         {pkg && (
-                                            <p className="text-xs text-neutral-500">
+                                            <p className="text-sm text-muted-foreground">
                                                 Paket {pkg.name}
                                                 {pkg.tagline &&
                                                     ` · ${pkg.tagline}`}
@@ -215,10 +216,10 @@ export default function OrderInvoice({
                                             </ul>
                                         )}
                                         {terms.length > 0 && (
-                                            <dl className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-xs">
+                                            <dl className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-sm">
                                                 {terms.map(([label, value]) => (
                                                     <div key={label}>
-                                                        <dt className="inline text-neutral-500">
+                                                        <dt className="inline text-muted-foreground">
                                                             {label}:{" "}
                                                         </dt>
                                                         <dd className="inline font-medium">
@@ -236,9 +237,11 @@ export default function OrderInvoice({
                             </tbody>
                         </table>
 
-                        <section className="ml-auto flex w-full max-w-xs flex-col gap-2">
+                        <section className="ml-auto flex w-full max-w-xs flex-col gap-2 print:break-inside-avoid">
                             <div className="flex justify-between">
-                                <span className="text-neutral-500">Total</span>
+                                <span className="text-muted-foreground">
+                                    Total
+                                </span>
                                 <span className="tabular-nums">
                                     {formatRupiah(order.agreed_price)}
                                 </span>
@@ -248,8 +251,8 @@ export default function OrderInvoice({
                                     key={label}
                                     className="flex justify-between"
                                 >
-                                    <span className="text-neutral-500">
-                                        {label}
+                                    <span className="text-muted-foreground">
+                                        Dikurangi {label.toLowerCase()}
                                         {at && ` (${formatDate(at)})`}
                                     </span>
                                     <span className="text-jade tabular-nums">
@@ -265,7 +268,7 @@ export default function OrderInvoice({
                             </div>
                         </section>
 
-                        <footer className="border-t pt-6 text-xs text-neutral-500">
+                        <footer className="border-t pt-6 text-sm text-muted-foreground">
                             Terima kasih telah mempercayakan website Anda kepada
                             Moorden Creative.
                             {contact.whatsapp &&

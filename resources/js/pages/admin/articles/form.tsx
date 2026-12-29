@@ -1,4 +1,4 @@
-import { Form, Head } from "@inertiajs/react";
+import { Form, Head, Link, setLayoutProps } from "@inertiajs/react";
 import ArticleController from "@/actions/App/Http/Controllers/Admin/ArticleController";
 import Heading from "@/components/heading";
 import InputError from "@/components/input-error";
@@ -15,6 +15,7 @@ type ArticleForm = {
     excerpt: string;
     body: string;
     published_at: string | null;
+    cover_url: string | null;
 };
 
 const fieldClass =
@@ -29,9 +30,18 @@ export default function ArticleFormPage({
         ? ArticleController.update.form(article.id)
         : ArticleController.store.form();
 
+    const title = article ? "Ubah artikel" : "Tulis artikel";
+
+    setLayoutProps({
+        breadcrumbs: [
+            { title: "Jurnal", href: admin.articles.index() },
+            { title, href: admin.articles.index() },
+        ],
+    });
+
     return (
         <>
-            <Head title={article ? "Ubah artikel" : "Tulis artikel"} />
+            <Head title={title} />
             <div className="flex max-w-3xl flex-col gap-6 p-6 lg:p-8">
                 <Heading title={article ? "Ubah artikel" : "Tulis artikel"} />
                 <Form {...action} className="flex flex-col gap-5">
@@ -56,7 +66,14 @@ export default function ArticleFormPage({
                                         defaultValue={article?.slug}
                                         required
                                         placeholder="cara-memilih-domain"
+                                        aria-describedby="slug-hint"
                                     />
+                                    <p
+                                        id="slug-hint"
+                                        className="text-sm text-muted-foreground"
+                                    >
+                                        Huruf kecil, angka, dan tanda hubung.
+                                    </p>
                                     <InputError message={errors.slug} />
                                 </div>
                                 <div className="grid gap-1.5">
@@ -68,7 +85,9 @@ export default function ArticleFormPage({
                                         name="category"
                                         defaultValue={article?.category ?? ""}
                                         placeholder="Panduan"
+                                        maxLength={60}
                                     />
+                                    <InputError message={errors.category} />
                                 </div>
                             </div>
                             <div className="grid gap-1.5">
@@ -113,29 +132,59 @@ export default function ArticleFormPage({
                                         id="published_at"
                                         name="published_at"
                                         type="date"
+                                        aria-describedby="published_at-hint"
                                         defaultValue={
                                             article?.published_at ?? ""
                                         }
                                     />
-                                    <p className="text-sm text-muted-foreground">
+                                    <p
+                                        id="published_at-hint"
+                                        className="text-sm text-muted-foreground"
+                                    >
                                         Kosongkan untuk menyimpan sebagai draf.
+                                        Tanggal di masa depan berarti terjadwal.
                                     </p>
+                                    <InputError message={errors.published_at} />
                                 </div>
                                 <div className="grid gap-1.5">
                                     <Label htmlFor="cover">
-                                        Gambar sampul (1200 × 630, maks. 400 KB)
+                                        Gambar sampul (opsional)
                                     </Label>
+                                    {article?.cover_url && (
+                                        <img
+                                            src={article?.cover_url}
+                                            alt="Sampul saat ini"
+                                            className="h-24 w-auto rounded-lg border object-cover"
+                                        />
+                                    )}
                                     <Input
                                         id="cover"
                                         name="cover"
                                         type="file"
                                         accept=".jpg,.jpeg,.png,.webp"
+                                        aria-describedby="cover-hint"
                                     />
+                                    <p
+                                        id="cover-hint"
+                                        className="text-sm text-muted-foreground"
+                                    >
+                                        JPG, PNG, atau WebP, 1200 × 630 px,
+                                        maksimal 400 KB.
+                                        {article?.cover_url &&
+                                            " Kosongkan jika tidak diganti."}
+                                    </p>
                                     <InputError message={errors.cover} />
                                 </div>
                             </div>
-                            <div>
-                                <Button disabled={processing}>Simpan</Button>
+                            <div className="flex flex-wrap gap-2">
+                                <Button disabled={processing}>
+                                    {processing ? "Menyimpan…" : "Simpan"}
+                                </Button>
+                                <Button asChild variant="ghost">
+                                    <Link href={admin.articles.index()}>
+                                        Batal
+                                    </Link>
+                                </Button>
                             </div>
                         </>
                     )}
@@ -144,7 +193,3 @@ export default function ArticleFormPage({
         </>
     );
 }
-
-ArticleFormPage.layout = {
-    breadcrumbs: [{ title: "Jurnal", href: admin.articles.index() }],
-};

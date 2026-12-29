@@ -1,4 +1,4 @@
-import { Form, Head, Link } from "@inertiajs/react";
+import { Form, Head, Link, setLayoutProps } from "@inertiajs/react";
 import { Check, Copy, FileText, MessageCircle } from "lucide-react";
 import { useState } from "react";
 import type { ReactNode } from "react";
@@ -7,6 +7,14 @@ import { toast } from "sonner";
 import AdminOrderController from "@/actions/App/Http/Controllers/Admin/OrderController";
 import InputError from "@/components/input-error";
 import { Button } from "@/components/ui/button";
+import {
+    Dialog,
+    DialogClose,
+    DialogContent,
+    DialogDescription,
+    DialogFooter,
+    DialogTitle,
+} from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useClipboard } from "@/hooks/use-clipboard";
@@ -189,6 +197,42 @@ function Row({ label, children }: { label: string; children: ReactNode }) {
 const textareaClass =
     "rounded-xl border border-input bg-transparent px-3 py-2 text-sm shadow-xs focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none";
 
+const confirmStatuses = ["batal", "selesai"];
+
+function MoneyInput({
+    id,
+    label,
+    value,
+    onChange,
+}: {
+    id: string;
+    label: string;
+    value: string;
+    onChange: (value: string) => void;
+}) {
+    const amount = value.trim() === "" ? NaN : Number(value);
+
+    return (
+        <div className="grid gap-1.5">
+            <Label htmlFor={id}>{label}</Label>
+            <Input
+                id={id}
+                name={id}
+                type="text"
+                inputMode="numeric"
+                pattern="[0-9]*"
+                value={value}
+                onChange={(e) => onChange(e.target.value)}
+            />
+            {Number.isFinite(amount) && (
+                <p className="text-sm text-muted-foreground tabular-nums">
+                    {formatRupiah(amount)}
+                </p>
+            )}
+        </div>
+    );
+}
+
 const linkClass = "text-primary-hover underline-offset-4 hover:underline";
 
 export default function OrderShow({
@@ -200,11 +244,27 @@ export default function OrderShow({
 }) {
     const [copied, copy] = useClipboard();
     const [status, setStatus] = useState(order.status);
+    const [confirming, setConfirming] = useState(false);
+    const [price, setPrice] = useState(String(order.agreed_price ?? ""));
+    const [downPayment, setDownPayment] = useState(
+        String(order.down_payment ?? ""),
+    );
+    const [finalPayment, setFinalPayment] = useState(
+        String(order.final_payment ?? ""),
+    );
     const step = nextSteps[order.status];
+    const needsPrice = step?.next === "deal" && price.trim() === "";
     const replyUrl = whatsappUrl(
         order.whatsapp,
         `Halo ${order.name}, terima kasih sudah memesan di Moorden Creative (nomor ${order.number}).`,
     );
+
+    setLayoutProps({
+        breadcrumbs: [
+            { title: "Pesanan", href: admin.orders.index() },
+            { title: order.number, href: admin.orders.show(order.id) },
+        ],
+    });
 
     return (
         <>
@@ -252,6 +312,11 @@ export default function OrderShow({
                                 </Button>
                             )}
                         </div>
+                        {order.agreed_price === null && (
+                            <p className="w-full text-sm text-muted-foreground">
+                                Isi harga disepakati untuk membuat invoice
+                            </p>
+                        )}
                     </div>
 
                     <div className="divide-y rounded-xl border bg-card">
@@ -300,7 +365,7 @@ export default function OrderShow({
                                         href={order.materials_url}
                                         target="_blank"
                                         rel="noopener noreferrer nofollow"
-                                        className={linkClass}
+                                        className={cn(linkClass, "break-all")}
                                     >
                                         {order.materials_url}
                                     </a>
@@ -347,17 +412,33 @@ export default function OrderShow({
                                                     ? "outline"
                                                     : "default"
                                             }
-                                            disabled={processing}
+                                            disabled={processing || needsPrice}
                                             onClick={() => {
                                                 flushSync(() =>
                                                     setStatus(step.next),
                                                 );
-                                                submit();
+                                                if (
+                                                    confirmStatuses.includes(
+                                                        step.next,
+                                                    )
+                                                ) {
+                                                    setConfirming(true);
+                                                } else {
+                                                    submit();
+                                                }
                                             }}
                                         >
-                                            {step.label}
+                                            {processing
+                                                ? "Menyimpan…"
+                                                : step.label}
                                         </Button>
                                     </div>
+                                    {needsPrice && (
+                                        <p className="text-sm text-muted-foreground">
+                                            Isi harga disepakati dulu untuk
+                                            menandai deal.
+                                        </p>
+                                    )}
                                 </section>
                             )}
 
@@ -404,36 +485,24 @@ export default function OrderShow({
                                     <InputError message={errors.status} />
                                 </div>
                                 <div className="grid gap-1.5">
-                                    <Label htmlFor="agreed_price">
-                                        Harga disepakati (Rp)
-                                    </Label>
-                                    <Input
+                                    <MoneyInput
                                         id="agreed_price"
-                                        name="agreed_price"
-                                        type="number"
-                                        min={0}
-                                        defaultValue={order.agreed_price ?? ""}
+                                        label="Harga disepakati (Rp)"
+                                        value={price}
+                                        onChange={setPrice}
                                     />
                                     <InputError message={errors.agreed_price} />
                                 </div>
                                 <div className="grid grid-cols-2 gap-2">
-                                    <div className="grid gap-1.5">
-                                        <Label htmlFor="down_payment">
-                                            Uang muka (Rp)
-                                        </Label>
-                                        <Input
-                                            id="down_payment"
-                                            name="down_payment"
-                                            type="number"
-                                            min={0}
-                                            defaultValue={
-                                                order.down_payment ?? ""
-                                            }
-                                        />
-                                    </div>
-                                    <div className="grid gap-1.5">
+                                    <MoneyInput
+                                        id="down_payment"
+                                        label="Uang muka (Rp)"
+                                        value={downPayment}
+                                        onChange={setDownPayment}
+                                    />
+                                    <div className="grid content-start gap-1.5">
                                         <Label htmlFor="down_payment_paid_at">
-                                            Tanggal
+                                            Tanggal uang muka
                                         </Label>
                                         <Input
                                             id="down_payment_paid_at"
@@ -452,23 +521,15 @@ export default function OrderShow({
                                     }
                                 />
                                 <div className="grid grid-cols-2 gap-2">
-                                    <div className="grid gap-1.5">
-                                        <Label htmlFor="final_payment">
-                                            Pelunasan (Rp)
-                                        </Label>
-                                        <Input
-                                            id="final_payment"
-                                            name="final_payment"
-                                            type="number"
-                                            min={0}
-                                            defaultValue={
-                                                order.final_payment ?? ""
-                                            }
-                                        />
-                                    </div>
-                                    <div className="grid gap-1.5">
+                                    <MoneyInput
+                                        id="final_payment"
+                                        label="Pelunasan (Rp)"
+                                        value={finalPayment}
+                                        onChange={setFinalPayment}
+                                    />
+                                    <div className="grid content-start gap-1.5">
                                         <Label htmlFor="final_payment_paid_at">
-                                            Tanggal
+                                            Tanggal pelunasan
                                         </Label>
                                         <Input
                                             id="final_payment_paid_at"
@@ -505,12 +566,64 @@ export default function OrderShow({
                                     />
                                 </div>
                                 <Button
+                                    type="button"
                                     variant={step ? "outline" : "default"}
                                     disabled={processing}
+                                    onClick={() =>
+                                        confirmStatuses.includes(status) &&
+                                        status !== order.status
+                                            ? setConfirming(true)
+                                            : submit()
+                                    }
                                 >
-                                    Simpan
+                                    {processing ? "Menyimpan…" : "Simpan"}
                                 </Button>
                             </section>
+                            <Dialog
+                                open={confirming}
+                                onOpenChange={(open) => {
+                                    setConfirming(open);
+                                    if (!open) {
+                                        setStatus(order.status);
+                                    }
+                                }}
+                            >
+                                <DialogContent>
+                                    <DialogTitle>
+                                        {status === "batal"
+                                            ? "Batalkan pesanan?"
+                                            : "Tandai pesanan selesai?"}
+                                    </DialogTitle>
+                                    <DialogDescription>
+                                        {status === "batal"
+                                            ? "Pesanan ini akan keluar dari alur dan tidak dihitung sebagai berjalan."
+                                            : "Pastikan website sudah diserahkan ke klien dan pelunasan tercatat."}
+                                    </DialogDescription>
+                                    <DialogFooter>
+                                        <DialogClose asChild>
+                                            <Button variant="outline">
+                                                Kembali
+                                            </Button>
+                                        </DialogClose>
+                                        <Button
+                                            variant={
+                                                status === "batal"
+                                                    ? "destructive"
+                                                    : "default"
+                                            }
+                                            disabled={processing}
+                                            onClick={() => {
+                                                setConfirming(false);
+                                                submit();
+                                            }}
+                                        >
+                                            {status === "batal"
+                                                ? "Ya, batalkan"
+                                                : "Ya, tandai selesai"}
+                                        </Button>
+                                    </DialogFooter>
+                                </DialogContent>
+                            </Dialog>
                         </>
                     )}
                 </Form>
@@ -518,7 +631,3 @@ export default function OrderShow({
         </>
     );
 }
-
-OrderShow.layout = {
-    breadcrumbs: [{ title: "Pesanan", href: admin.orders.index() }],
-};

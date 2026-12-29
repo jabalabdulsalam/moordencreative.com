@@ -60,13 +60,14 @@ class ClientService
     /** @return list<array{website_id: int, client_id: int, client_name: string, domain: string, kind: string, expires_at: string}> */
     public function expiringWebsites(int $days = 30): array
     {
-        $window = [today()->toDateString(), today()->addDays($days)->toDateString()];
+        $until = today()->addDays($days);
 
         return Website::with('client:id,name')
-            ->where(fn (Builder $q) => $q->whereBetween('domain_expires_at', $window)->orWhereBetween('hosting_expires_at', $window))
+            // Yang sudah lewat tenggat ikut tampil sampai tanggalnya diperbarui.
+            ->where(fn (Builder $q) => $q->whereDate('domain_expires_at', '<=', $until)->orWhereDate('hosting_expires_at', '<=', $until))
             ->get()
             ->flatMap(fn (Website $website) => collect(['domain' => $website->domain_expires_at, 'hosting' => $website->hosting_expires_at])
-                ->filter(fn ($date) => $date?->between(...$window))
+                ->filter(fn ($date) => $date?->lte($until))
                 ->map(fn ($date, $kind) => [
                     'website_id' => $website->id,
                     'client_id' => $website->client_id,

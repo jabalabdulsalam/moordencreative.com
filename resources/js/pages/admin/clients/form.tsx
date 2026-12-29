@@ -1,4 +1,4 @@
-import { Form, Head } from "@inertiajs/react";
+import { Form, Head, Link, setLayoutProps } from "@inertiajs/react";
 import ClientController from "@/actions/App/Http/Controllers/Admin/ClientController";
 import WebsiteController from "@/actions/App/Http/Controllers/Admin/WebsiteController";
 import ConfirmDelete from "@/components/confirm-delete";
@@ -52,6 +52,7 @@ function WebsiteFields({
                     name="package"
                     defaultValue={website?.package ?? ""}
                 />
+                <InputError message={errors.package} />
             </div>
             <div className="grid gap-1.5">
                 <Label htmlFor={`domain-exp-${id}`}>Domain habis</Label>
@@ -90,10 +91,19 @@ export default function ClientFormPage({
         ? ClientController.update.form(client.id)
         : ClientController.store.form();
 
+    const title = client ? client.name : "Tambah klien";
+
+    setLayoutProps({
+        breadcrumbs: [
+            { title: "Klien", href: admin.clients.index() },
+            { title, href: admin.clients.index() },
+        ],
+    });
+
     return (
         <>
-            <Head title={client ? client.name : "Tambah klien"} />
-            <div className="flex max-w-3xl flex-col gap-8 p-6 lg:p-8">
+            <Head title={title} />
+            <div className="mx-auto flex w-full max-w-3xl flex-col gap-8 p-6 lg:p-8">
                 <section className="flex flex-col gap-4">
                     <Heading title={client ? client.name : "Tambah klien"} />
                     <Form
@@ -139,7 +149,16 @@ export default function ClientFormPage({
                                             defaultValue={
                                                 client?.whatsapp ?? ""
                                             }
+                                            aria-describedby="whatsapp-hint"
                                         />
+                                        <p
+                                            id="whatsapp-hint"
+                                            className="text-sm text-muted-foreground"
+                                        >
+                                            Awali 62, tanpa spasi. Contoh:
+                                            6281234567890. Awalan 0 diubah
+                                            otomatis jadi 62.
+                                        </p>
                                         <InputError message={errors.whatsapp} />
                                     </div>
                                 </div>
@@ -152,10 +171,16 @@ export default function ClientFormPage({
                                         defaultValue={client?.notes ?? ""}
                                         className={textareaClass}
                                     />
+                                    <InputError message={errors.notes} />
                                 </div>
                                 <div className="flex flex-wrap gap-2">
                                     <Button disabled={processing}>
                                         Simpan
+                                    </Button>
+                                    <Button asChild variant="ghost">
+                                        <Link href={admin.clients.index()}>
+                                            Batal
+                                        </Link>
                                     </Button>
                                     {client && (
                                         <ConfirmDelete
@@ -163,6 +188,7 @@ export default function ClientFormPage({
                                                 client.id,
                                             )}
                                             itemName={client.name}
+                                            description="Semua website milik klien ini ikut terhapus, termasuk data masa aktif domain dan hosting. Data yang dihapus tidak bisa dikembalikan."
                                         />
                                     )}
                                 </div>
@@ -252,7 +278,3 @@ export default function ClientFormPage({
         </>
     );
 }
-
-ClientFormPage.layout = {
-    breadcrumbs: [{ title: "Klien", href: admin.clients.index() }],
-};

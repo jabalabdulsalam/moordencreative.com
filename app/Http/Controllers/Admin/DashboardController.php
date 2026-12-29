@@ -16,6 +16,7 @@ class DashboardController extends Controller
         return Inertia::render('dashboard', [
             'counts' => $orders->countsByStatus(),
             'money' => $orders->moneySummary(),
+            'stats' => $orders->dashboardStats(),
             'expiring' => $clients->expiringWebsites(),
             'latest' => Order::latest('id')->limit(5)->get(['id', 'number', 'name', 'business_name', 'status', 'created_at']),
         ]);

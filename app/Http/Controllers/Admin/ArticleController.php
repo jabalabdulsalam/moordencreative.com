@@ -41,7 +41,7 @@ class ArticleController extends Controller
     public function edit(Article $article): Response
     {
         return Inertia::render('admin/articles/form', [
-            'article' => [...$article->only('id', 'title', 'slug', 'category', 'excerpt', 'body'), 'published_at' => $article->published_at?->toDateString()],
+            'article' => [...$article->only('id', 'title', 'slug', 'category', 'excerpt', 'body'), 'published_at' => $article->published_at?->toDateString(), 'cover_url' => $article->card()['cover_url']],
         ]);
     }
 

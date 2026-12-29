@@ -1,16 +1,17 @@
-import { Form } from '@inertiajs/react';
-import { Eye, EyeOff, LockKeyhole, RefreshCw } from 'lucide-react';
-import { useCallback, useEffect, useRef, useState } from 'react';
-import AlertError from '@/components/alert-error';
-import { Button } from '@/components/ui/button';
+import { Form } from "@inertiajs/react";
+import { Check, Copy, Eye, EyeOff, LockKeyhole, RefreshCw } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import AlertError from "@/components/alert-error";
+import { Button } from "@/components/ui/button";
 import {
     Card,
     CardContent,
     CardDescription,
     CardHeader,
     CardTitle,
-} from '@/components/ui/card';
-import { regenerateRecoveryCodes } from '@/routes/two-factor';
+} from "@/components/ui/card";
+import { useClipboard } from "@/hooks/use-clipboard";
+import { regenerateRecoveryCodes } from "@/routes/two-factor";
 
 type Props = {
     recoveryCodesList: string[];
@@ -24,6 +25,8 @@ export default function TwoFactorRecoveryCodes({
     errors,
 }: Props) {
     const [codesAreVisible, setCodesAreVisible] = useState<boolean>(false);
+    const [copiedText, copy] = useClipboard();
+    const allCodes = recoveryCodesList.join("\n");
     const codesSectionRef = useRef<HTMLDivElement | null>(null);
     const canRegenerateCodes = recoveryCodesList.length > 0 && codesAreVisible;
 
@@ -37,8 +40,8 @@ export default function TwoFactorRecoveryCodes({
         if (!codesAreVisible) {
             setTimeout(() => {
                 codesSectionRef.current?.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'nearest',
+                    behavior: "smooth",
+                    block: "nearest",
                 });
             });
         }
@@ -57,11 +60,12 @@ export default function TwoFactorRecoveryCodes({
             <CardHeader>
                 <CardTitle className="flex gap-3">
                     <LockKeyhole className="size-4" aria-hidden="true" />
-                    2FA recovery codes
+                    Kode cadangan
                 </CardTitle>
                 <CardDescription>
-                    Recovery codes let you regain access if you lose your 2FA
-                    device. Store them in a secure password manager.
+                    Kode cadangan membantu Anda masuk kembali jika ponsel
+                    autentikator hilang. Simpan di tempat aman, misalnya
+                    pengelola kata sandi.
                 </CardDescription>
             </CardHeader>
             <CardContent>
@@ -76,8 +80,21 @@ export default function TwoFactorRecoveryCodes({
                             className="size-4"
                             aria-hidden="true"
                         />
-                        {codesAreVisible ? 'Hide' : 'View'} recovery codes
+                        {codesAreVisible ? "Sembunyikan" : "Lihat"} kode
+                        cadangan
                     </Button>
+
+                    {canRegenerateCodes && (
+                        <Button
+                            variant="outline"
+                            type="button"
+                            className="w-fit"
+                            onClick={() => copy(allCodes)}
+                        >
+                            {copiedText === allCodes ? <Check /> : <Copy />}
+                            {copiedText === allCodes ? "Tersalin" : "Salin"}
+                        </Button>
+                    )}
 
                     {canRegenerateCodes && (
                         <Form
@@ -92,7 +109,7 @@ export default function TwoFactorRecoveryCodes({
                                     disabled={processing}
                                     aria-describedby="regenerate-warning"
                                 >
-                                    <RefreshCw /> Regenerate codes
+                                    <RefreshCw /> Buat kode baru
                                 </Button>
                             )}
                         </Form>
@@ -100,7 +117,7 @@ export default function TwoFactorRecoveryCodes({
                 </div>
                 <div
                     id="recovery-codes-section"
-                    className={`relative overflow-hidden transition-all duration-300 ${codesAreVisible ? 'h-auto opacity-100' : 'h-0 opacity-0'}`}
+                    className={`relative overflow-hidden transition-all duration-300 ${codesAreVisible ? "h-auto opacity-100" : "h-0 opacity-0"}`}
                     aria-hidden={!codesAreVisible}
                 >
                     <div className="mt-3 space-y-3">
@@ -112,7 +129,7 @@ export default function TwoFactorRecoveryCodes({
                                     ref={codesSectionRef}
                                     className="grid gap-1 rounded-lg bg-muted p-4 font-mono text-sm"
                                     role="list"
-                                    aria-label="Recovery codes"
+                                    aria-label="Kode cadangan"
                                 >
                                     {recoveryCodesList.length ? (
                                         recoveryCodesList.map((code, index) => (
@@ -127,7 +144,7 @@ export default function TwoFactorRecoveryCodes({
                                     ) : (
                                         <div
                                             className="space-y-2"
-                                            aria-label="Loading recovery codes"
+                                            aria-label="Memuat kode cadangan"
                                         >
                                             {Array.from(
                                                 { length: 8 },
@@ -145,13 +162,14 @@ export default function TwoFactorRecoveryCodes({
 
                                 <div className="text-xs text-muted-foreground select-none">
                                     <p id="regenerate-warning">
-                                        Each recovery code can be used once to
-                                        access your account and will be removed
-                                        after use. If you need more, click{' '}
+                                        Simpan kode ini di tempat aman. Setiap
+                                        kode hanya bisa dipakai sekali dan
+                                        hangus setelah dipakai. Jika kode hampir
+                                        habis, klik{" "}
                                         <span className="font-bold">
-                                            Regenerate codes
-                                        </span>{' '}
-                                        above.
+                                            Buat kode baru
+                                        </span>{" "}
+                                        di atas; kode lama tidak berlaku lagi.
                                     </p>
                                 </div>
                             </>

@@ -28,8 +28,8 @@ Route::domain(config('app.demo_domain'))->withoutMiddleware('web')->group(functi
 });
 
 Route::get('/', [PageController::class, 'home'])->name('home');
-Route::get('template', [CatalogController::class, 'index'])->name('catalog.index');
-Route::get('template/{slug}', [CatalogController::class, 'show'])->name('catalog.show');
+Route::get('templates', [CatalogController::class, 'index'])->name('catalog.index');
+Route::get('templates/{slug}', [CatalogController::class, 'show'])->name('catalog.show');
 Route::get('paket', [PageController::class, 'packages'])->name('packages');
 Route::get('faq', [PageController::class, 'faq'])->name('faq');
 Route::get('pesan', [OrderController::class, 'create'])->name('order.create');
@@ -48,7 +48,7 @@ Route::middleware(['auth', 'verified', '2fa'])->group(function () {
     Route::get('dashboard', DashboardController::class)->name('dashboard');
 
     Route::prefix('admin')->name('admin.')->group(function () {
-        Route::resource('categories', CategoryController::class)->only(['index', 'store', 'update']);
+        Route::resource('categories', CategoryController::class)->only(['index', 'store', 'update', 'destroy']);
         Route::resource('templates', TemplateController::class)->except('show');
         Route::resource('packages', PackageController::class)->except('show');
         Route::get('orders/{order}/invoice', [AdminOrderController::class, 'invoice'])->name('orders.invoice');

@@ -14,7 +14,7 @@ class OrderUpdateRequest extends FormRequest
     {
         return [
             'status' => ['required', Rule::enum(OrderStatus::class)],
-            'agreed_price' => ['nullable', 'integer', 'min:0', 'required_with:down_payment,final_payment'],
+            'agreed_price' => ['nullable', 'integer', 'min:0', 'required_with:down_payment,final_payment', 'required_if:status,deal,dikerjakan,selesai'],
             'down_payment' => ['nullable', 'integer', 'min:0'],
             'down_payment_paid_at' => ['nullable', 'date'],
             'final_payment' => ['nullable', 'integer', 'min:0'],
@@ -38,6 +38,9 @@ class OrderUpdateRequest extends FormRequest
     /** @return array<string, string> */
     public function messages(): array
     {
-        return ['agreed_price.required_with' => 'Isi harga disepakati sebelum mencatat pembayaran.'];
+        return [
+            'agreed_price.required_with' => 'Isi harga disepakati sebelum mencatat pembayaran.',
+            'agreed_price.required_if' => 'Isi harga disepakati sebelum status diubah ke deal, dikerjakan, atau selesai.',
+        ];
     }
 }

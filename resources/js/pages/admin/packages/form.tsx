@@ -1,4 +1,5 @@
-import { Form, Head } from "@inertiajs/react";
+import { useState } from "react";
+import { Form, Head, Link, setLayoutProps } from "@inertiajs/react";
 import PackageController from "@/actions/App/Http/Controllers/Admin/PackageController";
 import Heading from "@/components/heading";
 import InputError from "@/components/input-error";
@@ -6,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { formatRupiah } from "@/lib/format";
 import admin from "@/routes/admin";
 
 type PackageForm = {
@@ -33,10 +35,16 @@ const fields = [
         placeholder: "Untuk usaha yang butuh profil resmi.",
         optional: true,
     },
-    { name: "slug", label: "Slug", placeholder: "dasar" },
+    {
+        name: "slug",
+        label: "Slug",
+        placeholder: "dasar",
+        hint: "Huruf kecil, angka, dan tanda hubung.",
+    },
     {
         name: "price",
-        label: "Total tahun pertama: setup + langganan 1 tahun (Rp, kosongkan jika konsultasi)",
+        label: "Total tahun pertama (Rp, opsional)",
+        hint: "Setup + langganan 1 tahun. Kosongkan jika harganya lewat konsultasi.",
         type: "number",
         optional: true,
     },
@@ -49,12 +57,14 @@ const fields = [
     {
         name: "revisions",
         label: "Jatah revisi (opsional)",
+        hint: "Bilangan bulat 0 sampai 50.",
         type: "number",
         optional: true,
     },
     {
         name: "renewal_fee",
-        label: "Langganan per tahun (Rp, opsional). Situs menampilkannya per bulan, setup = total dikurangi langganan",
+        label: "Langganan per tahun (Rp, opsional)",
+        hint: "Situs menampilkannya per bulan. Biaya setup = total tahun pertama dikurangi langganan.",
         type: "number",
         optional: true,
     },
@@ -64,7 +74,12 @@ const fields = [
         type: "number",
         optional: true,
     },
-    { name: "sort_order", label: "Urutan tampil", type: "number" },
+    {
+        name: "sort_order",
+        label: "Urutan tampil",
+        hint: "Bilangan bulat 0 sampai 1000; angka kecil tampil lebih dulu.",
+        type: "number",
+    },
 ] as const;
 
 export default function PackageFormPage({
@@ -72,13 +87,24 @@ export default function PackageFormPage({
 }: {
     package: PackageForm | null;
 }) {
+    const [price, setPrice] = useState(pkg?.price?.toString() ?? "");
+    const [renewal, setRenewal] = useState(pkg?.renewal_fee?.toString() ?? "");
     const action = pkg
         ? PackageController.update.form(pkg.id)
         : PackageController.store.form();
 
+    const title = pkg ? "Ubah paket" : "Tambah paket";
+
+    setLayoutProps({
+        breadcrumbs: [
+            { title: "Paket", href: admin.packages.index() },
+            { title, href: admin.packages.index() },
+        ],
+    });
+
     return (
         <>
-            <Head title={pkg ? "Ubah paket" : "Tambah paket"} />
+            <Head title={title} />
             <div className="flex max-w-2xl flex-col gap-6 p-6 lg:p-8">
                 <Heading title={pkg ? `Ubah ${pkg.name}` : "Tambah paket"} />
 
@@ -98,7 +124,30 @@ export default function PackageFormPage({
                                                 ? field.type
                                                 : "text"
                                         }
-                                        min={"type" in field ? 0 : undefined}
+                                        min={
+                                            "type" in field &&
+                                            field.type === "number"
+                                                ? 0
+                                                : undefined
+                                        }
+                                        max={
+                                            field.name === "revisions"
+                                                ? 50
+                                                : field.name === "sort_order"
+                                                  ? 1000
+                                                  : undefined
+                                        }
+                                        onChange={
+                                            field.name === "price"
+                                                ? (e) =>
+                                                      setPrice(e.target.value)
+                                                : field.name === "renewal_fee"
+                                                  ? (e) =>
+                                                        setRenewal(
+                                                            e.target.value,
+                                                        )
+                                                  : undefined
+                                        }
                                         placeholder={
                                             "placeholder" in field
                                                 ? field.placeholder
@@ -111,7 +160,45 @@ export default function PackageFormPage({
                                                 ? 0
                                                 : undefined)
                                         }
+                                        aria-describedby={
+                                            "hint" in field
+                                                ? `${field.name}-hint`
+                                                : undefined
+                                        }
                                     />
+                                    {"hint" in field && (
+                                        <p
+                                            id={`${field.name}-hint`}
+                                            className="text-sm text-muted-foreground"
+                                        >
+                                            {field.hint}
+                                        </p>
+                                    )}
+                                    {field.name === "price" && price !== "" && (
+                                        <p className="text-sm font-medium">
+                                            Tampil:{" "}
+                                            {formatRupiah(Number(price))}
+                                        </p>
+                                    )}
+                                    {field.name === "renewal_fee" &&
+                                        renewal !== "" &&
+                                        (price !== "" &&
+                                        Number(renewal) > Number(price) ? (
+                                            <p
+                                                role="alert"
+                                                className="text-sm text-destructive"
+                                            >
+                                                Langganan lebih besar dari total
+                                                tahun pertama, jadi rincian
+                                                setup dan langganan tidak tampil
+                                                di situs.
+                                            </p>
+                                        ) : (
+                                            <p className="text-sm font-medium">
+                                                Tampil:{" "}
+                                                {formatRupiah(Number(renewal))}
+                                            </p>
+                                        ))}
                                     <InputError message={errors[field.name]} />
                                 </div>
                             ))}
@@ -120,11 +207,19 @@ export default function PackageFormPage({
                                 <Label htmlFor="features">
                                     Isi paket (satu poin per baris)
                                 </Label>
+                                <p
+                                    id="features-hint"
+                                    className="text-sm text-muted-foreground"
+                                >
+                                    Minimal 1 dan maksimal 30 poin, tiap poin
+                                    maksimal 200 karakter.
+                                </p>
                                 <textarea
                                     id="features"
                                     name="features"
                                     rows={6}
                                     required
+                                    aria-describedby="features-hint"
                                     defaultValue={pkg?.features.join("\n")}
                                     className="rounded-xl border border-input bg-transparent px-3 py-2 text-sm shadow-xs focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
                                 />
@@ -167,8 +262,15 @@ export default function PackageFormPage({
                                 </Label>
                             </div>
 
-                            <div>
-                                <Button disabled={processing}>Simpan</Button>
+                            <div className="flex flex-wrap gap-2">
+                                <Button disabled={processing}>
+                                    {processing ? "Menyimpan…" : "Simpan"}
+                                </Button>
+                                <Button asChild variant="ghost">
+                                    <Link href={admin.packages.index()}>
+                                        Batal
+                                    </Link>
+                                </Button>
                             </div>
                         </>
                     )}
@@ -177,7 +279,3 @@ export default function PackageFormPage({
         </>
     );
 }
-
-PackageFormPage.layout = {
-    breadcrumbs: [{ title: "Paket", href: admin.packages.index() }],
-};

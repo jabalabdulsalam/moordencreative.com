@@ -61,8 +61,15 @@ test('payments cannot exceed the agreed price or be recorded without one', funct
 })->with([
     'melebihi harga' => [['agreed_price' => 1_000_000, 'down_payment' => 600_000, 'final_payment' => 600_000], 'final_payment'],
     'tanpa harga' => [['down_payment' => 500_000], 'agreed_price'],
+    'deal tanpa harga' => [['status' => 'deal'], 'agreed_price'],
+    'dikerjakan tanpa harga' => [['status' => 'dikerjakan'], 'agreed_price'],
+    'selesai tanpa harga' => [['status' => 'selesai'], 'agreed_price'],
     'status tidak dikenal' => [['status' => 'hilang'], 'status'],
 ]);
+
+test('an order without a price can still be discussed or cancelled', function (string $status) {
+    orderUpdate(Order::factory()->create(), ['status' => $status])->assertSessionHasNoErrors();
+})->with(['dibahas', 'batal']);
 
 test('orders can be searched and filtered by status', function () {
     Order::factory()->create(['business_name' => 'CV Pipa Jaya', 'status' => 'baru']);
@@ -142,17 +149,18 @@ test('dashboard sums outstanding balance and money received this month', functio
     );
 });
 
-test('dashboard lists domains and hosting expiring within 30 days, soonest first', function () {
+test('dashboard lists domains and hosting expiring within 30 days or overdue, oldest first', function () {
     $this->travelTo('2026-12-26');
     $client = Client::create(['name' => 'Toko Sari']);
     $client->websites()->create(['domain' => 'tokosari.id', 'domain_expires_at' => '2027-01-20', 'hosting_expires_at' => '2027-01-02']);
     $client->websites()->create(['domain' => 'lama.id', 'domain_expires_at' => '2026-12-01', 'hosting_expires_at' => '2027-06-01']);
 
     $this->get(route('dashboard'))->assertInertia(fn (Assert $page) => $page
-        ->has('expiring', 2)
-        ->where('expiring.0.kind', 'hosting')
-        ->where('expiring.0.expires_at', '2027-01-02')
-        ->where('expiring.1.kind', 'domain')
-        ->where('expiring.1.client_name', 'Toko Sari')
+        ->has('expiring', 3)
+        ->where('expiring.0.domain', 'lama.id')
+        ->where('expiring.1.kind', 'hosting')
+        ->where('expiring.1.expires_at', '2027-01-02')
+        ->where('expiring.2.kind', 'domain')
+        ->where('expiring.2.client_name', 'Toko Sari')
     );
 });

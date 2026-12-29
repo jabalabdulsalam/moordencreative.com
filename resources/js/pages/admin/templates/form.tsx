@@ -1,4 +1,4 @@
-import { Form, Head } from "@inertiajs/react";
+import { Form, Head, Link, setLayoutProps } from "@inertiajs/react";
 import TemplateController from "@/actions/App/Http/Controllers/Admin/TemplateController";
 import Heading from "@/components/heading";
 import InputError from "@/components/input-error";
@@ -23,6 +23,7 @@ type TemplateForm = {
     description: string | null;
     is_visible: boolean;
     is_featured: boolean;
+    preview_url: string | null;
 };
 
 export default function TemplateFormPage({
@@ -36,9 +37,18 @@ export default function TemplateFormPage({
         ? TemplateController.update.form(template.id)
         : TemplateController.store.form();
 
+    const title = template ? "Ubah template" : "Tambah template";
+
+    setLayoutProps({
+        breadcrumbs: [
+            { title: "Template", href: admin.templates.index() },
+            { title, href: admin.templates.index() },
+        ],
+    });
+
     return (
         <>
-            <Head title={template ? "Ubah template" : "Tambah template"} />
+            <Head title={title} />
             <div className="flex max-w-2xl flex-col gap-6 p-6 lg:p-8">
                 <Heading
                     title={
@@ -118,20 +128,31 @@ export default function TemplateFormPage({
 
                             <div className="grid gap-1.5">
                                 <Label htmlFor="preview">
-                                    Gambar pratinjau{" "}
-                                    {template &&
-                                        "(kosongkan jika tidak diganti)"}
+                                    Gambar pratinjau
                                 </Label>
+                                {template?.preview_url && (
+                                    <img
+                                        src={template?.preview_url}
+                                        alt="Pratinjau saat ini"
+                                        className="h-24 w-auto rounded-lg border object-cover"
+                                    />
+                                )}
                                 <Input
                                     id="preview"
                                     name="preview"
                                     type="file"
                                     accept=".jpg,.jpeg,.webp"
                                     required={!template}
+                                    aria-describedby="preview-hint"
                                 />
-                                <p className="text-sm text-muted-foreground">
+                                <p
+                                    id="preview-hint"
+                                    className="text-sm text-muted-foreground"
+                                >
                                     JPG atau WebP, 1200 × 750 px, maksimal 200
                                     KB.
+                                    {template &&
+                                        " Kosongkan jika tidak diganti."}
                                 </p>
                                 <InputError message={errors.preview} />
                             </div>
@@ -148,8 +169,22 @@ export default function TemplateFormPage({
                                     type="file"
                                     accept=".zip"
                                     required={!template}
+                                    aria-describedby="demo-hint"
                                 />
-                                <InputError message={errors.demo} />
+                                <p
+                                    id="demo-hint"
+                                    className="text-sm text-muted-foreground"
+                                >
+                                    ZIP maksimal 20 MB, berisi HTML, CSS, JS,
+                                    gambar, dan font, dengan index.html di
+                                    folder utama. File PHP, .htaccess, dan jalur
+                                    keluar folder ditolak.
+                                </p>
+                                {errors.demo && (
+                                    <div role="alert">
+                                        <InputError message={errors.demo} />
+                                    </div>
+                                )}
                             </div>
 
                             <div className="flex items-center gap-2">
@@ -179,15 +214,28 @@ export default function TemplateFormPage({
                             </div>
 
                             {progress && (
-                                <progress
-                                    value={progress.percentage}
-                                    max="100"
-                                    className="w-full"
-                                />
+                                <div className="grid gap-1">
+                                    <progress
+                                        value={progress.percentage}
+                                        max="100"
+                                        aria-label="Progres unggah"
+                                        className="w-full"
+                                    />
+                                    <span className="text-sm text-muted-foreground">
+                                        {Math.round(progress.percentage ?? 0)}%
+                                    </span>
+                                </div>
                             )}
 
-                            <div>
-                                <Button disabled={processing}>Simpan</Button>
+                            <div className="flex flex-wrap gap-2">
+                                <Button disabled={processing}>
+                                    {processing ? "Mengunggah…" : "Simpan"}
+                                </Button>
+                                <Button asChild variant="ghost">
+                                    <Link href={admin.templates.index()}>
+                                        Batal
+                                    </Link>
+                                </Button>
                             </div>
                         </>
                     )}
@@ -196,7 +244,3 @@ export default function TemplateFormPage({
         </>
     );
 }
-
-TemplateFormPage.layout = {
-    breadcrumbs: [{ title: "Template", href: admin.templates.index() }],
-};

@@ -343,12 +343,6 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
                                 <LogIn /> <RollText>Masuk</RollText>
                             </Link>
                         </Button>
-                        <Button asChild className="font-semibold">
-                            <Link href={order.create()} className="group">
-                                <RollText>Pesan Website</RollText>{" "}
-                                <ArrowRight />
-                            </Link>
-                        </Button>
                     </div>
 
                     <Sheet>
@@ -405,11 +399,6 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
                                     >
                                         <Link href={login()}>
                                             <LogIn /> Masuk
-                                        </Link>
-                                    </Button>
-                                    <Button asChild className="font-semibold">
-                                        <Link href={order.create()}>
-                                            Pesan Website <ArrowRight />
                                         </Link>
                                     </Button>
                                 </div>

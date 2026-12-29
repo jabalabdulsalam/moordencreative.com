@@ -29,6 +29,26 @@ test('admin can add and rename a category', function () {
     expect($category->fresh()->only('name', 'slug'))->toBe(['name' => 'Klinik Gigi', 'slug' => 'klinik-gigi']);
 });
 
+test('admin can delete an unused category', function () {
+    actingAsAdmin();
+    $category = Category::factory()->create();
+
+    $this->delete(route('admin.categories.destroy', $category))->assertSessionHasNoErrors();
+
+    expect(Category::count())->toBe(0);
+});
+
+test('category still used by templates cannot be deleted', function () {
+    actingAsAdmin();
+    $category = Category::factory()->create();
+    Template::factory()->count(2)->create(['category_id' => $category->id]);
+
+    $this->delete(route('admin.categories.destroy', $category))
+        ->assertSessionHasErrors(['category' => 'Kategori masih dipakai 2 template. Pindahkan template dulu.']);
+
+    expect($category->fresh())->not->toBeNull();
+});
+
 test('category slug must be unique and url safe', function () {
     actingAsAdmin();
     Category::factory()->create(['slug' => 'sekolah']);

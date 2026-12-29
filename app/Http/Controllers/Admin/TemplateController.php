@@ -51,7 +51,7 @@ class TemplateController extends Controller
     public function edit(Template $template): Response
     {
         return Inertia::render('admin/templates/form', [
-            'template' => $template->only('id', 'category_id', 'name', 'slug', 'description', 'is_visible', 'is_featured'),
+            'template' => $template->only('id', 'category_id', 'name', 'slug', 'description', 'is_visible', 'is_featured') + ['preview_url' => $template->previewUrl()],
             'categories' => Category::orderBy('name')->get(['id', 'name']),
         ]);
     }

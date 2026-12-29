@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Data\CategoryData;
 use App\Models\Category;
+use Illuminate\Validation\ValidationException;
 
 class CategoryService
 {
@@ -17,5 +18,18 @@ class CategoryService
         $category->update(['name' => $data->name, 'slug' => $data->slug]);
 
         return $category;
+    }
+
+    public function delete(Category $category): void
+    {
+        $used = $category->templates()->count();
+
+        if ($used > 0) {
+            throw ValidationException::withMessages([
+                'category' => "Kategori masih dipakai {$used} template. Pindahkan template dulu.",
+            ]);
+        }
+
+        $category->delete();
     }
 }

@@ -1,13 +1,13 @@
-import { Form, Head, Link, setLayoutProps } from '@inertiajs/react';
-import TestimonialController from '@/actions/App/Http/Controllers/Admin/TestimonialController';
-import Heading from '@/components/heading';
-import InputError from '@/components/input-error';
-import { Button } from '@/components/ui/button';
-import { Checkbox } from '@/components/ui/checkbox';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import admin from '@/routes/admin';
-import type { TestimonialData } from '@/types/public';
+import { Form, Head, Link, setLayoutProps } from "@inertiajs/react";
+import TestimonialController from "@/actions/App/Http/Controllers/Admin/TestimonialController";
+import Heading from "@/components/heading";
+import InputError from "@/components/input-error";
+import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import admin from "@/routes/admin";
+import type { TestimonialData } from "@/types/public";
 
 type FormData = TestimonialData & {
     has_consent: boolean;
@@ -16,7 +16,7 @@ type FormData = TestimonialData & {
 };
 
 const fieldClass =
-    'rounded-xl border border-input bg-transparent px-3 py-2 text-sm shadow-xs focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none';
+    "rounded-xl border border-input bg-transparent px-3 py-2 text-sm shadow-xs focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none";
 
 export default function TestimonialForm({
     testimonial,
@@ -27,11 +27,11 @@ export default function TestimonialForm({
         ? TestimonialController.update.form(testimonial.id)
         : TestimonialController.store.form();
 
-    const title = testimonial ? 'Ubah testimoni' : 'Tambah testimoni';
+    const title = testimonial ? "Ubah testimoni" : "Tambah testimoni";
 
     setLayoutProps({
         breadcrumbs: [
-            { title: 'Suara Pengguna', href: admin.testimonials.index() },
+            { title: "Suara Pengguna", href: admin.testimonials.index() },
             { title, href: admin.testimonials.index() },
         ],
     });
@@ -44,7 +44,7 @@ export default function TestimonialForm({
                     title={
                         testimonial
                             ? `Ubah testimoni ${testimonial.client_name}`
-                            : 'Tambah testimoni'
+                            : "Tambah testimoni"
                     }
                     description="Pastikan klien sudah mengizinkan nama, kutipan, dan websitenya ditampilkan."
                 />
@@ -72,8 +72,12 @@ export default function TestimonialForm({
                                         id="business_name"
                                         name="business_name"
                                         defaultValue={
-                                            testimonial?.business_name ?? ''
+                                            testimonial?.business_name ?? ""
                                         }
+                                        maxLength={150}
+                                    />
+                                    <InputError
+                                        message={errors.business_name}
                                     />
                                 </div>
                             </div>
@@ -97,10 +101,18 @@ export default function TestimonialForm({
                                     id="quote"
                                     name="quote"
                                     rows={4}
+                                    maxLength={1000}
+                                    aria-describedby="quote-hint"
                                     required
-                                    defaultValue={testimonial?.quote ?? ''}
+                                    defaultValue={testimonial?.quote ?? ""}
                                     className={fieldClass}
                                 />
+                                <p
+                                    id="quote-hint"
+                                    className="text-sm text-muted-foreground"
+                                >
+                                    Maksimal 1000 karakter.
+                                </p>
                                 <InputError message={errors.quote} />
                             </div>
                             <div className="grid gap-4 sm:grid-cols-2">
@@ -111,7 +123,7 @@ export default function TestimonialForm({
                                     <select
                                         id="rating"
                                         name="rating"
-                                        defaultValue={testimonial?.rating ?? ''}
+                                        defaultValue={testimonial?.rating ?? ""}
                                         className={`${fieldClass} h-9`}
                                     >
                                         <option value="">Tanpa rating</option>
@@ -121,6 +133,7 @@ export default function TestimonialForm({
                                             </option>
                                         ))}
                                     </select>
+                                    <InputError message={errors.rating} />
                                 </div>
                                 <div className="grid gap-1.5">
                                     <Label htmlFor="sort_order">
@@ -131,35 +144,76 @@ export default function TestimonialForm({
                                         name="sort_order"
                                         type="number"
                                         min={0}
+                                        max={1000}
                                         defaultValue={
                                             testimonial?.sort_order ?? 0
                                         }
+                                        aria-describedby="sort_order-hint"
                                     />
+                                    <p
+                                        id="sort_order-hint"
+                                        className="text-sm text-muted-foreground"
+                                    >
+                                        0 sampai 1000; angka kecil tampil lebih
+                                        dulu.
+                                    </p>
+                                    <InputError message={errors.sort_order} />
                                 </div>
                             </div>
                             <div className="grid gap-1.5">
                                 <Label htmlFor="photo">
-                                    Foto klien (opsional, maks. 300 KB)
+                                    Foto klien (opsional)
                                 </Label>
+                                {testimonial?.photo_url && (
+                                    <img
+                                        src={testimonial?.photo_url}
+                                        alt="Foto saat ini"
+                                        className="h-24 w-auto rounded-lg border object-cover"
+                                    />
+                                )}
                                 <Input
                                     id="photo"
                                     name="photo"
                                     type="file"
                                     accept=".jpg,.jpeg,.png,.webp"
+                                    aria-describedby="photo-hint"
                                 />
+                                <p
+                                    id="photo-hint"
+                                    className="text-sm text-muted-foreground"
+                                >
+                                    JPG, PNG, atau WebP, maksimal 300 KB.
+                                    {testimonial?.photo_url &&
+                                        " Kosongkan jika tidak diganti."}
+                                </p>
                                 <InputError message={errors.photo} />
                             </div>
                             <div className="grid gap-1.5">
                                 <Label htmlFor="screenshot">
-                                    Tangkapan layar website (opsional, maks. 600
-                                    KB)
+                                    Tangkapan layar website (opsional)
                                 </Label>
+                                {testimonial?.screenshot_url && (
+                                    <img
+                                        src={testimonial?.screenshot_url}
+                                        alt="Tangkapan layar saat ini"
+                                        className="h-24 w-auto rounded-lg border object-cover"
+                                    />
+                                )}
                                 <Input
                                     id="screenshot"
                                     name="screenshot"
                                     type="file"
                                     accept=".jpg,.jpeg,.png,.webp"
+                                    aria-describedby="screenshot-hint"
                                 />
+                                <p
+                                    id="screenshot-hint"
+                                    className="text-sm text-muted-foreground"
+                                >
+                                    JPG, PNG, atau WebP, maksimal 600 KB.
+                                    {testimonial?.screenshot_url &&
+                                        " Kosongkan jika tidak diganti."}
+                                </p>
                                 <InputError message={errors.screenshot} />
                             </div>
                             <div className="flex items-start gap-2">
@@ -193,7 +247,9 @@ export default function TestimonialForm({
                                 </Label>
                             </div>
                             <div className="flex flex-wrap gap-2">
-                                <Button disabled={processing}>Simpan</Button>
+                                <Button disabled={processing}>
+                                    {processing ? "Menyimpan…" : "Simpan"}
+                                </Button>
                                 <Button asChild variant="ghost">
                                     <Link href={admin.testimonials.index()}>
                                         Batal

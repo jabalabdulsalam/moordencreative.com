@@ -37,4 +37,12 @@ class CategoryController extends Controller
 
         return to_route('admin.categories.index');
     }
+
+    public function destroy(Category $category): RedirectResponse
+    {
+        $this->categories->delete($category);
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Kategori dihapus.']);
+
+        return to_route('admin.categories.index');
+    }
 }

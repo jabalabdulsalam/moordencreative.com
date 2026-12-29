@@ -1,10 +1,19 @@
 import { Head, Link } from "@inertiajs/react";
-import { ExternalLink, Pencil, Plus } from "lucide-react";
+import { ExternalLink, Newspaper, Pencil, Plus } from "lucide-react";
 import ArticleController from "@/actions/App/Http/Controllers/Admin/ArticleController";
 import ConfirmDelete from "@/components/confirm-delete";
 import Heading from "@/components/heading";
+import { Panel, PanelEmpty } from "@/components/panel";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import {
+    Table,
+    TableBody,
+    TableCell,
+    TableHead,
+    TableHeader,
+    TableRow,
+} from "@/components/ui/table";
 import { formatDate } from "@/lib/format";
 import admin from "@/routes/admin";
 import journal from "@/routes/journal";
@@ -28,68 +37,109 @@ export default function ArticlesIndex({ articles }: { articles: Row[] }) {
                         </Link>
                     </Button>
                 </div>
-                {articles.length === 0 ? (
-                    <p className="rounded-xl border bg-card p-6 text-sm text-muted-foreground">
-                        Belum ada artikel.
-                    </p>
-                ) : (
-                    <ul className="divide-y rounded-xl border bg-card">
-                        {articles.map((a) => (
-                            <li
-                                key={a.id}
-                                className="flex flex-wrap items-center gap-4 p-4"
-                            >
-                                <div className="min-w-0 flex-1">
-                                    <p className="font-semibold">{a.title}</p>
-                                    <p className="text-sm text-muted-foreground">
-                                        {a.category ?? "Tanpa kategori"} ·{" "}
-                                        {a.published_at
-                                            ? formatDate(a.published_at)
-                                            : "Belum dijadwalkan"}
-                                    </p>
-                                </div>
-                                <Badge
-                                    variant={
-                                        a.status === "terbit"
-                                            ? "outline"
-                                            : "secondary"
-                                    }
-                                    className="capitalize"
-                                >
-                                    {a.status}
-                                </Badge>
-                                <div className="flex gap-2">
-                                    {a.status === "terbit" && (
-                                        <Button
-                                            asChild
-                                            variant="outline"
-                                            size="sm"
-                                        >
-                                            <a
-                                                href={journal.show(a.slug).url}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
+                <Panel
+                    icon={Newspaper}
+                    title="Semua artikel"
+                    action={`${articles.length} artikel`}
+                >
+                    {articles.length === 0 ? (
+                        <PanelEmpty>Belum ada artikel.</PanelEmpty>
+                    ) : (
+                        <Table className="min-w-[560px]">
+                            <TableHeader>
+                                <TableRow className="hover:bg-transparent">
+                                    <TableHead>Judul</TableHead>
+                                    <TableHead>Status</TableHead>
+                                    <TableHead className="hidden text-right md:table-cell">
+                                        Tanggal terbit
+                                    </TableHead>
+                                    <TableHead className="text-right">
+                                        Aksi
+                                    </TableHead>
+                                </TableRow>
+                            </TableHeader>
+                            <TableBody>
+                                {articles.map((a) => (
+                                    <TableRow key={a.id}>
+                                        <TableCell className="max-w-0 min-w-48">
+                                            <Link
+                                                href={ArticleController.edit(
+                                                    a.id,
+                                                )}
+                                                className="block truncate font-medium text-foreground hover:underline"
                                             >
-                                                <ExternalLink /> Lihat
-                                            </a>
-                                        </Button>
-                                    )}
-                                    <Button asChild variant="outline" size="sm">
-                                        <Link
-                                            href={ArticleController.edit(a.id)}
-                                        >
-                                            <Pencil /> Ubah
-                                        </Link>
-                                    </Button>
-                                    <ConfirmDelete
-                                        action={ArticleController.destroy(a.id)}
-                                        itemName={a.title}
-                                    />
-                                </div>
-                            </li>
-                        ))}
-                    </ul>
-                )}
+                                                {a.title}
+                                            </Link>
+                                            <span className="block truncate text-xs text-muted-foreground">
+                                                {a.category ?? "Tanpa kategori"}
+                                            </span>
+                                        </TableCell>
+                                        <TableCell>
+                                            <Badge
+                                                variant={
+                                                    a.status === "terbit"
+                                                        ? "outline"
+                                                        : "secondary"
+                                                }
+                                                className="capitalize"
+                                            >
+                                                {a.status}
+                                            </Badge>
+                                        </TableCell>
+                                        <TableCell className="hidden text-right text-muted-foreground tabular-nums md:table-cell">
+                                            {a.published_at
+                                                ? formatDate(a.published_at)
+                                                : "Belum dijadwalkan"}
+                                        </TableCell>
+                                        <TableCell>
+                                            <div className="flex justify-end gap-2 whitespace-nowrap">
+                                                {a.status === "terbit" && (
+                                                    <Button
+                                                        asChild
+                                                        variant="outline"
+                                                        size="sm"
+                                                    >
+                                                        <a
+                                                            href={
+                                                                journal.show(
+                                                                    a.slug,
+                                                                ).url
+                                                            }
+                                                            target="_blank"
+                                                            rel="noopener noreferrer"
+                                                        >
+                                                            <ExternalLink />{" "}
+                                                            Lihat
+                                                        </a>
+                                                    </Button>
+                                                )}
+                                                <Button
+                                                    asChild
+                                                    variant="outline"
+                                                    size="sm"
+                                                >
+                                                    <Link
+                                                        href={ArticleController.edit(
+                                                            a.id,
+                                                        )}
+                                                    >
+                                                        <Pencil /> Ubah
+                                                    </Link>
+                                                </Button>
+                                                <ConfirmDelete
+                                                    action={ArticleController.destroy(
+                                                        a.id,
+                                                    )}
+                                                    itemName={a.title}
+                                                />
+                                            </div>
+                                        </TableCell>
+                                    </TableRow>
+                                ))}
+                            </TableBody>
+                        </Table>
+                    )}
+                </Panel>
             </div>
         </>
     );

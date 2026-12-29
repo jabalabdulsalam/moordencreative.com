@@ -1,18 +1,18 @@
-import { Form, Head } from "@inertiajs/react";
-import FaqController from "@/actions/App/Http/Controllers/Admin/FaqController";
-import SettingController from "@/actions/App/Http/Controllers/Admin/SettingController";
-import ConfirmDelete from "@/components/confirm-delete";
-import Heading from "@/components/heading";
-import InputError from "@/components/input-error";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import admin from "@/routes/admin";
+import { Form, Head } from '@inertiajs/react';
+import FaqController from '@/actions/App/Http/Controllers/Admin/FaqController';
+import SettingController from '@/actions/App/Http/Controllers/Admin/SettingController';
+import ConfirmDelete from '@/components/confirm-delete';
+import Heading from '@/components/heading';
+import InputError from '@/components/input-error';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import admin from '@/routes/admin';
 
 type Faq = { id: number; question: string; answer: string; sort_order: number };
 
 const textareaClass =
-    "rounded-xl border border-input bg-transparent px-3 py-2 text-sm shadow-xs focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none";
+    'rounded-xl border border-input bg-transparent px-3 py-2 text-sm shadow-xs focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none';
 
 function FaqFields({
     faq,
@@ -21,7 +21,7 @@ function FaqFields({
     faq?: Faq;
     errors: Record<string, string | undefined>;
 }) {
-    const id = faq?.id ?? "new";
+    const id = faq?.id ?? 'new';
 
     return (
         <>
@@ -99,7 +99,7 @@ export default function Settings({
                                         id="whatsapp"
                                         name="whatsapp"
                                         type="tel"
-                                        defaultValue={settings.whatsapp ?? ""}
+                                        defaultValue={settings.whatsapp ?? ''}
                                         placeholder="081234567890"
                                     />
                                     <InputError message={errors.whatsapp} />
@@ -112,7 +112,7 @@ export default function Settings({
                                         id="contact_email"
                                         name="contact_email"
                                         type="email"
-                                        defaultValue={settings.email ?? ""}
+                                        defaultValue={settings.email ?? ''}
                                     />
                                     <InputError
                                         message={errors.contact_email}
@@ -127,7 +127,7 @@ export default function Settings({
                                         name="notification_email"
                                         type="email"
                                         defaultValue={
-                                            settings.notification_email ?? ""
+                                            settings.notification_email ?? ''
                                         }
                                     />
                                     <InputError
@@ -139,7 +139,7 @@ export default function Settings({
                                     <Input
                                         id="hours"
                                         name="hours"
-                                        defaultValue={settings.hours ?? ""}
+                                        defaultValue={settings.hours ?? ''}
                                         placeholder="Senin–Jumat, 09.00–17.00 WIB"
                                     />
                                     <InputError message={errors.hours} />
@@ -152,7 +152,7 @@ export default function Settings({
                                         id="address"
                                         name="address"
                                         rows={2}
-                                        defaultValue={settings.address ?? ""}
+                                        defaultValue={settings.address ?? ''}
                                         maxLength={255}
                                         className="rounded-xl border border-input bg-transparent px-3 py-2 text-sm shadow-xs focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
                                     />
@@ -166,7 +166,7 @@ export default function Settings({
                                     <Input
                                         id="promo_text"
                                         name="promo_text"
-                                        defaultValue={settings.promo_text ?? ""}
+                                        defaultValue={settings.promo_text ?? ''}
                                         placeholder="Kosongkan jika tidak ada promo"
                                         maxLength={200}
                                     />
@@ -240,5 +240,5 @@ export default function Settings({
 }
 
 Settings.layout = {
-    breadcrumbs: [{ title: "Pengaturan", href: admin.settings.edit() }],
+    breadcrumbs: [{ title: 'Pengaturan', href: admin.settings.edit() }],
 };

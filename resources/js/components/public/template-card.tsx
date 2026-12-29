@@ -1,9 +1,8 @@
-import { Link } from '@inertiajs/react';
-import { ArrowRight } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import catalog from '@/routes/catalog';
-import order from '@/routes/order';
-import type { TemplateCardData } from '@/types/public';
+import { Link } from "@inertiajs/react";
+import { ExternalLink, ShoppingCart } from "lucide-react";
+import catalog from "@/routes/catalog";
+import order from "@/routes/order";
+import type { TemplateCardData } from "@/types/public";
 
 export default function TemplateCard({
     template,
@@ -41,22 +40,25 @@ export default function TemplateCard({
                         </p>
                     )}
                 </div>
-                <div className="mt-auto flex items-center justify-between gap-3">
-                    <Link
-                        href={catalog.show(template.slug)}
-                        className="link-underline text-sm font-semibold text-foreground"
+                <div className="mt-auto flex items-center gap-2 pt-1">
+                    <a
+                        href={catalog.show.url(template.slug)}
+                        target="_blank"
+                        rel="noopener"
+                        className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full border bg-background px-4 py-2 text-sm font-semibold text-foreground transition-colors duration-150 hover:border-primary hover:text-primary"
                     >
-                        Lihat demo
+                        <ExternalLink className="size-3.5" aria-hidden />
+                        Lihat
+                    </a>
+                    <Link
+                        href={order.create({
+                            query: { template: template.slug },
+                        })}
+                        className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground shadow-sm transition-opacity duration-150 hover:opacity-90"
+                    >
+                        <ShoppingCart className="size-3.5" aria-hidden />
+                        Beli
                     </Link>
-                    <Button asChild variant="outline">
-                        <Link
-                            href={order.create({
-                                query: { template: template.slug },
-                            })}
-                        >
-                            Pesan desain ini <ArrowRight />
-                        </Link>
-                    </Button>
                 </div>
             </div>
         </article>

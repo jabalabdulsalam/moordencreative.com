@@ -65,3 +65,13 @@ export function timeAgo(value: string): string {
         ? relative.format(hours, "hour")
         : relative.format(Math.round(hours / 24), "day");
 }
+
+const compact = new Intl.NumberFormat("id-ID", {
+    notation: "compact",
+    maximumFractionDigits: 1,
+});
+
+/** Rupiah ringkas untuk sumbu grafik: Rp1,2 jt, Rp850 rb. */
+export function formatRupiahShort(value: number): string {
+    return `Rp${compact.format(value)}`;
+}

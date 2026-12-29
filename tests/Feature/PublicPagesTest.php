@@ -4,6 +4,7 @@ use App\Models\Category;
 use App\Models\Faq;
 use App\Models\Package;
 use App\Models\Template;
+use Illuminate\Support\Facades\DB;
 use Inertia\Testing\AssertableInertia as Assert;
 
 test('pages expose title and description in the html source', function (string $url, string $title) {
@@ -13,7 +14,7 @@ test('pages expose title and description in the html source', function (string $
         ->and($html)->toMatch('/<meta name="description"[^>]*content="[^"]{30,}"/');
 })->with([
     ['/', 'Jasa Pembuatan Website UMKM dan Lembaga'],
-    ['/template', 'Katalog Template'],
+    ['/templates', 'Katalog Template'],
     ['/paket', 'Paket Harga'],
     ['/faq', 'Pertanyaan yang Sering Ditanyakan'],
 ]);
@@ -37,26 +38,53 @@ test('catalog category filter only shows templates of that category', function (
     Template::factory()->hidden()->for($lawFirm)->create(['name' => 'Hukum Tersembunyi']);
     Template::factory()->create(['name' => 'Sekolah A']);
 
-    $this->get('/template?kategori=law-firm')->assertInertia(fn (Assert $page) => $page
+    $this->get('/templates?kategori=law-firm')->assertInertia(fn (Assert $page) => $page
         ->component('public/catalog')
         ->where('activeCategory', 'law-firm')
-        ->where('templates', fn ($t) => collect($t)->pluck('name')->all() === ['Hukum A'])
+        ->where('templates.data', fn ($t) => collect($t)->pluck('name')->all() === ['Hukum A'])
     );
 
-    $this->get('/template')->assertInertia(fn (Assert $page) => $page->has('templates', 2));
+    $this->get('/templates')->assertInertia(fn (Assert $page) => $page->has('templates.data', 2));
+});
+
+test('catalog shows 12 templates per page', function () {
+    Template::factory()->count(13)->create();
+
+    $this->get('/templates')->assertInertia(fn (Assert $page) => $page
+        ->has('templates.data', 12)
+        ->where('templates.last_page', 2)
+    );
+    $this->get('/templates?page=2')->assertInertia(fn (Assert $page) => $page->has('templates.data', 1));
+});
+
+test('catalog query count does not grow with templates', function () {
+    $queries = function () {
+        DB::flushQueryLog();
+        DB::enableQueryLog();
+        $this->get('/templates')->assertOk();
+
+        return count(DB::getQueryLog());
+    };
+
+    Template::factory()->create();
+    $queries(); // isi cache settings & ticker dulu
+    $withOne = $queries();
+    Template::factory()->count(11)->create();
+
+    expect($queries())->toBe($withOne);
 });
 
 test('demo page shows visible templates only', function () {
     $template = Template::factory()->create(['slug' => 'lawfirm-01', 'demo_path' => 'demos/x']);
     Template::factory()->hidden()->create(['slug' => 'rahasia']);
 
-    $this->get('/template/lawfirm-01')->assertInertia(fn (Assert $page) => $page
+    $this->get('/templates/lawfirm-01')->assertInertia(fn (Assert $page) => $page
         ->component('public/demo')
         ->where('template.slug', 'lawfirm-01')
         ->where('template.demo_url', route('demo.show', ['lawfirm-01', 'index.html']))
         ->where('meta.title', "Demo {$template->name}")
     );
-    $this->get('/template/rahasia')->assertNotFound();
+    $this->get('/templates/rahasia')->assertNotFound();
 });
 
 test('order buttons open the order form with the choice prefilled', function () {
