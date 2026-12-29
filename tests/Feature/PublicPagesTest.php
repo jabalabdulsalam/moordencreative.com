@@ -125,3 +125,7 @@ test('pages always render in light mode, even with an old dark preference cookie
     expect($html)->toContain('<html lang="id" style="color-scheme: light">')
         ->not->toContain('classList.add(\'dark\')');
 });
+
+test('demo routes stay on their own subdomain', function () {
+    expect(app('router')->getRoutes()->getByName('demo.show')->getDomain())->toStartWith('demo.');
+});
