@@ -36,6 +36,7 @@ Route::get('pesan', [OrderController::class, 'create'])->name('order.create');
 Route::post('pesan', [OrderController::class, 'store'])->middleware('throttle:orders')->name('order.store');
 Route::get('pesan/{number}/terkirim', [OrderController::class, 'sent'])->middleware('signed')->name('order.sent');
 Route::get('sitemap.xml', SitemapController::class)->name('sitemap');
+Route::get('llms.txt', fn () => response()->view('llms')->header('Content-Type', 'text/plain; charset=UTF-8'))->name('llms');
 Route::get('kebijakan', [PageController::class, 'legal'])->name('legal');
 Route::get('jurnal', [JournalController::class, 'index'])->name('journal.index');
 Route::get('jurnal/{slug}', [JournalController::class, 'show'])->name('journal.show');

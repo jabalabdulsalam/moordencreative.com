@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Article;
 use App\Models\Category;
 use App\Models\Faq;
 use App\Models\Package;
@@ -105,6 +106,38 @@ test('faq page lists questions in order', function () {
     $this->get('/faq')->assertInertia(fn (Assert $page) => $page
         ->where('faqs', fn ($f) => collect($f)->pluck('question')->all() === ['Pertama?', 'Kedua?'])
     );
+});
+
+test('public pages expose open graph tags and organization schema in the html source', function () {
+    $html = $this->get('/paket')->assertOk()->getContent();
+
+    expect($html)->toContain('<meta property="og:title" content="Paket Harga - Moorden Creative">')
+        ->toContain('<meta property="og:image" content="'.asset('og-image.png').'">')
+        ->toContain('<link rel="canonical" href="'.route('packages').'">')
+        ->toContain('"@type":"ProfessionalService"')
+        ->toContain('"telephone":"+'.config('app.contact.whatsapp').'"');
+});
+
+test('article and faq pages expose their structured data', function () {
+    Article::factory()->create(['slug' => 'cara-memilih-domain', 'title' => 'Cara </script> memilih domain']);
+    Faq::create(['question' => 'Berapa lama pengerjaan?', 'answer' => 'Sekitar tujuh hari kerja.', 'sort_order' => 1]);
+
+    expect($this->get('/jurnal/cara-memilih-domain')->getContent())
+        ->toContain('<meta property="og:type" content="article">')
+        ->toContain('"@type":"Article"')
+        ->not->toContain('Cara </script>');
+
+    expect($this->get('/faq')->getContent())
+        ->toContain('"@type":"FAQPage"')
+        ->toContain('Berapa lama pengerjaan?');
+});
+
+test('llms.txt lists services and key pages as plain text', function () {
+    $this->get('/llms.txt')
+        ->assertOk()
+        ->assertHeader('Content-Type', 'text/plain; charset=UTF-8')
+        ->assertSee(route('services.show', array_key_first(config('layanan'))), false)
+        ->assertSee(route('packages'), false);
 });
 
 test('sitemap lists public pages and visible demos only', function () {
