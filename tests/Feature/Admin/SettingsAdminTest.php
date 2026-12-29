@@ -4,6 +4,7 @@ use App\Data\OrderData;
 use App\Mail\NewOrderMail;
 use App\Models\Category;
 use App\Models\Faq;
+use App\Models\Setting;
 use App\Models\User;
 use App\Services\OrderService;
 use Illuminate\Support\Facades\Mail;
@@ -56,3 +57,17 @@ test('order and settings pages require two factor', function (string $route) {
 
     $this->get(route($route))->assertRedirect(route('two-factor.setup'));
 })->with(['admin.orders.index', 'admin.settings.edit']);
+
+test('contact settings migration replaces placeholders but keeps real values', function () {
+    Setting::updateOrCreate(['key' => 'whatsapp'], ['value' => '6280000000000']);
+    Setting::updateOrCreate(['key' => 'contact_email'], ['value' => 'cs@contoh.id']);
+
+    (require database_path('migrations/2026_12_29_000001_fill_contact_settings.php'))->up();
+
+    expect(Setting::pluck('value', 'key')->all())
+        ->toMatchArray([
+            'whatsapp' => '6285172172808',
+            'contact_email' => 'cs@contoh.id',
+            'address' => 'Simpang Peut, Kec. Kuala, Kab. Nagan Raya, Aceh',
+        ]);
+});
