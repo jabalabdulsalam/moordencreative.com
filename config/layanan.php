@@ -18,7 +18,7 @@ return [
         'category' => ['law-firm', 'lsm-yayasan', 'umkm'],
         'hero' => 'hukum-01',
         'meta' => [
-            'title' => 'Jasa Pembuatan Website Company Profile',
+            'title' => 'Jasa Pembuatan Website Company Profile | Untuk UMKM dan Lembaga',
             'description' => 'Website company profile untuk UMKM, kantor hukum, LSM, dan yayasan: profil, layanan, tim, peta, dan tombol WhatsApp. Domain, hosting, SSL, dan email termasuk selama berlangganan.',
         ],
         'headline' => 'Jasa pembuatan website company profile untuk usaha dan lembaga',
@@ -75,7 +75,7 @@ return [
         'category' => ['produk-impor', 'pipa-industri'],
         'hero' => 'logistik-08',
         'meta' => [
-            'title' => 'Jasa Pembuatan Website Importir dan Industri',
+            'title' => 'Jasa Pembuatan Website Importir dan Industri | Katalog Produk Online',
             'description' => 'Website perusahaan importir, distributor, dan pabrik dengan katalog produk, halaman legalitas, dan formulir permintaan penawaran. Domain, hosting, SSL, dan maintenance termasuk selama berlangganan.',
         ],
         'headline' => 'Jasa pembuatan website untuk importir dan industri',
@@ -132,7 +132,7 @@ return [
         'category' => 'media-berita',
         'hero' => 'berita-01',
         'meta' => [
-            'title' => 'Jasa Pembuatan Website Portal Berita',
+            'title' => 'Jasa Pembuatan Website Portal Berita | Untuk Media dan Redaksi',
             'description' => 'Website portal berita dengan rubrik, dashboard redaksi untuk admin, editor, dan penulis, serta halaman yang siap dibaca Google.',
         ],
         'headline' => 'Jasa pembuatan website portal berita',
@@ -187,7 +187,7 @@ return [
         'package' => 'pro',
         'category' => null,
         'meta' => [
-            'title' => 'Jasa Pembuatan Website Toko Online',
+            'title' => 'Jasa Pembuatan Website Toko Online | Untuk Penjual Online',
             'description' => 'Website toko online dengan katalog produk, pembayaran online lewat layanan pembayaran resmi, dan terhubung ke jasa pengiriman. Pesanan masuk dari website Anda sendiri.',
         ],
         'headline' => 'Jasa pembuatan website toko online',
@@ -243,7 +243,7 @@ return [
         'category' => false,
         'hero' => 'startup-01',
         'meta' => [
-            'title' => 'Jasa Pembuatan Sistem Custom',
+            'title' => 'Jasa Pembuatan Sistem Custom | Aplikasi Web Sesuai Kebutuhan',
             'description' => 'Aplikasi berbasis web sesuai alur kerja Anda, seperti ujian CAT dan presensi karyawan. Mulai dari konsultasi, harga ditentukan setelah kebutuhan jelas.',
         ],
         'headline' => 'Jasa pembuatan sistem custom berbasis web',

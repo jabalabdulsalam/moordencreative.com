@@ -41,7 +41,7 @@ class PageController extends Controller
     {
         return Inertia::render('public/packages', [
             'meta' => [
-                'title' => 'Paket Harga',
+                'title' => 'Paket Harga | Biaya Jasa Pembuatan Website Terjangkau',
                 'description' => 'Bandingkan paket pembuatan website Moorden Creative: harga tahun pertama, isi paket, dan biaya perpanjangan per tahun.',
             ],
             'packages' => $this->catalog->packages(),
@@ -52,7 +52,7 @@ class PageController extends Controller
     {
         return Inertia::render('public/portfolio', [
             'meta' => [
-                'title' => 'Portofolio',
+                'title' => 'Portofolio | Contoh Website Klien yang Sudah Online',
                 'description' => 'Website yang sudah tayang untuk perusahaan importir, jasa impor, distributor pipa HDPE, LSM, yayasan, kantor hukum, dan portal berita.',
             ],
             'industries' => config('portofolio.industries'),
@@ -64,7 +64,7 @@ class PageController extends Controller
     {
         return Inertia::render('public/contact', [
             'meta' => [
-                'title' => 'Hubungi Kami',
+                'title' => 'Hubungi Kami | Konsultasi Pembuatan Website via WhatsApp',
                 'description' => 'Tanya dulu sebelum pesan. Hubungi Moorden Creative lewat WhatsApp atau email, kami bantu pilihkan desain dan paket yang sesuai.',
             ],
         ]);
@@ -74,7 +74,7 @@ class PageController extends Controller
     {
         return Inertia::render('public/legal', [
             'meta' => [
-                'title' => 'Syarat, Privasi, dan Pengembalian',
+                'title' => 'Syarat, Privasi, dan Pengembalian | Ketentuan Layanan',
                 'description' => 'Syarat layanan, kebijakan privasi, dan kebijakan pengembalian uang muka jasa pembuatan website Moorden Creative.',
             ],
         ]);
@@ -84,7 +84,7 @@ class PageController extends Controller
     {
         return Inertia::render('public/faq', [
             'meta' => [
-                'title' => 'Pertanyaan yang Sering Ditanyakan',
+                'title' => 'FAQ | Pertanyaan Seputar Jasa Pembuatan Website',
                 'description' => 'Jawaban soal lama pengerjaan, bahan yang perlu disiapkan, pembayaran, dan perubahan isi website di Moorden Creative.',
             ],
             'faqs' => $this->catalog->faqs(),

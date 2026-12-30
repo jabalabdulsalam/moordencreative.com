@@ -14,8 +14,8 @@
         @vite(['resources/css/app.css', 'resources/js/app.tsx', "resources/js/pages/{$page['component']}.tsx"])
         @php
             $meta = $page['props']['meta'] ?? null;
-            // Judul yang sudah memuat nama situs tidak diberi sufiks lagi.
-            $fullTitle = ! $meta ? config('app.name') : (str_contains($meta['title'], config('app.name')) ? $meta['title'] : $meta['title'].' | '.config('app.name'));
+            // Judul yang sudah berformat "X | Y" tidak diberi sufiks nama situs.
+            $fullTitle = ! $meta ? config('app.name') : (str_contains($meta['title'], ' | ') ? $meta['title'] : $meta['title'].' | '.config('app.name'));
         @endphp
         <x-inertia::head>
             <title>{{ $fullTitle }}</title>

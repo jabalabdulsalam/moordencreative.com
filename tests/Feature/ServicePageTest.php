@@ -20,7 +20,7 @@ test('service page shows its package and templates from its category', function 
         ->assertInertia(fn (Assert $page) => $page
             ->component('public/service')
             ->where('service.slug', 'website-importir-industri')
-            ->where('meta.title', 'Jasa Pembuatan Website Importir dan Industri')
+            ->where('meta.title', 'Jasa Pembuatan Website Importir dan Industri | Katalog Produk Online')
             ->where('packages.0.name', 'Bisnis')
             ->has('packages', 1)
             ->where('templates', fn ($t) => collect($t)->pluck('name')->sort()->values()->all() === ['Impor A', 'Pipa A'])

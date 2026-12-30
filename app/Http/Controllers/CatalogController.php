@@ -18,7 +18,7 @@ class CatalogController extends Controller
 
         return Inertia::render('public/catalog', [
             'meta' => [
-                'title' => 'Katalog Template',
+                'title' => 'Katalog Template | Desain Website Siap Pakai untuk Usaha',
                 'description' => 'Lihat contoh desain website untuk importir, industri pipa, kantor hukum, LSM, UMKM, sekolah, dan media. Buka demonya, lalu pesan desain yang cocok.',
             ],
             'categories' => $this->catalog->categories(),
@@ -33,7 +33,7 @@ class CatalogController extends Controller
 
         return Inertia::render('public/demo', [
             'meta' => [
-                'title' => "Demo {$template->name}",
+                'title' => "Demo {$template->name} | Template Website {$template->category->name}",
                 'description' => $template->description ?? "Contoh tampilan website {$template->category->name} dari Moorden Creative. Data di dalam demo bersifat fiktif.",
             ],
             'template' => $template->card(),

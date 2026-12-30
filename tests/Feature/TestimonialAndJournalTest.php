@@ -65,7 +65,7 @@ test('journal lists published articles and hides drafts', function () {
     $this->get('/jurnal/cara-memilih-domain')->assertOk()->assertInertia(fn (Assert $page) => $page
         ->component('public/article')
         ->where('article.title', $published->title)
-        ->where('meta.title', $published->title)
+        ->where('meta.title', "{$published->title} | Blog Tips Website untuk UMKM")
     );
     $this->get('/jurnal/draf')->assertNotFound();
 });
