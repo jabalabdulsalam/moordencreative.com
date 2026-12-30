@@ -18,7 +18,7 @@ class JournalController extends Controller
 
         return Inertia::render('public/journal', [
             'meta' => [
-                'title' => $category ?? 'Blog',
+                'title' => $category ? "{$category} | Panduan Website untuk UMKM" : 'Blog | Tips Website dan Pemasaran Online untuk UMKM',
                 'description' => $category === 'Tutorial'
                     ? 'Tutorial langkah demi langkah seputar website, domain, dan materi website untuk UMKM.'
                     : 'Panduan praktis seputar website, domain, dan pemasaran online untuk UMKM dan lembaga di Indonesia.',
@@ -34,7 +34,7 @@ class JournalController extends Controller
         $article = $this->articles->findPublished($slug);
 
         return Inertia::render('public/article', [
-            'meta' => ['title' => $article->title, 'description' => $article->excerpt],
+            'meta' => ['title' => "{$article->title} | Blog Tips Website untuk UMKM", 'description' => $article->excerpt],
             'article' => [...$article->card(), 'body' => $article->body],
             'more' => $this->articles->latest(4)->reject(fn (Article $a) => $a->is($article))->take(3)->map(fn (Article $a) => $a->card())->values(),
         ]);

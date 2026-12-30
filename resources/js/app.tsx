@@ -12,7 +12,7 @@ void createInertiaApp({
     title: (title) =>
         !title
             ? appName
-            : title.includes(appName)
+            : title.includes(' | ')
               ? title
               : `${title} | ${appName}`,
     layout: (name) => {

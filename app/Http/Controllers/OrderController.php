@@ -28,7 +28,7 @@ class OrderController extends Controller
 
         return Inertia::render('public/order', [
             'meta' => [
-                'title' => 'Formulir Pesanan',
+                'title' => 'Formulir Pesanan | Pesan Jasa Pembuatan Website Online',
                 'description' => 'Isi formulir pesanan website. Setelah terkirim, Anda mendapat nomor pesanan dan bisa melanjutkan obrolan lewat WhatsApp.',
             ],
             'categories' => $this->catalog->categories(),
@@ -55,7 +55,7 @@ class OrderController extends Controller
     public function sent(string $number): Response
     {
         return Inertia::render('public/order-sent', [
-            'meta' => ['title' => 'Pesanan Terkirim', 'description' => 'Pesanan Anda sudah kami terima. Simpan nomor pesanan dan lanjutkan obrolan lewat WhatsApp.'],
+            'meta' => ['title' => 'Pesanan Terkirim | Lanjutkan Konsultasi via WhatsApp', 'description' => 'Pesanan Anda sudah kami terima. Simpan nomor pesanan dan lanjutkan obrolan lewat WhatsApp.'],
             'number' => $number,
         ]);
     }

@@ -11,18 +11,18 @@ use Inertia\Testing\AssertableInertia as Assert;
 test('pages expose title and description in the html source', function (string $url, string $title) {
     $html = $this->get($url)->assertOk()->getContent();
 
-    expect($html)->toMatch("/<title[^>]*>{$title} \\| Moorden Creative<\\/title>/")
+    expect($html)->toMatch('/<title[^>]*>'.preg_quote($title, '/').'<\/title>/')
         ->and($html)->toMatch('/<meta name="description"[^>]*content="[^"]{30,}"/');
 })->with([
-    ['/templates', 'Katalog Template'],
-    ['/paket', 'Paket Harga'],
-    ['/faq', 'Pertanyaan yang Sering Ditanyakan'],
+    ['/templates', 'Katalog Template | Desain Website Siap Pakai untuk Usaha'],
+    ['/paket', 'Paket Harga | Biaya Jasa Pembuatan Website Terjangkau'],
+    ['/faq', 'FAQ | Pertanyaan Seputar Jasa Pembuatan Website'],
 ]);
 
 test('home title already containing the site name gets no suffix', function () {
     $html = $this->get('/')->assertOk()->getContent();
 
-    expect($html)->toContain('<title>Moorden Creative | Bikin Website Profesional, Terpercaya, dan Terjangkau.</title>')
+    expect($html)->toMatch('/<title[^>]*>Moorden Creative \| Bikin Website Profesional, Terpercaya, dan Terjangkau\.<\/title>/')
         ->toContain('<meta property="og:title" content="Moorden Creative | Bikin Website Profesional, Terpercaya, dan Terjangkau.">');
 });
 
@@ -89,7 +89,7 @@ test('demo page shows visible templates only', function () {
         ->component('public/demo')
         ->where('template.slug', 'lawfirm-01')
         ->where('template.demo_url', route('demo.show', ['lawfirm-01', 'index.html']))
-        ->where('meta.title', "Demo {$template->name}")
+        ->where('meta.title', "Demo {$template->name} | Template Website {$template->category->name}")
     );
     $this->get('/templates/rahasia')->assertNotFound();
 });
@@ -117,7 +117,7 @@ test('faq page lists questions in order', function () {
 test('public pages expose open graph tags and organization schema in the html source', function () {
     $html = $this->get('/paket')->assertOk()->getContent();
 
-    expect($html)->toContain('<meta property="og:title" content="Paket Harga | Moorden Creative">')
+    expect($html)->toContain('<meta property="og:title" content="Paket Harga | Biaya Jasa Pembuatan Website Terjangkau">')
         ->toContain('<meta property="og:image" content="'.asset('og-image.png').'">')
         ->toContain('<link rel="canonical" href="'.route('packages').'">')
         ->toContain('"@type":"ProfessionalService"')
