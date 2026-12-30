@@ -26,7 +26,7 @@ class PageController extends Controller
     {
         return Inertia::render('public/home', [
             'meta' => [
-                'title' => 'Jasa Pembuatan Website Importir, LSM & Yayasan',
+                'title' => 'Moorden Creative | Bikin Website Profesional, Terpercaya, dan Terjangkau.',
                 'description' => 'Website profesional untuk importir, jasa impor, distributor pipa HDPE, LSM, dan yayasan. Sudah termasuk domain, hosting, SSL, dan email bisnis selama berlangganan.',
             ],
             'categories' => $this->catalog->categories(),

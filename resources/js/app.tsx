@@ -9,7 +9,12 @@ import SettingsLayout from '@/layouts/settings/layout';
 const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
 
 void createInertiaApp({
-    title: (title) => (title ? `${title} | ${appName}` : appName),
+    title: (title) =>
+        !title
+            ? appName
+            : title.includes(appName)
+              ? title
+              : `${title} | ${appName}`,
     layout: (name) => {
         switch (true) {
             case name === 'admin/orders/invoice':

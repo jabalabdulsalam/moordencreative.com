@@ -14,11 +14,17 @@ test('pages expose title and description in the html source', function (string $
     expect($html)->toMatch("/<title[^>]*>{$title} \\| Moorden Creative<\\/title>/")
         ->and($html)->toMatch('/<meta name="description"[^>]*content="[^"]{30,}"/');
 })->with([
-    ['/', 'Jasa Pembuatan Website Importir, LSM &amp; Yayasan'],
     ['/templates', 'Katalog Template'],
     ['/paket', 'Paket Harga'],
     ['/faq', 'Pertanyaan yang Sering Ditanyakan'],
 ]);
+
+test('home title already containing the site name gets no suffix', function () {
+    $html = $this->get('/')->assertOk()->getContent();
+
+    expect($html)->toContain('<title>Moorden Creative | Bikin Website Profesional, Terpercaya, dan Terjangkau.</title>')
+        ->toContain('<meta property="og:title" content="Moorden Creative | Bikin Website Profesional, Terpercaya, dan Terjangkau.">');
+});
 
 test('home shows featured visible templates and visible packages', function () {
     Template::factory()->create(['name' => 'Unggul', 'is_featured' => true]);

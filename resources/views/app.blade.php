@@ -12,9 +12,13 @@
 
         @viteReactRefresh
         @vite(['resources/css/app.css', 'resources/js/app.tsx', "resources/js/pages/{$page['component']}.tsx"])
-        @php $meta = $page['props']['meta'] ?? null; @endphp
+        @php
+            $meta = $page['props']['meta'] ?? null;
+            // Judul yang sudah memuat nama situs tidak diberi sufiks lagi.
+            $fullTitle = ! $meta ? config('app.name') : (str_contains($meta['title'], config('app.name')) ? $meta['title'] : $meta['title'].' | '.config('app.name'));
+        @endphp
         <x-inertia::head>
-            <title>{{ $meta ? $meta['title'].' | '.config('app.name') : config('app.name') }}</title>
+            <title>{{ $fullTitle }}</title>
             @if ($meta)
                 <meta name="description" data-inertia="description" content="{{ $meta['description'] }}">
             @endif
@@ -24,7 +28,7 @@
                 @php
                     $article = $page['props']['article'] ?? null;
                     $contact = $page['props']['contact'] ?? [];
-                    $title = $meta['title'].' | '.config('app.name');
+                    $title = $fullTitle;
                     $image = ($article['cover_url'] ?? null) ?: asset('og-image.png');
                     $schema = [[
                         '@context' => 'https://schema.org',
