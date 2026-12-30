@@ -16,6 +16,7 @@ return [
         'text' => 'Profil usaha atau lembaga yang rapi: layanan, tim, alamat, dan kontak, siap dicek calon klien, donatur, dan mitra.',
         'package' => 'starter',
         'category' => ['law-firm', 'lsm-yayasan', 'umkm'],
+        'hero' => 'hukum-01',
         'meta' => [
             'title' => 'Jasa Pembuatan Website Company Profile',
             'description' => 'Website company profile untuk UMKM, kantor hukum, LSM, dan yayasan: profil, layanan, tim, peta, dan tombol WhatsApp. Domain, hosting, SSL, dan email termasuk selama berlangganan.',
@@ -72,6 +73,7 @@ return [
         'text' => 'Website perusahaan dengan katalog produk, legalitas usaha, dan permintaan penawaran, untuk importir, distributor, dan pabrik.',
         'package' => 'bisnis',
         'category' => ['produk-impor', 'pipa-industri'],
+        'hero' => 'logistik-08',
         'meta' => [
             'title' => 'Jasa Pembuatan Website Importir dan Industri',
             'description' => 'Website perusahaan importir, distributor, dan pabrik dengan katalog produk, halaman legalitas, dan formulir permintaan penawaran. Domain, hosting, SSL, dan maintenance termasuk selama berlangganan.',
@@ -128,6 +130,7 @@ return [
         'text' => 'Portal berita dengan rubrik dan dashboard redaksi, sehingga admin, editor, dan penulis bisa menerbitkan berita sendiri.',
         'package' => 'bisnis',
         'category' => 'media-berita',
+        'hero' => 'berita-01',
         'meta' => [
             'title' => 'Jasa Pembuatan Website Portal Berita',
             'description' => 'Website portal berita dengan rubrik, dashboard redaksi untuk admin, editor, dan penulis, serta halaman yang siap dibaca Google.',
@@ -238,6 +241,7 @@ return [
         'text' => 'Sistem yang mengikuti alur kerja Anda, seperti ujian CAT untuk sekolah atau presensi karyawan. Harga ditentukan lewat konsultasi.',
         'package' => 'sistem-custom',
         'category' => false,
+        'hero' => 'startup-01',
         'meta' => [
             'title' => 'Jasa Pembuatan Sistem Custom',
             'description' => 'Aplikasi berbasis web sesuai alur kerja Anda, seperti ujian CAT dan presensi karyawan. Mulai dari konsultasi, harga ditentukan setelah kebutuhan jelas.',

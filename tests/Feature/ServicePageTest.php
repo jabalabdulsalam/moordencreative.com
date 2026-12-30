@@ -63,3 +63,14 @@ test('service list is shared for the navigation menu', function () {
             ->where('services.0.title', 'Company Profile')
             ->missing('services.0.faqs'));
 });
+
+test('service hero uses the template set for that service', function () {
+    Template::factory()->create(['name' => 'Aaa Hukum']);
+    $hero = Template::factory()->create(['slug' => 'logistik-08']);
+
+    $this->get(route('services.show', 'website-importir-industri'))
+        ->assertInertia(fn (Assert $page) => $page->where('heroPreview', $hero->previewUrl()));
+
+    $this->get(route('services.show', 'website-toko-online'))
+        ->assertInertia(fn (Assert $page) => $page->where('heroPreview', null));
+});

@@ -30,6 +30,7 @@ class ServiceController extends Controller
             'service' => ['slug' => $slug, ...$service],
             'packages' => $catalog->packages()->filter(fn (Package $p) => $p->slug === $service['package'])->values(),
             'templates' => $templates,
+            'heroPreview' => isset($service['hero']) ? $catalog->templates()->firstWhere('slug', $service['hero'])?->previewUrl() : null,
             'categorySlug' => is_string($service['category']) ? $service['category'] : null,
             'categories' => $templates === null ? [] : $catalog->categories()->where('templates_count', '>', 0)->values(),
             'testimonials' => $testimonials->published()->shuffle()->take(3)->values()->map(fn (Testimonial $t) => $t->card()),
