@@ -92,8 +92,8 @@ jobs:
           "$PHP" artisan optimize
 
           ln -sfn "$REL" "$APP/current"
-          # Proses lsphp menyimpan path rilis lama (opcache/realpath), jadi paksa restart agar memuat rilis baru.
-          touch "$HOME/.lsphp_restart.txt"
+          # Proses lsphp menyimpan path rilis lama (opcache/realpath); .lsphp_restart.txt tidak mematikannya, jadi kill langsung.
+          pkill -u "$(id -u)" -f lsphp || true
 
           # Simpan 5 rilis terakhir untuk rollback.
           cd "$APP/releases" && ls -1t | tail -n +6 | xargs -r rm -rf
