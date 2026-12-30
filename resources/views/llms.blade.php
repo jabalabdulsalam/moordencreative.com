@@ -1,6 +1,6 @@
 # {{ config('app.name') }}
 
-> Jasa pembuatan website untuk UMKM, kantor hukum, LSM, yayasan, dan lembaga di Indonesia. Klien memilih desain, mengisi formulir pesanan, lalu website dikerjakan sampai tayang di domain klien. Domain, hosting, SSL, email, dan maintenance termasuk selama berlangganan.
+> Jasa pembuatan website untuk perusahaan importir, jasa impor, distributor pipa HDPE, LSM, yayasan, kantor hukum, dan lembaga di Indonesia. Klien memilih desain, mengisi formulir pesanan, lalu website dikerjakan sampai tayang di domain klien. Domain, hosting, SSL, email, dan maintenance termasuk selama berlangganan.
 
 ## Layanan
 

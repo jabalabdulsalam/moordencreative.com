@@ -14,7 +14,7 @@
         @vite(['resources/css/app.css', 'resources/js/app.tsx', "resources/js/pages/{$page['component']}.tsx"])
         @php $meta = $page['props']['meta'] ?? null; @endphp
         <x-inertia::head>
-            <title>{{ $meta ? $meta['title'].' - '.config('app.name') : config('app.name') }}</title>
+            <title>{{ $meta ? $meta['title'].' | '.config('app.name') : config('app.name') }}</title>
             @if ($meta)
                 <meta name="description" data-inertia="description" content="{{ $meta['description'] }}">
             @endif
@@ -24,7 +24,7 @@
                 @php
                     $article = $page['props']['article'] ?? null;
                     $contact = $page['props']['contact'] ?? [];
-                    $title = $meta['title'].' - '.config('app.name');
+                    $title = $meta['title'].' | '.config('app.name');
                     $image = ($article['cover_url'] ?? null) ?: asset('og-image.png');
                     $schema = [[
                         '@context' => 'https://schema.org',
@@ -33,7 +33,7 @@
                         'url' => url('/'),
                         'logo' => asset('logo.svg'),
                         'image' => asset('og-image.png'),
-                        'description' => 'Jasa pembuatan website untuk UMKM, kantor hukum, LSM, dan yayasan. Domain, hosting, SSL, dan email termasuk selama berlangganan.',
+                        'description' => 'Jasa pembuatan website untuk perusahaan importir, jasa impor, distributor pipa HDPE, LSM, dan yayasan. Domain, hosting, SSL, dan email bisnis termasuk selama berlangganan.',
                         'areaServed' => 'ID',
                         'email' => $contact['email'] ?? null,
                         'telephone' => ($contact['whatsapp'] ?? null) ? '+'.$contact['whatsapp'] : null,

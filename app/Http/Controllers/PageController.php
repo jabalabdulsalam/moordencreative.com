@@ -26,8 +26,8 @@ class PageController extends Controller
     {
         return Inertia::render('public/home', [
             'meta' => [
-                'title' => 'Jasa Pembuatan Website UMKM dan Lembaga',
-                'description' => 'Pilih desain, isi formulir, dan website usaha Anda kami kerjakan sampai tayang di domain Anda. Harga tertulis jelas, bayar setelah harga disepakati.',
+                'title' => 'Jasa Pembuatan Website Importir, LSM & Yayasan',
+                'description' => 'Website profesional untuk importir, jasa impor, distributor pipa HDPE, LSM, dan yayasan. Sudah termasuk domain, hosting, SSL, dan email bisnis selama berlangganan.',
             ],
             'categories' => $this->catalog->categories(),
             'templates' => $this->catalog->templates()->map(fn (Template $t) => [...$t->card(), 'category_slug' => $t->category->slug]),
@@ -53,7 +53,7 @@ class PageController extends Controller
         return Inertia::render('public/portfolio', [
             'meta' => [
                 'title' => 'Portofolio',
-                'description' => 'Website yang sudah dikerjakan Moorden Creative untuk UMKM dan lembaga, lengkap dengan cerita dari pemiliknya.',
+                'description' => 'Website yang sudah tayang untuk perusahaan importir, jasa impor, distributor pipa HDPE, LSM, yayasan, kantor hukum, dan portal berita.',
             ],
             'industries' => config('portofolio.industries'),
             'items' => $this->portfolios->published()->map(fn (Portfolio $p) => $p->card()),

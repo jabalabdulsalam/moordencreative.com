@@ -11,10 +11,10 @@ use Inertia\Testing\AssertableInertia as Assert;
 test('pages expose title and description in the html source', function (string $url, string $title) {
     $html = $this->get($url)->assertOk()->getContent();
 
-    expect($html)->toMatch("/<title[^>]*>{$title} - Moorden Creative<\\/title>/")
+    expect($html)->toMatch("/<title[^>]*>{$title} \\| Moorden Creative<\\/title>/")
         ->and($html)->toMatch('/<meta name="description"[^>]*content="[^"]{30,}"/');
 })->with([
-    ['/', 'Jasa Pembuatan Website UMKM dan Lembaga'],
+    ['/', 'Jasa Pembuatan Website Importir, LSM &amp; Yayasan'],
     ['/templates', 'Katalog Template'],
     ['/paket', 'Paket Harga'],
     ['/faq', 'Pertanyaan yang Sering Ditanyakan'],
@@ -111,7 +111,7 @@ test('faq page lists questions in order', function () {
 test('public pages expose open graph tags and organization schema in the html source', function () {
     $html = $this->get('/paket')->assertOk()->getContent();
 
-    expect($html)->toContain('<meta property="og:title" content="Paket Harga - Moorden Creative">')
+    expect($html)->toContain('<meta property="og:title" content="Paket Harga | Moorden Creative">')
         ->toContain('<meta property="og:image" content="'.asset('og-image.png').'">')
         ->toContain('<link rel="canonical" href="'.route('packages').'">')
         ->toContain('"@type":"ProfessionalService"')
