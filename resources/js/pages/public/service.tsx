@@ -158,6 +158,7 @@ export default function Service({
     service,
     packages,
     templates,
+    heroPreview,
     categorySlug,
     categories,
     testimonials,
@@ -166,6 +167,7 @@ export default function Service({
     service: ServiceData;
     packages: PackageData[];
     templates: TemplateCardData[] | null;
+    heroPreview: string | null;
     categorySlug: string | null;
     categories: CategoryData[];
     testimonials: TestimonialData[];
@@ -175,7 +177,6 @@ export default function Service({
     const pkg = packages[0];
     const consultation = !pkg || pkg.price === null;
     const subscription = pkg ? packageSubscription(pkg) : null;
-    const preview = templates?.find((t) => t.preview_url)?.preview_url;
     const moreTemplates =
         categories.reduce((sum, c) => sum + c.templates_count, 0) -
         (templates?.length ?? 0);
@@ -312,7 +313,7 @@ export default function Service({
                     </div>
 
                     <div data-reveal className="relative">
-                        {preview ? (
+                        {heroPreview ? (
                             <div className="overflow-hidden rounded-2xl border bg-card shadow-brand">
                                 <div className="flex gap-1.5 border-b bg-surface px-4 py-3">
                                     <span className="size-2.5 rounded-full bg-border" />
@@ -320,7 +321,7 @@ export default function Service({
                                     <span className="size-2.5 rounded-full bg-border" />
                                 </div>
                                 <img
-                                    src={preview}
+                                    src={heroPreview}
                                     alt={`Contoh desain ${serviceName}`}
                                     width={1200}
                                     height={750}
@@ -348,7 +349,7 @@ export default function Service({
                                 </ul>
                             </div>
                         )}
-                        {preview && (
+                        {heroPreview && (
                             <div className="absolute -bottom-6 left-4 hidden rounded-xl border bg-card p-4 shadow-card sm:block md:-left-6">
                                 <ul className="flex flex-col gap-2 text-sm font-semibold text-foreground">
                                     {service.features.slice(0, 3).map((f) => (
