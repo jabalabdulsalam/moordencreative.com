@@ -28,7 +28,7 @@ class TemplateService
             return Template::create([
                 ...$data->attributes(),
                 'demo_path' => $demoPath,
-                'preview_path' => $this->storePreview($data->preview->get()),
+                'preview_path' => $this->storePreview($data->preview->getContent()),
             ]);
         } catch (Throwable $e) {
             Storage::disk('local')->deleteDirectory($demoPath);
@@ -49,7 +49,7 @@ class TemplateService
 
         if ($data->preview) {
             $oldPreview = $template->preview_path;
-            $attributes['preview_path'] = $this->storePreview($data->preview->get());
+            $attributes['preview_path'] = $this->storePreview($data->preview->getContent());
         }
 
         $template->update($attributes);
@@ -79,12 +79,16 @@ class TemplateService
     public function storePreview(string $contents): string
     {
         $image = imagecreatefromstring($contents);
-        $scaled = imagescale($image, min(800, imagesx($image)));
+        $scaled = $image ? imagescale($image, min(800, imagesx($image))) : false;
+
+        if (! $scaled) {
+            throw ValidationException::withMessages(['preview' => 'Gambar pratinjau tidak bisa dibaca.']);
+        }
 
         ob_start();
         imagewebp($scaled, null, 80);
         $path = 'templates/'.Str::random(40).'.webp';
-        Storage::disk('public')->put($path, ob_get_clean());
+        Storage::disk('public')->put($path, (string) ob_get_clean());
 
         return $path;
     }
