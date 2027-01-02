@@ -1,3 +1,7 @@
+[variables]
+# Template nginx Nixpacks hanya memasang fallback ke index.php bila IS_LARAVEL ada.
+IS_LARAVEL = "yes"
+
 [phases.setup]
 nixPkgs = [
     "(php84.withExtensions (pe: pe.enabled ++ []))",
