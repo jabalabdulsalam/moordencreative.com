@@ -1,5 +1,11 @@
 [phases.setup]
-nixPkgs = ["(php84.withExtensions (pe: pe.enabled ++ []))", "nginx", "libmysqlclient", "php84Packages.composer", "nodejs_22"]
+nixPkgs = [
+    "(php84.withExtensions (pe: pe.enabled ++ []))",
+    "nginx",
+    "libmysqlclient",
+    "php84Packages.composer",
+    "nodejs_22",
+]
 
 [phases.install]
 cmds = [
