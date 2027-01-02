@@ -13,6 +13,7 @@ test('seeder creates the admin from env config', function () {
     $admin = User::sole();
     expect($admin->email)->toBe('admin@moordencreative.com')
         ->and(Hash::check('rahasia-panjang-123', $admin->password))->toBeTrue()
+        ->and($admin->is_admin)->toBeTrue()
         ->and($admin->email_verified_at)->not->toBeNull();
 });
 
