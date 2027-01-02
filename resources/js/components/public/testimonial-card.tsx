@@ -29,6 +29,8 @@ export default function TestimonialCard({
                         src={testimonial.screenshot_url}
                         alt={`Tampilan website ${testimonial.website_label}`}
                         loading="lazy"
+                        width={1200}
+                        height={750}
                         className="size-full object-cover object-top"
                     />
                 )}
@@ -41,6 +43,7 @@ export default function TestimonialCard({
                     />
                     {testimonial.rating !== null && (
                         <span
+                            role="img"
                             className="flex gap-0.5"
                             aria-label={`Rating ${testimonial.rating} dari 5`}
                         >

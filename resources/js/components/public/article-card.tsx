@@ -16,6 +16,8 @@ export default function ArticleCard({ article }: { article: ArticleData }) {
                         src={article.cover_url}
                         alt=""
                         loading="lazy"
+                        width={1200}
+                        height={630}
                         className="size-full object-cover"
                     />
                 )}
