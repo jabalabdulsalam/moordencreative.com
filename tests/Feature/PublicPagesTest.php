@@ -168,3 +168,9 @@ test('pages always render in light mode, even with an old dark preference cookie
 test('demo routes stay on their own subdomain', function () {
     expect(app('router')->getRoutes()->getByName('demo.show')->getDomain())->toStartWith('demo.');
 });
+
+test('requests forwarded by the https proxy are treated as secure', function () {
+    $this->withHeaders(['X-Forwarded-Proto' => 'https'])->get('/')->assertOk();
+
+    expect(request()->isSecure())->toBeTrue();
+});
