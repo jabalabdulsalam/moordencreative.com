@@ -14,6 +14,9 @@ class OrderRequest extends FormRequest
 
     private const MIN_FILL_SECONDS = 3;
 
+    // Token lama ditolak agar bot tidak memakai ulang satu token selamanya; respons error memberi token baru.
+    private const MAX_FORM_AGE_SECONDS = 7200;
+
     protected function prepareForValidation(): void
     {
         $digits = preg_replace('/\D/', '', (string) $this->input('whatsapp'));
@@ -65,7 +68,9 @@ class OrderRequest extends FormRequest
             return false;
         }
 
-        return now()->getTimestamp() - $startedAt >= self::MIN_FILL_SECONDS;
+        $age = now()->getTimestamp() - $startedAt;
+
+        return $age >= self::MIN_FILL_SECONDS && $age <= self::MAX_FORM_AGE_SECONDS;
     }
 
     /** @return array<string, string> */

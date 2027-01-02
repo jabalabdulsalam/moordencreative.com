@@ -105,6 +105,7 @@ test('forms submitted too fast or with a forged timestamp are rejected', functio
 })->with([
     'too fast' => fn () => Crypt::encryptString((string) now()->timestamp),
     'forged' => fn () => (string) now()->subHour()->timestamp,
+    'expired' => fn () => Crypt::encryptString((string) now()->subHours(3)->timestamp),
 ]);
 
 test('repeated submissions are rate limited', function () {

@@ -85,6 +85,7 @@ class DemoSeeder extends Seeder
         $user->forceFill([
             'name' => 'Admin Demo',
             'password' => self::ADMIN_PASSWORD,
+            'is_admin' => true,
             'email_verified_at' => now(),
             'two_factor_secret' => Fortify::currentEncrypter()->encrypt($secret),
             'two_factor_recovery_codes' => Fortify::currentEncrypter()->encrypt(json_encode(

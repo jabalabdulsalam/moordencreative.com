@@ -45,7 +45,7 @@ Route::get('portofolio', [PageController::class, 'portfolio'])->name('portfolio'
 Route::get('layanan/{slug}', [ServiceController::class, 'show'])->name('services.show');
 Route::get('cek-domain', DomainController::class)->middleware('throttle:20,1')->name('domain.check');
 
-Route::middleware(['auth', 'verified', '2fa'])->group(function () {
+Route::middleware(['auth', 'verified', '2fa', 'can:admin'])->group(function () {
     Route::get('dashboard', DashboardController::class)->name('dashboard');
 
     Route::prefix('admin')->name('admin.')->group(function () {

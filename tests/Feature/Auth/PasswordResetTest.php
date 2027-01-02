@@ -76,3 +76,13 @@ test('password cannot be reset with invalid token', function () {
 
     $response->assertSessionHasErrors('email');
 });
+
+test('unknown email gets the same response as a registered one', function () {
+    Notification::fake();
+    $user = User::factory()->create();
+
+    $known = $this->from(route('password.request'))->post(route('password.email'), ['email' => $user->email]);
+    $unknown = $this->from(route('password.request'))->post(route('password.email'), ['email' => 'tidak-ada@example.com']);
+
+    $unknown->assertSessionHasNoErrors()->assertSessionHas('status', $known->getSession()->get('status'));
+});

@@ -22,6 +22,14 @@ test('users with two factor can visit the dashboard', function () {
     $this->get(route('dashboard'))->assertOk();
 });
 
+test('non-admin users cannot open the dashboard or admin pages', function () {
+    $this->actingAs(User::factory()->client()->withTwoFactor()->create());
+
+    $this->get(route('dashboard'))->assertForbidden();
+    $this->get(route('admin.clients.index'))->assertForbidden();
+    $this->get(route('admin.orders.index'))->assertForbidden();
+});
+
 test('expiring panel lists overdue domains first and skips far dates', function () {
     $client = Client::create(['name' => 'Toko Maju']);
     $client->websites()->create(['domain' => 'soon.test', 'domain_expires_at' => today()->addDays(5)]);

@@ -21,6 +21,7 @@ class DatabaseSeeder extends Seeder
         $admin->forceFill([
             'name' => config('app.admin_name'),
             'password' => $password,
+            'is_admin' => true,
             'email_verified_at' => $admin->email_verified_at ?? now(),
         ])->save();
 
