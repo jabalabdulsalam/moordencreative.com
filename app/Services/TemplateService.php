@@ -28,7 +28,7 @@ class TemplateService
             return Template::create([
                 ...$data->attributes(),
                 'demo_path' => $demoPath,
-                'preview_path' => $data->preview->store('templates', 'public'),
+                'preview_path' => $this->storePreview($data->preview->get()),
             ]);
         } catch (Throwable $e) {
             Storage::disk('local')->deleteDirectory($demoPath);
@@ -49,7 +49,7 @@ class TemplateService
 
         if ($data->preview) {
             $oldPreview = $template->preview_path;
-            $attributes['preview_path'] = $data->preview->store('templates', 'public');
+            $attributes['preview_path'] = $this->storePreview($data->preview->get());
         }
 
         $template->update($attributes);
@@ -71,6 +71,38 @@ class TemplateService
 
         $template->demo_path && Storage::disk('local')->deleteDirectory($template->demo_path);
         $template->preview_path && Storage::disk('public')->delete($template->preview_path);
+    }
+
+    /**
+     * Simpan pratinjau sebagai WebP selebar maksimal 800 px: kartu katalog tampil paling lebar ~660 px.
+     */
+    public function storePreview(string $contents): string
+    {
+        $image = imagecreatefromstring($contents);
+        $scaled = imagescale($image, min(800, imagesx($image)));
+
+        ob_start();
+        imagewebp($scaled, null, 80);
+        $path = 'templates/'.Str::random(40).'.webp';
+        Storage::disk('public')->put($path, ob_get_clean());
+
+        return $path;
+    }
+
+    /**
+     * Ubah pratinjau lama (JPG) ke WebP. Mengembalikan jumlah yang diubah.
+     */
+    public function optimizeExistingPreviews(): int
+    {
+        $templates = Template::whereNotNull('preview_path')->where('preview_path', 'not like', '%.webp')->get();
+
+        foreach ($templates as $template) {
+            $oldPreview = $template->preview_path;
+            $template->update(['preview_path' => $this->storePreview(Storage::disk('public')->get($oldPreview))]);
+            Storage::disk('public')->delete($oldPreview);
+        }
+
+        return $templates->count();
     }
 
     private function extractDemo(UploadedFile $zip): string

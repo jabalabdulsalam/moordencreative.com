@@ -119,3 +119,25 @@ test('uploading a new zip replaces the old demo', function () {
     expect(demoBody())->toContain('Versi Baru');
     expect(Storage::disk('local')->directories('demos'))->toHaveCount(1);
 });
+
+test('preview is stored as webp at most 800px wide', function () {
+    storeTemplate(templateZip(validTemplateFiles()))->assertSessionHasNoErrors();
+
+    $path = Template::sole()->preview_path;
+    expect($path)->toEndWith('.webp');
+    expect(getimagesizefromstring(Storage::disk('public')->get($path)))->toMatchArray([0 => 800, 1 => 500, 'mime' => 'image/webp']);
+});
+
+test('existing jpg previews are converted to webp', function () {
+    storeTemplate(templateZip(validTemplateFiles()));
+    $template = Template::sole();
+    Storage::disk('public')->delete($template->preview_path);
+    Storage::disk('public')->put('templates/lama.jpg', UploadedFile::fake()->image('lama.jpg', 1200, 750)->get());
+    $template->update(['preview_path' => 'templates/lama.jpg']);
+
+    $this->artisan('templates:optimize-previews')->assertSuccessful();
+
+    expect($template->fresh()->preview_path)->toEndWith('.webp');
+    Storage::disk('public')->assertMissing('templates/lama.jpg');
+    expect(Storage::disk('public')->allFiles('templates'))->toHaveCount(1);
+});

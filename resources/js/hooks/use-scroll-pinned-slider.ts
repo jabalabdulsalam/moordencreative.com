@@ -56,7 +56,7 @@ export function useScrollPinnedSlider<T extends HTMLElement>() {
                 top,
             });
         };
-        measure();
+        // Observer juga mengukur sekali saat mulai, setelah layout: memanggil measure() langsung memicu forced reflow.
         // Tinggi section berubah saat tombol panah disembunyikan atau font selesai dimuat.
         const observer = new ResizeObserver(measure);
         observer.observe(sticky);
@@ -98,7 +98,7 @@ export function useScrollPinnedSlider<T extends HTMLElement>() {
         const onScroll = () => {
             frame ||= requestAnimationFrame(sync);
         };
-        sync();
+        onScroll();
         window.addEventListener('scroll', onScroll, { passive: true });
 
         return () => {
