@@ -1,7 +1,3 @@
-[variables]
-# Template nginx Nixpacks hanya memasang fallback ke index.php bila IS_LARAVEL ada.
-IS_LARAVEL = "yes"
-
 [phases.setup]
 nixPkgs = [
     "(php84.withExtensions (pe: pe.enabled ++ []))",
@@ -19,4 +15,4 @@ cmds = [
 ]
 
 [start]
-cmd = "php artisan storage:link --force && php artisan migrate --force && php artisan optimize && node /assets/scripts/prestart.mjs /assets/nginx.template.conf /nginx.conf && (php-fpm -y /assets/php-fpm.conf & nginx -c /nginx.conf)"
+cmd = "php artisan storage:link --force && php artisan migrate --force && php artisan optimize && node /assets/scripts/prestart.mjs /app/nginx.template.conf /nginx.conf && (php-fpm -y /assets/php-fpm.conf & nginx -c /nginx.conf)"
