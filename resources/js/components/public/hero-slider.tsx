@@ -203,7 +203,7 @@ export default function HeroSlider({
                     )}
 
                     <div className="flex items-center gap-3">
-                        <div className="flex gap-1.5">
+                        <div className="-mx-1 flex">
                             {slides.map((s, index) => (
                                 <button
                                     key={s.image}
@@ -211,13 +211,17 @@ export default function HeroSlider({
                                     aria-label={`Tampilkan slide ${index + 1}`}
                                     aria-current={index === active}
                                     onClick={() => setActive(index)}
-                                    className={cn(
-                                        'h-2 rounded-full transition-[width,background-color] duration-300',
-                                        index === active
-                                            ? 'w-8 bg-primary'
-                                            : 'w-2 bg-primary/25 hover:bg-primary/50',
-                                    )}
-                                />
+                                    className="group flex h-6 min-w-6 items-center justify-center px-1"
+                                >
+                                    <span
+                                        className={cn(
+                                            'h-2 rounded-full transition-[width,background-color] duration-300',
+                                            index === active
+                                                ? 'w-8 bg-primary'
+                                                : 'w-2 bg-primary/25 group-hover:bg-primary/50',
+                                        )}
+                                    />
+                                </button>
                             ))}
                         </div>
                         <span className="font-mono text-sm text-subtle tabular-nums">
